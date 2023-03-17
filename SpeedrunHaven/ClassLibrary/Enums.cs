@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SpeedrunHavenDesktop
+namespace ClassLibrary
 {
-	enum Platform
+	public enum Platform
 	{
 		PC,
 		XboxSeriesX,
@@ -64,7 +64,7 @@ namespace SpeedrunHavenDesktop
 		ZXSpectrum
 	}
 
-	enum Genre
+	public enum Genre
 	{
 		Platformer,
 		FPS,

@@ -30,3 +30,6 @@ C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\ob
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\obj\Debug\net7.0\SpeedrunHavenWebsite.genruntimeconfig.cache
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\obj\Debug\net7.0\ref\SpeedrunHavenWebsite.dll
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\obj\Debug\net7.0\scopedcss\Pages\Shared\_LayoutLoggedIn.cshtml.rz.scp.css
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\bin\Debug\net7.0\ClassLibrary.dll
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\bin\Debug\net7.0\ClassLibrary.pdb
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenWebsite\obj\Debug\net7.0\SpeedrunHavenWebsite.csproj.CopyComplete

@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SpeedrunHavenDesktop
+namespace ClassLibrary
 {
-	internal class Ban
+	public class Submission
 	{
 	}
 }

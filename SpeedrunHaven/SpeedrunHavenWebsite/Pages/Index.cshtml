@@ -1,7 +1,8 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Speedrun Haven";
+    ViewData["Title"] = @Model.PageTitle;
+    Layout = @Model.Layout;
 }
 
 <div class="text-center">

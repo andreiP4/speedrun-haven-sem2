@@ -4,13 +4,39 @@
 	ViewData["Title"] = "Login";
 }
 
+<partial name="_ValidationScriptsPartial" />
+
 <div class="text-center">
 	<h1>Login to your account</h1>
-	<form>
-		<input type="text" />Email or username
-		<br />
-		<input type="text" />Password
-		<br />
-		<input type="submit" value="Login" />
+
+	<form method="post">
+		<div class="text-danger" asp-validation-summary="ModelOnly"></div>
+
+		<div class="form-group row">
+			<div class="col-2">
+				<label asp-for="Member.Username">Username:*</label>
+			</div>
+			<div class="col-5">
+				<input type="text" asp-for="Member.Username" class="form-control" />
+			</div>
+			<span class="text-danger" asp-validation-for="Member.Username"></span>
+		</div>
+
+		<div class="form-group row">
+			<div class="col-2">
+				<label asp-for="Member.Password">Password:*</label>
+			</div>
+			<div class="col-5">
+				<input type="password" asp-for="Member.Password" class="form-control" />
+			</div>
+			<span class="text-danger" asp-validation-for="Member.Password"></span>
+		</div>
+
+		<div class="form-group row">
+			<div class="col-2">
+				<input type="submit" class="btn btn-primary" value="Login" />
+			</div>
+		</div>
 	</form>
 </div>
+
