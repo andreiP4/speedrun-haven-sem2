@@ -22,11 +22,11 @@ namespace SpeedrunHavenWebsite.Pages
 			_logger = logger;
 		}
 
-		public void OnGet(MemberController memberController)
+		public void OnGet(Member member)
 		{
-			LoggedInMember = memberController.GetLoggedInMember();
+			LoggedInMember = member;
 
-			if (LoggedInMember.Username != null)
+			if (LoggedInMember.Username != null && LoggedInMember.Password != null && LoggedInMember.Email != null)
 			{
 				PageTitle = "Speedrun Haven - Logged in";
 				Layout = "_LayoutLoggedIn";

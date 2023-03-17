@@ -9,17 +9,29 @@ namespace SpeedrunHavenWebsite.Pages
 		[BindProperty]
 		public Member Member { get; set; }
 
-		public MemberController _memberController = new();
+		public MemberController MemberController { get; private set; }
 		public void OnGet()
         {
-
         }
 
 		public IActionResult OnPost()
 		{
-			Member member = _memberController.Get(Member.Username);
+			MemberController = new();
 
-			return new RedirectToPageResult("Index", member);
+			if (Member.Username != null && Member.Password != null)
+			{
+				Member member = MemberController.Get(Member.Username);
+				if (member != null)
+				{
+					return new RedirectToPageResult("Index", member);
+				}
+				else
+				{
+					return Page();
+				}
+			}
+			return Page();
+
 		}
     }
 }

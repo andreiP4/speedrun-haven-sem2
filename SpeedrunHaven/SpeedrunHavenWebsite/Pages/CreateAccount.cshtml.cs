@@ -11,21 +11,24 @@ namespace SpeedrunHavenWebsite.Pages
 
         public Member LoggedInMember { get; private set; }
 
-        public MemberController _memberController = new();
-
+        public MemberController MemberController { get; private set; }
         
         public void OnGet()
         {
-
         }
 
         public IActionResult OnPost()
         {
-            Member member = new Member(Member.Email, Member.Username, Member.Password);
-            _memberController.Add(member);
-            _memberController.LogInMember(member);
+            MemberController = new();
             
-            return new RedirectToPageResult("Index", _memberController);
+            Member member = new Member(Member.Email, Member.Username, Member.Password);
+            if (member.Username != null && member.Password != null && member.Email != null) 
+            {
+                MemberController.Add(member);
+                LoggedInMember = member;
+                return new RedirectToPageResult("Index", LoggedInMember);
+            }
+            return Page();
         }
     }
 }

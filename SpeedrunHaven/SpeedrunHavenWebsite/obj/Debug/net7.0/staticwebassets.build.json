@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "1ChMXlMewkJJ9Em4Jmvkxpd9dNCJyZwb2oRwcW6RNjs=",
+  "Hash": "fB4fhk/hM2+zAiSmJi1fufy9hYdcJv419wvHFiyhhAw=",
   "Source": "SpeedrunHavenWebsite",
   "BasePath": "_content/SpeedrunHavenWebsite",
   "Mode": "Default",
@@ -66,6 +66,23 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\css\\speedrunhaven.png",
+      "SourceId": "SpeedrunHavenWebsite",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
+      "BasePath": "_content/SpeedrunHavenWebsite",
+      "RelativePath": "css/speedrunhaven.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\speedrunhaven.png"
     },
     {
       "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\favicon.ico",
