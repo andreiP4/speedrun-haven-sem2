@@ -1,37 +1,63 @@
-using ClassLibrary;
+using ClassLibrary.BLL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Http;
+using ClassLibrary.Controllers;
+using ClassLibrary.DAL;
+using System.ComponentModel.DataAnnotations;
 
 namespace SpeedrunHavenWebsite.Pages
 {
     public class LoginModel : PageModel
     {
 		[BindProperty]
-		public Member Member { get; set; }
+		[Required]
+		[MinLength(3, ErrorMessage = "Please supply a username or an email with at least 3 characters")]
+		public string LoginInfo { get; set; }
 
-		public MemberController MemberController { get; private set; }
+		[BindProperty]
+		[Required]
+		[DataType(DataType.Password)]
+		public string Password { get; set; }
+
+		private MemberDAL MemberDAL = new MemberDAL();
+
 		public void OnGet()
         {
         }
 
 		public IActionResult OnPost()
 		{
-			MemberController = new();
-
-			if (Member.Username != null && Member.Password != null)
+			Member member = new Member();
+			Member loggedInMember = new Member();
+			if (LoginInfo.Contains("@"))
 			{
-				Member member = MemberController.Get(Member.Username);
-				if (member != null)
+				member.LoginEmail(LoginInfo, Password);
+				loggedInMember = MemberDAL.LoginEmail(LoginInfo, Password);
+				if (loggedInMember != null)
 				{
-					return new RedirectToPageResult("Index", member);
+					if (member.Email == loggedInMember.Email)
+					{
+						HttpContext.Session.SetString("username", loggedInMember.Username);
+						return RedirectToPage("Index");
+					}
 				}
-				else
-				{
-					return Page();
-				}
+				return Page();
 			}
-			return Page();
-
+			else
+			{
+				member.LoginUsername(LoginInfo, Password);
+				loggedInMember = MemberDAL.LoginUsername(LoginInfo, Password);
+				if (loggedInMember != null)
+				{
+					if (member.Username == loggedInMember.Username)
+					{
+						HttpContext.Session.SetString("username", loggedInMember.Username);
+						return RedirectToPage("Index");
+					}
+				}
+				return Page();
+			}
 		}
     }
 }

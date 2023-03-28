@@ -1,7 +1,8 @@
-﻿using ClassLibrary;
+﻿using ClassLibrary.BLL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Diagnostics.SymbolStore;
+using Microsoft.AspNetCore.Http;
 
 namespace SpeedrunHavenWebsite.Pages
 {
@@ -10,12 +11,13 @@ namespace SpeedrunHavenWebsite.Pages
 		
 		private readonly ILogger<IndexModel> _logger;
 
-		[BindProperty]
-		public Member LoggedInMember { get; set; }
 
 		public string PageTitle { get; private set; }
 
-		public string Layout { get; private set; }	
+		public string Layout { get; private set; }
+
+		[BindProperty]
+		public string UsernameFromSession { get; set; }
 
 		public IndexModel(ILogger<IndexModel> logger)
 		{
@@ -24,9 +26,10 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public void OnGet(Member member)
 		{
-			LoggedInMember = member;
+			UsernameFromSession = HttpContext.Session.GetString("username");
 
-			if (LoggedInMember.Username != null && LoggedInMember.Password != null && LoggedInMember.Email != null)
+
+			if (UsernameFromSession != null)
 			{
 				PageTitle = "Speedrun Haven - Logged in";
 				Layout = "_LayoutLoggedIn";

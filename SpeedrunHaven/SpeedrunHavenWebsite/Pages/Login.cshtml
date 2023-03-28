@@ -14,23 +14,23 @@
 
 		<div class="form-group row">
 			<div class="col-2">
-				<label asp-for="Member.Username">Username:*</label>
+				<label asp-for="LoginInfo">Username or Email:*</label>
 			</div>
 			<div class="col-5">
-				<input type="text" asp-for="Member.Username" class="form-control" />
+				<input type="text" asp-for="LoginInfo" class="form-control" />
 			</div>
-			<span class="text-danger" asp-validation-for="Member.Username"></span>
+			<span class="text-danger" asp-validation-for="LoginInfo"></span>
 		</div>
 		<br />
 
 		<div class="form-group row">
 			<div class="col-2">
-				<label asp-for="Member.Password">Password:*</label>
+				<label asp-for="Password">Password:*</label>
 			</div>
 			<div class="col-5">
-				<input type="password" asp-for="Member.Password" class="form-control" />
+				<input type="password" asp-for="Password" class="form-control" />
 			</div>
-			<span class="text-danger" asp-validation-for="Member.Password"></span>
+			<span class="text-danger" asp-validation-for="Password"></span>
 		</div>
 		<br />
 

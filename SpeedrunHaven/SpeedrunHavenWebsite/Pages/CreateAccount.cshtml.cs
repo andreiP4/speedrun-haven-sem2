@@ -1,17 +1,31 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using ClassLibrary;
+using ClassLibrary.BLL;
+using Microsoft.AspNetCore.Http;
+using ClassLibrary.Controllers;
+using System.ComponentModel.DataAnnotations;
+using ClassLibrary.DAL;
 
 namespace SpeedrunHavenWebsite.Pages
 {
     public class CreateAccountModel : PageModel
     {
         [BindProperty]
-        public Member Member { get; set; }
+        [Required]
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; set; }
 
-        public Member LoggedInMember { get; private set; }
+        [BindProperty]
+		[Required]
+        [MinLength(3, ErrorMessage = "Please supply a username with at least 3 characters")]
+		public string Username { get; set; }
 
-        public MemberController MemberController { get; private set; }
+        [BindProperty]
+        [Required]
+        [DataType(DataType.Password)]
+        public string Password { get; set; }
+
+        MemberDAL memberDAL = new();
         
         public void OnGet()
         {
@@ -19,16 +33,16 @@ namespace SpeedrunHavenWebsite.Pages
 
         public IActionResult OnPost()
         {
-            MemberController = new();
             
-            Member member = new Member(Member.Email, Member.Username, Member.Password);
-            if (member.Username != null && member.Password != null && member.Email != null) 
+            if (ModelState.IsValid) 
             {
-                MemberController.Add(member);
-                LoggedInMember = member;
-                return new RedirectToPageResult("Index", LoggedInMember);
+                Member member = new Member(Username, Password, Email);
+                memberDAL.Create(member);
+				HttpContext.Session.SetString("username", Username);
+				return RedirectToPage("Index");
             }
-            return Page();
+            else
+                return Page();
         }
     }
 }
