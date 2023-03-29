@@ -1,5 +1,4 @@
-﻿using ClassLibrary.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,7 +8,7 @@ using System.Data.SqlClient;
 
 namespace ClassLibrary.DAL
 {
-	public class MemberDAL : BaseDAL, IMemberDAL
+	public class MemberDAL : BaseDAL
 	{
 		public void Create(Member member)
 		{
