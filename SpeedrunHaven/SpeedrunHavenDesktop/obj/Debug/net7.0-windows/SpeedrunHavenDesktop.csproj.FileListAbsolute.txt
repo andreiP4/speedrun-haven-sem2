@@ -12,7 +12,6 @@ C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\bi
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\bin\Debug\net7.0-windows\ClassLibrary.dll
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\bin\Debug\net7.0-windows\ClassLibrary.pdb
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.csproj.AssemblyReference.cache
-C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.Login.resources
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.csproj.GenerateResource.cache
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.AssemblyInfoInputs.cache
@@ -24,3 +23,13 @@ C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\ob
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.pdb
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.genruntimeconfig.cache
 C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\ref\SpeedrunHavenDesktop.dll
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.LandingForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.AddGameForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.BanMemberForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.BansForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.GamesForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.LoginForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.MembersForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.PendingSubmissionsForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.ReviewSubmissionForm.resources
+C:\Users\andre\source\repos\speedrun-haven\SpeedrunHaven\SpeedrunHavenDesktop\obj\Debug\net7.0-windows\SpeedrunHavenDesktop.Properties.Resources.resources

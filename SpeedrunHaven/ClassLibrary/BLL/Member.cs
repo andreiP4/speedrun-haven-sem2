@@ -10,7 +10,7 @@ using static System.Net.WebRequestMethods;
 
 namespace ClassLibrary.BLL
 {
-	public class Member
+	public class Member : User
 	{
 		[Required]
 		[RegularExpression(@"^[a-zA-Z0-9]+$")]
@@ -28,16 +28,13 @@ namespace ClassLibrary.BLL
 		public string ?Bio { get; set; }
 		public bool Banned { get; private set; }
 
-		public Member()
+		public Member() : base()
 		{
 
 		}
 
-		public Member(string username, string password, string email)
+		public Member(string username, string password, string email) : base(username, password, email)
 		{
-			Username = username;
-			Password = password;
-			Email = email;
 			RegistrationDate = DateOnly.FromDateTime(DateTime.Now);
 			Country = null;
 			UsernameColour = "#000000";
@@ -46,7 +43,7 @@ namespace ClassLibrary.BLL
 			Banned = false;
 		}
 
-		public Member(string username, string password, string email, DateOnly registrationDate, string country, string usernameColour, string profilePicture, string bio, bool banned) : this(username, password, email)
+		public Member(string username, string password, string email, DateOnly registrationDate, string country, string usernameColour, string profilePicture, string bio, bool banned) : base(username, password, email)
 		{
 			RegistrationDate = registrationDate;
 			Country = country;

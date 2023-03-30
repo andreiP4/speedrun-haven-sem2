@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ClassLibrary.Controllers
 {
-    public class AdminController
-    {
-    }
+	internal class UserController
+	{
+	}
 }

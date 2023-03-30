@@ -10,7 +10,7 @@ namespace ClassLibrary.DAL
 {
 	public class MemberDAL : BaseDAL
 	{
-		public void Create(Member member)
+		public bool Create(Member member)
 		{
 			try
 			{
@@ -33,15 +33,15 @@ namespace ClassLibrary.DAL
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
 
-						//if (result < 0) return false;
+						if (result < 0) return false;
 					}
 
 				}
-				//return true;
+				return true;
 			}
 			catch (Exception ex)
 			{
-				//return false;
+				return false;
 			}
 		}
 
@@ -75,7 +75,7 @@ namespace ClassLibrary.DAL
 			}
 		}
 
-		public void Update(Member member)
+		public bool Update(Member member)
 		{
 			try
 			{
@@ -96,16 +96,19 @@ namespace ClassLibrary.DAL
 
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
+
+						if (result < 0) return false;
 					} 
 				}
+				return true;
 			}
 			catch(Exception ex)
 			{
-
+				return false;
 			}
 		}
 
-		public void Delete(Member member)
+		public bool Delete(Member member)
 		{
 			try
 			{
@@ -120,14 +123,14 @@ namespace ClassLibrary.DAL
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
 
-						//if (result < 0) return false;
+						if (result < 0) return false;
 					}
 				}
-				
+				return true;
 			}
 			catch (Exception ex)
 			{
-				
+				return false;
 			}
 		}
 
