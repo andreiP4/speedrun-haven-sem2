@@ -28,12 +28,302 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
-			this.components = new System.ComponentModel.Container();
+			this.label1 = new System.Windows.Forms.Label();
+			this.buttonAddGame = new System.Windows.Forms.Button();
+			this.textBoxName = new System.Windows.Forms.TextBox();
+			this.textBoxCompany = new System.Windows.Forms.TextBox();
+			this.dateTimePickerReleaseDate = new System.Windows.Forms.DateTimePicker();
+			this.textBoxTrailerLink = new System.Windows.Forms.TextBox();
+			this.label3 = new System.Windows.Forms.Label();
+			this.label2 = new System.Windows.Forms.Label();
+			this.label4 = new System.Windows.Forms.Label();
+			this.label5 = new System.Windows.Forms.Label();
+			this.textBoxGenres = new System.Windows.Forms.TextBox();
+			this.buttonShowGenres = new System.Windows.Forms.Button();
+			this.checkedListBoxGenres = new System.Windows.Forms.CheckedListBox();
+			this.label6 = new System.Windows.Forms.Label();
+			this.label7 = new System.Windows.Forms.Label();
+			this.buttonShowPlatforms = new System.Windows.Forms.Button();
+			this.textBoxPlatforms = new System.Windows.Forms.TextBox();
+			this.checkedListBoxPlatforms = new System.Windows.Forms.CheckedListBox();
+			this.buttonBack = new System.Windows.Forms.Button();
+			this.SuspendLayout();
+			// 
+			// label1
+			// 
+			this.label1.AutoSize = true;
+			this.label1.BackColor = System.Drawing.Color.Transparent;
+			this.label1.Font = new System.Drawing.Font("Segoe UI", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point);
+			this.label1.ForeColor = System.Drawing.Color.White;
+			this.label1.Location = new System.Drawing.Point(100, 30);
+			this.label1.Name = "label1";
+			this.label1.Size = new System.Drawing.Size(201, 45);
+			this.label1.TabIndex = 13;
+			this.label1.Text = "Add a game";
+			// 
+			// buttonAddGame
+			// 
+			this.buttonAddGame.BackColor = System.Drawing.Color.MediumSlateBlue;
+			this.buttonAddGame.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.buttonAddGame.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.buttonAddGame.ForeColor = System.Drawing.Color.White;
+			this.buttonAddGame.Location = new System.Drawing.Point(125, 475);
+			this.buttonAddGame.Name = "buttonAddGame";
+			this.buttonAddGame.Size = new System.Drawing.Size(150, 60);
+			this.buttonAddGame.TabIndex = 14;
+			this.buttonAddGame.Text = "Add game";
+			this.buttonAddGame.UseVisualStyleBackColor = false;
+			this.buttonAddGame.Visible = false;
+			this.buttonAddGame.Click += new System.EventHandler(this.buttonAddGame_Click);
+			// 
+			// textBoxName
+			// 
+			this.textBoxName.Location = new System.Drawing.Point(146, 100);
+			this.textBoxName.Name = "textBoxName";
+			this.textBoxName.Size = new System.Drawing.Size(196, 23);
+			this.textBoxName.TabIndex = 15;
+			this.textBoxName.TextChanged += new System.EventHandler(this.textBoxName_TextChanged);
+			// 
+			// textBoxCompany
+			// 
+			this.textBoxCompany.Location = new System.Drawing.Point(146, 146);
+			this.textBoxCompany.Name = "textBoxCompany";
+			this.textBoxCompany.Size = new System.Drawing.Size(196, 23);
+			this.textBoxCompany.TabIndex = 16;
+			this.textBoxCompany.TextChanged += new System.EventHandler(this.textBoxCompany_TextChanged);
+			// 
+			// dateTimePickerReleaseDate
+			// 
+			this.dateTimePickerReleaseDate.Location = new System.Drawing.Point(146, 192);
+			this.dateTimePickerReleaseDate.Name = "dateTimePickerReleaseDate";
+			this.dateTimePickerReleaseDate.Size = new System.Drawing.Size(196, 23);
+			this.dateTimePickerReleaseDate.TabIndex = 17;
+			this.dateTimePickerReleaseDate.Value = new System.DateTime(2023, 3, 31, 22, 58, 20, 0);
+			this.dateTimePickerReleaseDate.ValueChanged += new System.EventHandler(this.dateTimePickerReleaseDate_ValueChanged);
+			// 
+			// textBoxTrailerLink
+			// 
+			this.textBoxTrailerLink.Location = new System.Drawing.Point(146, 238);
+			this.textBoxTrailerLink.Name = "textBoxTrailerLink";
+			this.textBoxTrailerLink.Size = new System.Drawing.Size(196, 23);
+			this.textBoxTrailerLink.TabIndex = 18;
+			this.textBoxTrailerLink.TextChanged += new System.EventHandler(this.textBoxTrailerLink_TextChanged);
+			// 
+			// label3
+			// 
+			this.label3.AutoSize = true;
+			this.label3.BackColor = System.Drawing.Color.Transparent;
+			this.label3.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label3.ForeColor = System.Drawing.Color.White;
+			this.label3.Location = new System.Drawing.Point(74, 98);
+			this.label3.Name = "label3";
+			this.label3.Size = new System.Drawing.Size(66, 25);
+			this.label3.TabIndex = 19;
+			this.label3.Text = "Name:";
+			// 
+			// label2
+			// 
+			this.label2.AutoSize = true;
+			this.label2.BackColor = System.Drawing.Color.Transparent;
+			this.label2.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label2.ForeColor = System.Drawing.Color.White;
+			this.label2.Location = new System.Drawing.Point(44, 144);
+			this.label2.Name = "label2";
+			this.label2.Size = new System.Drawing.Size(96, 25);
+			this.label2.TabIndex = 20;
+			this.label2.Text = "Company:";
+			// 
+			// label4
+			// 
+			this.label4.AutoSize = true;
+			this.label4.BackColor = System.Drawing.Color.Transparent;
+			this.label4.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label4.ForeColor = System.Drawing.Color.White;
+			this.label4.Location = new System.Drawing.Point(19, 190);
+			this.label4.Name = "label4";
+			this.label4.Size = new System.Drawing.Size(121, 25);
+			this.label4.TabIndex = 21;
+			this.label4.Text = "Release date:";
+			// 
+			// label5
+			// 
+			this.label5.AutoSize = true;
+			this.label5.BackColor = System.Drawing.Color.Transparent;
+			this.label5.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label5.ForeColor = System.Drawing.Color.White;
+			this.label5.Location = new System.Drawing.Point(37, 236);
+			this.label5.Name = "label5";
+			this.label5.Size = new System.Drawing.Size(103, 25);
+			this.label5.TabIndex = 22;
+			this.label5.Text = "Trailer link:";
+			// 
+			// textBoxGenres
+			// 
+			this.textBoxGenres.Location = new System.Drawing.Point(146, 284);
+			this.textBoxGenres.Name = "textBoxGenres";
+			this.textBoxGenres.ReadOnly = true;
+			this.textBoxGenres.Size = new System.Drawing.Size(196, 23);
+			this.textBoxGenres.TabIndex = 23;
+			this.textBoxGenres.TextChanged += new System.EventHandler(this.textBoxGenres_TextChanged);
+			// 
+			// buttonShowGenres
+			// 
+			this.buttonShowGenres.BackColor = System.Drawing.SystemColors.Control;
+			this.buttonShowGenres.FlatAppearance.BorderColor = System.Drawing.SystemColors.ButtonFace;
+			this.buttonShowGenres.FlatAppearance.BorderSize = 0;
+			this.buttonShowGenres.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.buttonShowGenres.Location = new System.Drawing.Point(307, 285);
+			this.buttonShowGenres.Name = "buttonShowGenres";
+			this.buttonShowGenres.Size = new System.Drawing.Size(34, 21);
+			this.buttonShowGenres.TabIndex = 24;
+			this.buttonShowGenres.Text = "(...)";
+			this.buttonShowGenres.UseVisualStyleBackColor = false;
+			this.buttonShowGenres.Click += new System.EventHandler(this.buttonShowGenres_Click);
+			// 
+			// checkedListBoxGenres
+			// 
+			this.checkedListBoxGenres.BackColor = System.Drawing.SystemColors.Control;
+			this.checkedListBoxGenres.CheckOnClick = true;
+			this.checkedListBoxGenres.FormattingEnabled = true;
+			this.checkedListBoxGenres.Location = new System.Drawing.Point(146, 307);
+			this.checkedListBoxGenres.Name = "checkedListBoxGenres";
+			this.checkedListBoxGenres.Size = new System.Drawing.Size(196, 94);
+			this.checkedListBoxGenres.TabIndex = 25;
+			this.checkedListBoxGenres.Visible = false;
+			this.checkedListBoxGenres.SelectedIndexChanged += new System.EventHandler(this.checkedListBoxGenres_SelectedIndexChanged);
+			// 
+			// label6
+			// 
+			this.label6.AutoSize = true;
+			this.label6.BackColor = System.Drawing.Color.Transparent;
+			this.label6.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label6.ForeColor = System.Drawing.Color.White;
+			this.label6.Location = new System.Drawing.Point(65, 282);
+			this.label6.Name = "label6";
+			this.label6.Size = new System.Drawing.Size(75, 25);
+			this.label6.TabIndex = 26;
+			this.label6.Text = "Genres:";
+			// 
+			// label7
+			// 
+			this.label7.AutoSize = true;
+			this.label7.BackColor = System.Drawing.Color.Transparent;
+			this.label7.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.label7.ForeColor = System.Drawing.Color.White;
+			this.label7.Location = new System.Drawing.Point(44, 328);
+			this.label7.Name = "label7";
+			this.label7.Size = new System.Drawing.Size(96, 25);
+			this.label7.TabIndex = 29;
+			this.label7.Text = "Platforms:";
+			// 
+			// buttonShowPlatforms
+			// 
+			this.buttonShowPlatforms.BackColor = System.Drawing.SystemColors.Control;
+			this.buttonShowPlatforms.FlatAppearance.BorderColor = System.Drawing.SystemColors.ButtonFace;
+			this.buttonShowPlatforms.FlatAppearance.BorderSize = 0;
+			this.buttonShowPlatforms.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.buttonShowPlatforms.Location = new System.Drawing.Point(306, 331);
+			this.buttonShowPlatforms.Name = "buttonShowPlatforms";
+			this.buttonShowPlatforms.Size = new System.Drawing.Size(34, 21);
+			this.buttonShowPlatforms.TabIndex = 28;
+			this.buttonShowPlatforms.Text = "(...)";
+			this.buttonShowPlatforms.UseVisualStyleBackColor = false;
+			this.buttonShowPlatforms.Click += new System.EventHandler(this.buttonShowPlatforms_Click);
+			// 
+			// textBoxPlatforms
+			// 
+			this.textBoxPlatforms.Location = new System.Drawing.Point(146, 330);
+			this.textBoxPlatforms.Name = "textBoxPlatforms";
+			this.textBoxPlatforms.ReadOnly = true;
+			this.textBoxPlatforms.Size = new System.Drawing.Size(196, 23);
+			this.textBoxPlatforms.TabIndex = 27;
+			this.textBoxPlatforms.TextChanged += new System.EventHandler(this.textBoxPlatforms_TextChanged);
+			// 
+			// checkedListBoxPlatforms
+			// 
+			this.checkedListBoxPlatforms.BackColor = System.Drawing.SystemColors.Control;
+			this.checkedListBoxPlatforms.CheckOnClick = true;
+			this.checkedListBoxPlatforms.FormattingEnabled = true;
+			this.checkedListBoxPlatforms.Location = new System.Drawing.Point(146, 352);
+			this.checkedListBoxPlatforms.Name = "checkedListBoxPlatforms";
+			this.checkedListBoxPlatforms.Size = new System.Drawing.Size(196, 94);
+			this.checkedListBoxPlatforms.TabIndex = 30;
+			this.checkedListBoxPlatforms.Visible = false;
+			this.checkedListBoxPlatforms.SelectedIndexChanged += new System.EventHandler(this.checkedListBoxPlatforms_SelectedIndexChanged);
+			// 
+			// buttonBack
+			// 
+			this.buttonBack.BackColor = System.Drawing.Color.Crimson;
+			this.buttonBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.buttonBack.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.buttonBack.ForeColor = System.Drawing.Color.White;
+			this.buttonBack.Location = new System.Drawing.Point(125, 475);
+			this.buttonBack.Name = "buttonBack";
+			this.buttonBack.Size = new System.Drawing.Size(150, 60);
+			this.buttonBack.TabIndex = 31;
+			this.buttonBack.Text = "Go back";
+			this.buttonBack.UseVisualStyleBackColor = false;
+			this.buttonBack.Visible = false;
+			this.buttonBack.Click += new System.EventHandler(this.buttonBack_Click);
+			// 
+			// AddGameForm
+			// 
+			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-			this.ClientSize = new System.Drawing.Size(800, 450);
+			this.BackColor = System.Drawing.SystemColors.ControlLightLight;
+			this.BackgroundImage = global::SpeedrunHavenDesktop.Properties.Resources.gold_background1;
+			this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+			this.ClientSize = new System.Drawing.Size(384, 561);
+			this.Controls.Add(this.buttonBack);
+			this.Controls.Add(this.checkedListBoxPlatforms);
+			this.Controls.Add(this.label7);
+			this.Controls.Add(this.buttonShowPlatforms);
+			this.Controls.Add(this.textBoxPlatforms);
+			this.Controls.Add(this.label6);
+			this.Controls.Add(this.checkedListBoxGenres);
+			this.Controls.Add(this.buttonShowGenres);
+			this.Controls.Add(this.textBoxGenres);
+			this.Controls.Add(this.label5);
+			this.Controls.Add(this.label4);
+			this.Controls.Add(this.label2);
+			this.Controls.Add(this.label3);
+			this.Controls.Add(this.textBoxTrailerLink);
+			this.Controls.Add(this.dateTimePickerReleaseDate);
+			this.Controls.Add(this.textBoxCompany);
+			this.Controls.Add(this.textBoxName);
+			this.Controls.Add(this.buttonAddGame);
+			this.Controls.Add(this.label1);
+			this.MaximizeBox = false;
+			this.Name = "AddGameForm";
+			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "AddGameForm";
+			this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.AddGameForm_FormClosing);
+			this.Click += new System.EventHandler(this.CloseLists);
+			this.ResumeLayout(false);
+			this.PerformLayout();
+
 		}
 
 		#endregion
+
+		private Label label1;
+		private Button buttonAddGame;
+		private TextBox textBoxName;
+		private TextBox textBoxCompany;
+		private DateTimePicker dateTimePickerReleaseDate;
+		private TextBox textBoxTrailerLink;
+		private Label label3;
+		private Label label2;
+		private Label label4;
+		private Label label5;
+		private TextBox textBoxGenres;
+		private Button buttonShowGenres;
+		private CheckedListBox checkedListBoxGenres;
+		private Label label6;
+		private Label label7;
+		private Button buttonShowPlatforms;
+		private TextBox textBoxPlatforms;
+		private CheckedListBox checkedListBoxPlatforms;
+		private Button buttonBack;
 	}
 }

@@ -4,3 +4,18 @@
 	ViewData["Title"] = "Games";
 	Layout = @Model.Layout;
 }
+
+<h1>Games</h1>
+
+<div class="container">
+	<div class="row">
+		@foreach (var game in Model.GameList)
+		{
+			<div class="col">
+				<div class="row"><img src="https://opengameart.org/sites/default/files/styles/medium/public/oga-textures/115038/templategrid_albedo.png"></div>
+				<div class="row">@game.Name</div>
+				<div class="row"><a asp-page="./GameDetails" asp-route-id="@game.ID">More details...</a></div>
+			</div>
+		}
+	</div>
+</div>

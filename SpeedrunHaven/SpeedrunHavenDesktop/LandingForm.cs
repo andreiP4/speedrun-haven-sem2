@@ -18,6 +18,7 @@ namespace SpeedrunHavenDesktop
 		{
 			InitializeComponent();
 			_admin = admin;
+			labelWelcome.Text = $"Welcome, {_admin.Username}!";
 		}
 
 		private void LandingForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -25,11 +26,11 @@ namespace SpeedrunHavenDesktop
 			Application.Exit();
 		}
 
-		private void buttonPendingSubmissions_Click(object sender, EventArgs e)
+		private void buttonSubmissions_Click(object sender, EventArgs e)
 		{
-			PendingSubmissionsForm pendingSubmissionsForm = new PendingSubmissionsForm(_admin);
+			SubmissionsForm submissionsForm = new SubmissionsForm(_admin);
 			this.Hide();
-			pendingSubmissionsForm.ShowDialog();
+			submissionsForm.ShowDialog();
 			this.Close();
 		}
 
@@ -63,6 +64,14 @@ namespace SpeedrunHavenDesktop
 			LoginForm loginForm = new LoginForm();
 			this.Hide();
 			loginForm.ShowDialog();
+			this.Close();
+		}
+
+		private void buttonPendingSubmissions_Click(object sender, EventArgs e)
+		{
+			PendingSubmissionsForm pendingSubmissionsForm = new PendingSubmissionsForm(_admin);
+			this.Hide();
+			pendingSubmissionsForm.ShowDialog();
 			this.Close();
 		}
 	}

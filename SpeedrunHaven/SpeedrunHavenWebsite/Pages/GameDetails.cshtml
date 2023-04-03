@@ -1,0 +1,46 @@
+﻿@page
+@model SpeedrunHavenWebsite.Pages.GameDetailsModel
+@{
+	ViewData["Title"] = @Model.Game.Name;
+	Layout = @Model.Layout;
+}
+
+<div class="container">
+	<div class="row">
+	<div class="col">
+		<img src="https://opengameart.org/sites/default/files/styles/medium/public/oga-textures/115038/templategrid_albedo.png" />
+	</div>
+	<div class="col">
+		<div class="row">
+			Name: @Model.Game.Name
+		</div>
+		<div class="row">
+			Company: @Model.Game.Company
+		</div>
+		<div class="row">
+			Release date: @Model.Game.ReleaseDate
+		</div>
+		<div class="row">
+			<a href ="@Model.Game.TrailerLink">Trailer link:</a>
+		</div>
+		<div class="row">
+			Genres: @Model.Game.Genres
+		</div>
+		<div class="row">
+			Platforms: @Model.Game.Platforms
+		</div>
+		<div class="row">
+			Number of runs: @Model.Game.NumberOfRuns
+		</div>
+		<div class="row">
+			Number of players: @Model.Game.NumberOfPlayers
+		</div>
+		<div class="row">
+			Best time: @Model.Game.BestTime
+		</div>
+		<div class="row">
+			Total time: @Model.Game.TotalTime
+		</div>
+	</div>
+	</div>
+</div>

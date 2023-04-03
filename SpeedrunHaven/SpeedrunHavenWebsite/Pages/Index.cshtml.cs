@@ -24,8 +24,9 @@ namespace SpeedrunHavenWebsite.Pages
 			_logger = logger;
 		}
 
-		public void OnGet(Member member)
+		public void OnGet()
 		{
+
 			UsernameFromSession = HttpContext.Session.GetString("username");
 
 

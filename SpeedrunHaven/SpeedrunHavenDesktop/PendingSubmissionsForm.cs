@@ -42,28 +42,19 @@ namespace SpeedrunHavenDesktop
 			this.Close();
 		}
 
-		private void buttonGames_Click(object sender, EventArgs e)
+		private void buttonApplyFilters_Click(object sender, EventArgs e)
 		{
-			GamesForm gamesForm = new GamesForm(_admin);
-			this.Hide();
-			gamesForm.ShowDialog();
-			this.Close();
+
 		}
 
-		private void buttonMembers_Click(object sender, EventArgs e)
+		private void buttonClearFilters_Click(object sender, EventArgs e)
 		{
-			MembersForm membersForm = new MembersForm(_admin);
-			this.Hide();
-			membersForm.ShowDialog();
-			this.Close();
+
 		}
 
-		private void buttonBans_Click(object sender, EventArgs e)
+		private void buttonReview_Click(object sender, EventArgs e)
 		{
-			BansForm bansForm = new BansForm(_admin);
-			this.Hide();
-			bansForm.ShowDialog();
-			this.Close();
+
 		}
 	}
 }

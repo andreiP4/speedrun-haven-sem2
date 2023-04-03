@@ -45,7 +45,7 @@ namespace ClassLibrary.DAL
 			}
 		}
 
-		public IEnumerable<Member> Read()
+		public Member[] ReadAll()
 		{
 			try
 			{
@@ -136,7 +136,7 @@ namespace ClassLibrary.DAL
 
 		public Member LoginUsername(string username, string password) 
 		{
-			foreach (Member member in Read())
+			foreach (Member member in ReadAll())
 			{
 				if (member.Username == username && member.Password == password)
 					return member;
@@ -146,7 +146,7 @@ namespace ClassLibrary.DAL
 
 		public Member LoginEmail(string email, string password)
 		{
-			foreach (Member member in Read())
+			foreach (Member member in ReadAll())
 			{
 				if (member.Email == email && member.Password == password)
 					return member;

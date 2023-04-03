@@ -28,5 +28,11 @@
     <Compile Update="ReviewSubmissionForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="SubmissionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="UpdateGameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 </Project>

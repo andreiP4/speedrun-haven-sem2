@@ -34,11 +34,11 @@ namespace SpeedrunHavenDesktop
 			this.Close();
 		}
 
-		private void buttonPendingSubmissions_Click(object sender, EventArgs e)
+		private void buttonSubmissions_Click(object sender, EventArgs e)
 		{
-			PendingSubmissionsForm pendingSubmissionsForm = new PendingSubmissionsForm(_admin);
+			SubmissionsForm submissionsForm = new SubmissionsForm(_admin);
 			this.Hide();
-			pendingSubmissionsForm.ShowDialog();
+			submissionsForm.ShowDialog();
 			this.Close();
 		}
 

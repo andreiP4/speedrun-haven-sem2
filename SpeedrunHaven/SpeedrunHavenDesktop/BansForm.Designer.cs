@@ -32,7 +32,7 @@
 			this.buttonHome = new System.Windows.Forms.Button();
 			this.buttonMembers = new System.Windows.Forms.Button();
 			this.buttonGames = new System.Windows.Forms.Button();
-			this.buttonPendingSubmissions = new System.Windows.Forms.Button();
+			this.buttonSubmissions = new System.Windows.Forms.Button();
 			this.SuspendLayout();
 			// 
 			// buttonLogout
@@ -91,19 +91,19 @@
 			this.buttonGames.UseVisualStyleBackColor = false;
 			this.buttonGames.Click += new System.EventHandler(this.buttonGames_Click);
 			// 
-			// buttonPendingSubmissions
+			// buttonSubmissions
 			// 
-			this.buttonPendingSubmissions.BackColor = System.Drawing.Color.MediumSlateBlue;
-			this.buttonPendingSubmissions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-			this.buttonPendingSubmissions.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-			this.buttonPendingSubmissions.ForeColor = System.Drawing.Color.White;
-			this.buttonPendingSubmissions.Location = new System.Drawing.Point(5, 12);
-			this.buttonPendingSubmissions.Name = "buttonPendingSubmissions";
-			this.buttonPendingSubmissions.Size = new System.Drawing.Size(150, 60);
-			this.buttonPendingSubmissions.TabIndex = 5;
-			this.buttonPendingSubmissions.Text = "Pending submissions";
-			this.buttonPendingSubmissions.UseVisualStyleBackColor = false;
-			this.buttonPendingSubmissions.Click += new System.EventHandler(this.buttonPendingSubmissions_Click);
+			this.buttonSubmissions.BackColor = System.Drawing.Color.MediumSlateBlue;
+			this.buttonSubmissions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.buttonSubmissions.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.buttonSubmissions.ForeColor = System.Drawing.Color.White;
+			this.buttonSubmissions.Location = new System.Drawing.Point(5, 12);
+			this.buttonSubmissions.Name = "buttonSubmissions";
+			this.buttonSubmissions.Size = new System.Drawing.Size(150, 60);
+			this.buttonSubmissions.TabIndex = 5;
+			this.buttonSubmissions.Text = "Submissions";
+			this.buttonSubmissions.UseVisualStyleBackColor = false;
+			this.buttonSubmissions.Click += new System.EventHandler(this.buttonSubmissions_Click);
 			// 
 			// BansForm
 			// 
@@ -116,7 +116,8 @@
 			this.Controls.Add(this.buttonHome);
 			this.Controls.Add(this.buttonMembers);
 			this.Controls.Add(this.buttonGames);
-			this.Controls.Add(this.buttonPendingSubmissions);
+			this.Controls.Add(this.buttonSubmissions);
+			this.MaximizeBox = false;
 			this.Name = "BansForm";
 			this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
 			this.Text = "BansForm";
@@ -131,6 +132,6 @@
 		private Button buttonHome;
 		private Button buttonMembers;
 		private Button buttonGames;
-		private Button buttonPendingSubmissions;
+		private Button buttonSubmissions;
 	}
 }

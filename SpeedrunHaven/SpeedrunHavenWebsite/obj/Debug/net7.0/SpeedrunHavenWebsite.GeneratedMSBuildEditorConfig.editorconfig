@@ -24,6 +24,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/andre/source/repos/speedrun-haven/SpeedrunHaven/SpeedrunHavenWebsite/Pages/GameDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2FtZURldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/andre/source/repos/speedrun-haven/SpeedrunHaven/SpeedrunHavenWebsite/Pages/Games.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2FtZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -34,6 +38,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/andre/source/repos/speedrun-haven/SpeedrunHaven/SpeedrunHavenWebsite/Pages/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/andre/source/repos/speedrun-haven/SpeedrunHaven/SpeedrunHavenWebsite/Pages/Logout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9nb3V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/andre/source/repos/speedrun-haven/SpeedrunHaven/SpeedrunHavenWebsite/Pages/MyAccount.cshtml]

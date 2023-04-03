@@ -14,19 +14,19 @@ namespace ClassLibrary.BLL
 	{
 		[Required]
 		[RegularExpression(@"^[a-zA-Z0-9]+$")]
-		public string Username { get; set; }
+		public string Username { get => base.Username; set => base.Username = value; }
 		[Required]
 		[DataType(DataType.Password)]
-		public string Password { get; set; }
+		public string Password { get => base.Password; set => base.Password = value; }
 		[Required]
 		[DataType(DataType.EmailAddress)]
-		public string Email { get; set; }
+		public string Email { get => base.Email; set => base.Email = value; }
 		public DateOnly RegistrationDate { get; private set; }
 		public string ?Country { get; set; }
 		public string UsernameColour { get; set; }
 		public string ProfilePicture { get; set; }
 		public string ?Bio { get; set; }
-		public bool Banned { get; private set; }
+		public bool Banned { get; set; }
 
 		public Member() : base()
 		{

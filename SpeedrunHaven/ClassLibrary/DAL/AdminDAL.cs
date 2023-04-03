@@ -67,7 +67,7 @@ namespace ClassLibrary.DAL
 			}
 		}
 
-		public bool Remove(Admin admin)
+		public bool Delete(Admin admin)
 		{
 			try
 			{
@@ -90,6 +90,34 @@ namespace ClassLibrary.DAL
 			catch (Exception ex)
 			{
 				return false;
+			}
+		}
+
+		public Admin[] ReadAll()
+		{
+			try
+			{
+				List<Admin> admins = new List<Admin>();
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Admin";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+						while (dr.Read())
+						{
+							Admin admin = new Admin(dr[0].ToString(), dr[1].ToString(), dr[2].ToString());
+							admins.Add(admin);
+						}
+					}
+				}
+				return admins.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
 			}
 		}
 	}

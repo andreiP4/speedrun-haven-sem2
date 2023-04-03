@@ -1,4 +1,6 @@
 ﻿using ClassLibrary.BLL;
+using ClassLibrary.Controllers;
+using ClassLibrary.DAL;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,10 +16,19 @@ namespace SpeedrunHavenDesktop
 	public partial class MembersForm : Form
 	{
 		private Admin _admin;
+		private MemberDAL _memberDAL;
+		private UserController _memberController;
 		public MembersForm(Admin admin)
 		{
 			InitializeComponent();
 			_admin = admin;
+			_memberDAL = new();
+			_memberController = new(_memberDAL);
+			
+			foreach (Member member in _memberController.GetAllMembers())
+			{
+				LoadMember(member);
+			}
 		}
 
 		private void MembersForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -34,11 +45,11 @@ namespace SpeedrunHavenDesktop
 			this.Close();
 		}
 
-		private void buttonPendingSubmissions_Click(object sender, EventArgs e)
+		private void buttonSubmissions_Click(object sender, EventArgs e)
 		{
-			PendingSubmissionsForm pendingSubmissionsForm = new PendingSubmissionsForm(_admin);
+			SubmissionsForm submissionsForm = new SubmissionsForm(_admin);
 			this.Hide();
-			pendingSubmissionsForm.ShowDialog();
+			submissionsForm.ShowDialog();
 			this.Close();
 		}
 
@@ -64,6 +75,51 @@ namespace SpeedrunHavenDesktop
 			this.Hide();
 			bansForm.ShowDialog();
 			this.Close();
+		}
+
+		private void buttonApplyFilters_Click(object sender, EventArgs e)
+		{
+			listViewMembers.Items.Clear();
+			foreach (Member member in _memberController.GetAllMembers())
+			{
+				if (member.Username.Contains(textBoxUsername.Text))
+				{
+					if (member.Email.Contains(textBoxEmail.Text))
+					{
+						if (member.Banned == checkBoxBanned.Checked)
+							LoadMember(member);
+					}
+				}
+			}
+		}
+
+		private void buttonClearFilters_Click(object sender, EventArgs e)
+		{
+			listViewMembers.Items.Clear();
+			textBoxUsername.Clear();
+			textBoxEmail.Clear();
+			checkBoxBanned.Checked = false;
+			foreach (Member member in _memberController.GetAllMembers())
+			{
+				LoadMember(member);
+			}
+		}
+
+		private void LoadMember(Member member)
+		{
+			ListViewItem item = new ListViewItem("");
+			item.SubItems.Add(member.Username);
+			item.SubItems.Add(member.Email);
+			item.SubItems.Add(member.RegistrationDate.ToString());
+			if (member.Banned)
+			{
+				item.SubItems.Add("Banned");
+			}
+			else
+			{
+				item.SubItems.Add("Not banned");
+			}
+			listViewMembers.Items.Add(item);
 		}
 	}
 }
