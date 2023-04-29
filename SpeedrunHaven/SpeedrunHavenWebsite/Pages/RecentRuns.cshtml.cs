@@ -8,22 +8,9 @@ namespace SpeedrunHavenWebsite.Pages
     {
 		public string Layout { get; private set; }
 
-		[BindProperty]
-		public string UsernameFromSession { get; set; }
-
 		public void OnGet()
 		{
-			UsernameFromSession = HttpContext.Session.GetString("username");
-
-
-			if (UsernameFromSession != null)
-			{
-				Layout = "_LayoutLoggedIn";
-			}
-			else
-			{
-				Layout = "_Layout";
-			}
+			ViewData["Message"] = HttpContext.Session.GetString("username");
 		}
 	}
 }

@@ -2,13 +2,13 @@
 @model IndexModel
 @{
     ViewData["Title"] = @Model.PageTitle;
-    Layout = @Model.Layout;
+    Layout = "_Layout";
 }
 
 <div class="text-center">
-    @if (Model.UsernameFromSession != null)
+    @if (ViewData["Message"] != null)
     {
-        <h1 class="display-4">Welcome to Speedrun Haven, @Model.UsernameFromSession! </h1>
+        <h1 class="display-4">Welcome to Speedrun Haven, @ViewData["Message"]! </h1>
     }
     else
     {

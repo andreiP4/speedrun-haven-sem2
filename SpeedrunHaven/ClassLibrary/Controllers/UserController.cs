@@ -56,5 +56,14 @@ namespace ClassLibrary.Controllers
 		{
 			return _members.ToArray();
 		}
+
+		public Member GetMemberFromUsername(string username)
+		{
+			foreach (Member member in _members)
+			{
+				if (member.Username == username) return member;
+			}
+			return null;
+		}
 	}
 }

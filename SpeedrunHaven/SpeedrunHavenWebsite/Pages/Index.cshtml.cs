@@ -16,9 +16,6 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public string Layout { get; private set; }
 
-		[BindProperty]
-		public string UsernameFromSession { get; set; }
-
 		public IndexModel(ILogger<IndexModel> logger)
 		{
 			_logger = logger;
@@ -27,18 +24,16 @@ namespace SpeedrunHavenWebsite.Pages
 		public void OnGet()
 		{
 
-			UsernameFromSession = HttpContext.Session.GetString("username");
+			ViewData["Message"] = HttpContext.Session.GetString("username");
 
 
-			if (UsernameFromSession != null)
+			if (ViewData["Message"] != null)
 			{
 				PageTitle = "Speedrun Haven - Logged in";
-				Layout = "_LayoutLoggedIn";
 			}
 			else
 			{
 				PageTitle = "Speedrun Haven - Logged out";
-				Layout = "_Layout";
 			}
 		}
 	}

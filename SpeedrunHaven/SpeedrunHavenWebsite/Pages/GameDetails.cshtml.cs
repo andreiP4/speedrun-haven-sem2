@@ -10,28 +10,16 @@ namespace SpeedrunHavenWebsite.Pages
 	{
 		public string Layout { get; private set; }
 
-		[BindProperty]
-		public string UsernameFromSession { get; set; }
-
 		public Game Game { get; set; }
 
 		public void OnGet(int id)
         {
-			UsernameFromSession = HttpContext.Session.GetString("username");
+			ViewData["Message"] = HttpContext.Session.GetString("username");
 
 			GameDAL _gameDAL = new();
 			GameController _gameController = new(_gameDAL);
 
 			Game = _gameController.GetByID(id);
-
-			if (UsernameFromSession != null)
-			{
-				Layout = "_LayoutLoggedIn";
-			}
-			else
-			{
-				Layout = "_Layout";
-			}
 		}
     }
 }

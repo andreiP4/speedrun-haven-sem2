@@ -25,7 +25,7 @@ namespace SpeedrunHavenWebsite.Pages
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        MemberDAL memberDAL = new();
+        UserDAL userDAL = new();
         
         public void OnGet()
         {
@@ -36,8 +36,8 @@ namespace SpeedrunHavenWebsite.Pages
             
             if (ModelState.IsValid) 
             {
-                Member member = new Member(Username, Password, Email);
-                memberDAL.Create(member);
+                User user = new User(Username, Password, Email);
+                userDAL.Create(user);
 				HttpContext.Session.SetString("username", Username);
 				return RedirectToPage("Index");
             }
