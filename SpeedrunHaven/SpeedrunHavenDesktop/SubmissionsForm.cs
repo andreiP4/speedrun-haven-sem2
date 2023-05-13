@@ -13,11 +13,11 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class SubmissionsForm : Form
 	{
-		private Admin _admin;
-		public SubmissionsForm(Admin admin)
+		private User loggedInUser;
+		public SubmissionsForm(User user)
 		{
 			InitializeComponent();
-			_admin = admin;
+			loggedInUser = user;
 		}
 
 		private void SubmissionsForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -27,7 +27,6 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonLogout_Click(object sender, EventArgs e)
 		{
-			_admin = null;
 			LoginForm loginForm = new LoginForm();
 			this.Hide();
 			loginForm.ShowDialog();
@@ -36,7 +35,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonHome_Click(object sender, EventArgs e)
 		{
-			LandingForm landingForm = new LandingForm(_admin);
+			LandingForm landingForm = new LandingForm(loggedInUser);
 			this.Hide();
 			landingForm.ShowDialog();
 			this.Close();
@@ -44,7 +43,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonGames_Click(object sender, EventArgs e)
 		{
-			GamesForm gamesForm = new GamesForm(_admin);
+			GamesForm gamesForm = new GamesForm(loggedInUser);
 			this.Hide();
 			gamesForm.ShowDialog();
 			this.Close();
@@ -52,7 +51,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonMembers_Click(object sender, EventArgs e)
 		{
-			MembersForm membersForm = new MembersForm(_admin);
+			MembersForm membersForm = new MembersForm(loggedInUser);
 			this.Hide();
 			membersForm.ShowDialog();
 			this.Close();
@@ -60,7 +59,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonBans_Click(object sender, EventArgs e)
 		{
-			BansForm bansForm = new BansForm(_admin);
+			BansForm bansForm = new BansForm(loggedInUser);
 			this.Hide();
 			bansForm.ShowDialog();
 			this.Close();

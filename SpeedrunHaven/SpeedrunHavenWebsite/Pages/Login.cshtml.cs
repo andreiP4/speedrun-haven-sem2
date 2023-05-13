@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
 using ClassLibrary.Controllers;
-using ClassLibrary.DAL;
 using System.ComponentModel.DataAnnotations;
 
 namespace SpeedrunHavenWebsite.Pages
@@ -20,7 +19,7 @@ namespace SpeedrunHavenWebsite.Pages
 		[DataType(DataType.Password)]
 		public string Password { get; set; }
 
-		private MemberDAL MemberDAL = new MemberDAL();
+		private UserController userController = new();
 
 		public void OnGet()
         {
@@ -28,33 +27,25 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public IActionResult OnPost()
 		{
-			Member member = new Member();
-			Member loggedInMember = new Member();
+			User loggedInUser = new User();
 			if (LoginInfo.Contains("@"))
 			{
-				member.LoginEmail(LoginInfo, Password);
-				loggedInMember = MemberDAL.LoginEmail(LoginInfo, Password);
-				if (loggedInMember != null)
+				loggedInUser = userController.LoginEmail(LoginInfo, Password);
+                if (loggedInUser!= null)
 				{
-					if (member.Email == loggedInMember.Email)
-					{
-						HttpContext.Session.SetString("username", loggedInMember.Username);
-						return RedirectToPage("Index");
-					}
+					HttpContext.Session.SetString("username", loggedInUser.Username);
+					return RedirectToPage("Index");
 				}
 				return Page();
 			}
 			else
 			{
-				member.LoginUsername(LoginInfo, Password);
-				loggedInMember = MemberDAL.LoginUsername(LoginInfo, Password);
-				if (loggedInMember != null)
+				loggedInUser = userController.LoginUsername(LoginInfo, Password);
+                if (loggedInUser != null)
 				{
-					if (member.Username == loggedInMember.Username)
-					{
-						HttpContext.Session.SetString("username", loggedInMember.Username);
-						return RedirectToPage("Index");
-					}
+					HttpContext.Session.SetString("username", loggedInUser.Username);
+					return RedirectToPage("Index");
+					
 				}
 				return Page();
 			}

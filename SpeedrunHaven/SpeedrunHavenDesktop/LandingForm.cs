@@ -13,12 +13,12 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class LandingForm : Form
 	{
-		private Admin _admin; 
-		public LandingForm(Admin admin)
+		private User loggedInUser; 
+		public LandingForm(User admin)
 		{
 			InitializeComponent();
-			_admin = admin;
-			labelWelcome.Text = $"Welcome, {_admin.Username}!";
+			loggedInUser = admin;
+			labelWelcome.Text = $"Welcome, {loggedInUser.Username}!";
 		}
 
 		private void LandingForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -28,7 +28,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonSubmissions_Click(object sender, EventArgs e)
 		{
-			SubmissionsForm submissionsForm = new SubmissionsForm(_admin);
+			SubmissionsForm submissionsForm = new SubmissionsForm(loggedInUser);
 			this.Hide();
 			submissionsForm.ShowDialog();
 			this.Close();
@@ -36,7 +36,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonGames_Click(object sender, EventArgs e)
 		{
-			GamesForm gamesForm = new GamesForm(_admin);
+			GamesForm gamesForm = new GamesForm(loggedInUser);
 			this.Hide();
 			gamesForm.ShowDialog();
 			this.Close();
@@ -44,7 +44,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonMembers_Click(object sender, EventArgs e)
 		{
-			MembersForm membersForm = new MembersForm(_admin);
+			MembersForm membersForm = new MembersForm(loggedInUser);
 			this.Hide();
 			membersForm.ShowDialog();
 			this.Close();
@@ -52,7 +52,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonBans_Click(object sender, EventArgs e)
 		{
-			BansForm bansForm = new BansForm(_admin);
+			BansForm bansForm = new BansForm(loggedInUser);
 			this.Hide();
 			bansForm.ShowDialog();
 			this.Close();
@@ -60,7 +60,6 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonLogout_Click(object sender, EventArgs e)
 		{
-			_admin = null;
 			LoginForm loginForm = new LoginForm();
 			this.Hide();
 			loginForm.ShowDialog();
@@ -69,7 +68,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonPendingSubmissions_Click(object sender, EventArgs e)
 		{
-			PendingSubmissionsForm pendingSubmissionsForm = new PendingSubmissionsForm(_admin);
+			PendingSubmissionsForm pendingSubmissionsForm = new PendingSubmissionsForm(loggedInUser);
 			this.Hide();
 			pendingSubmissionsForm.ShowDialog();
 			this.Close();

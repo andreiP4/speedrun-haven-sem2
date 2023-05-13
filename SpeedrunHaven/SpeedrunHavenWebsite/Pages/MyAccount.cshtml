@@ -7,7 +7,7 @@
 <div class="container">
     <div class="row mt-5">
         <div class="col-3">
-            <img src=@Model.Member.ProfilePicture style="width: 100%;" class="border" />
+            <img src=@Model.User.ProfilePicture style="width: 100%;" class="border" />
             <button class="btn btn-primary btn-lg mt-3">Change profile picture</button>
         </div>
         <div class="col-9">
@@ -19,7 +19,7 @@
                     <h5>Username:</h5>
                 </div>
                 <div class="col-3">
-                    <h5 style="color: @Model.Member.UsernameColour">@Model.Member.Username</h5>
+                    <h5 style="color: @Model.User.UsernameColour">@Model.User.Username</h5>
                 </div>
             </div>
 
@@ -28,32 +28,17 @@
                     <h5>Email:</h5>
                 </div>
                 <div class="col-3">
-                    <h5>@Model.Member.Email</h5>
+                    <h5>@Model.User.Email</h5>
                 </div>
             </div>
 
-            <div class="row mt-2">
-                <div class="col-3">
-                    <h5>Password:</h5>
-                </div>
-                <div class="col-3">
-                    <h5>@{string password = "";}
-
-                        @foreach (char c in Model.Member.Password.ToString())
-                        {
-                            password += "*";
-                        }
-                        @password
-                    </h5>
-                </div>
-            </div>
 
             <div class="row mt-2">
                 <div class="col-3">
                     <h5>Country:</h5>
                 </div>
                 <div class="col-3">
-                    <select id="country-select" asp-for = "@Model.Member.Country">
+                    <select id="country-select" asp-for = "@Model.User.Country">
                         @*<option value="">@Model.Member.Country</option>*@
                             <option value="">Select a country...</option>
                             <option value="af">Afghanistan</option>
@@ -311,10 +296,10 @@
                         </select>
 
                     @{
-                        string code = "https://flagcdn.com/16x12/" + Model.Member.Country + ".png";
+                        string code = "https://flagcdn.com/16x12/" + Model.User.Country + ".png";
                     }
 
-                    @if (Model.Member.Country != "")
+                    @if (Model.User.Country != "")
                     {
                         <img src="@code" />
                     }
@@ -349,7 +334,7 @@
                     <h5>Registration date:</h5>
                 </div>
                 <div class="col-3">
-                    <h5>@Model.Member.RegistrationDate</h5>
+                    <h5>@Model.User.RegistrationDate</h5>
                 </div>
             </div>
 

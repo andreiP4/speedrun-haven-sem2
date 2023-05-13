@@ -1,12 +1,11 @@
 using ClassLibrary.Controllers;
-using ClassLibrary.DAL;
 using ClassLibrary.BLL;
 
 namespace SpeedrunHavenDesktop
 {
 	public partial class LoginForm : Form
 	{
-		AdminDAL _adminDAL = new AdminDAL();
+		private UserController userController = new();
 
 		public LoginForm()
 		{
@@ -24,25 +23,26 @@ namespace SpeedrunHavenDesktop
 				return;
 			}
 
-			Admin admin = _adminDAL.Read(username);
+			User loggedInUser = userController.LoginUsername(username, password);
 
-			if (admin != null)
+
+			if (loggedInUser != null)
 			{
-				if (admin.Password == password)
+				if (loggedInUser.IsAdmin)
 				{
-					LandingForm landingForm = new LandingForm(admin);
+					LandingForm landingForm = new LandingForm(loggedInUser);
 					this.Hide();
 					landingForm.ShowDialog();
 					this.Close();
 				}
 				else
 				{
-					MessageBox.Show("Incorrect password!");
+					MessageBox.Show("You do not have access to this application.");
 				}
 			}
 			else
 			{
-				MessageBox.Show("This user does not exist!");
+				MessageBox.Show("Incorrect login details");
 			}
 		}
 	}

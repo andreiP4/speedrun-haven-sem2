@@ -13,11 +13,11 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class PendingSubmissionsForm : Form
 	{
-		private Admin _admin;
-		public PendingSubmissionsForm(Admin admin)
+		private User loggedInUser;
+		public PendingSubmissionsForm(User user)
 		{
 			InitializeComponent();
-			_admin = admin;
+			loggedInUser = user;
 		}
 
 		private void PendingSubmissionsForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -27,7 +27,6 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonLogout_Click(object sender, EventArgs e)
 		{
-			_admin = null;
 			LoginForm loginForm = new LoginForm();
 			this.Hide();
 			loginForm.ShowDialog();
@@ -36,7 +35,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonHome_Click(object sender, EventArgs e)
 		{
-			LandingForm landingForm = new LandingForm(_admin);
+			LandingForm landingForm = new LandingForm(loggedInUser);
 			this.Hide();
 			landingForm.ShowDialog();
 			this.Close();

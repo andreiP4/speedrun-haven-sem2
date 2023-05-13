@@ -5,65 +5,49 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ClassLibrary.Interfaces;
 
 namespace ClassLibrary.Controllers
 {
 	public class UserController
 	{
-		private AdminDAL _adminDAL = new();
-		private MemberDAL _memberDAL = new();
-		private List<Admin> _admins = new();
-		private List<Member> _members = new();
-		public UserController(AdminDAL adminDAL)
+		private IUserManagement userManager = new UserDAL();
+		public UserController()
 		{
-			_adminDAL = adminDAL;
-			foreach (Admin admin in _adminDAL.ReadAll())
+		}
+
+		public void Create(User user)
+		{
+			userManager.Create(user);
+		}
+
+		public void Delete(User user) 
+		{
+			userManager.Delete(user);
+		}
+
+		public User[] ReadAll()
+		{
+			return userManager.ReadAll();
+		}
+
+		public User GetUserFromUsername(string username)
+		{
+			foreach (User user in ReadAll())
 			{
-				Add(admin);
-			}
-		}
-
-		public UserController(MemberDAL memberDAL)
-		{
-			_memberDAL = memberDAL;
-			foreach (Member member in _memberDAL.ReadAll())
-			{
-				Add(member);
-			}
-		}
-
-		public void Add(Admin admin)
-		{
-			_admins.Add(admin);
-		}
-
-		public void Add(Member member)
-		{
-			_members.Add(member);
-		}
-
-		public void Remove(Member member) 
-		{
-			_members.Remove(member);
-		}
-
-		public Admin[] GetAllAdmins()
-		{
-			return _admins.ToArray();
-		}
-
-		public Member[] GetAllMembers()
-		{
-			return _members.ToArray();
-		}
-
-		public Member GetMemberFromUsername(string username)
-		{
-			foreach (Member member in _members)
-			{
-				if (member.Username == username) return member;
+				if (user.Username == username) return user;
 			}
 			return null;
 		}
-	}
+
+		public User LoginUsername(string username, string password)
+		{
+			return userManager.LoginUsername(username, password);
+		}
+
+        public User LoginEmail(string email, string password)
+        {
+            return userManager.LoginEmail(email, password);
+        }
+    }
 }

@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "f5ZyxIjVOpOb9ejbnOKD0RmZo/g6PyLd2IV3hwUj1//A0sGk8LAYuU1TtMhLrnNxXZntawbx5CJ1WwCeC2n47Q==",
+  "dgSpecHash": "I6kXH6boqx00bPwbIvaBHTENsiUNd8rx6wqjzTVb7mfClTusmddS69iRYXCihDFNIdLeBLA+ED8NB9cDWCqw5A==",
   "success": true,
   "projectFilePath": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\SpeedrunHavenWebsite.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\andre\\.nuget\\packages\\azure.core\\1.25.0\\azure.core.1.25.0.nupkg.sha512",
     "C:\\Users\\andre\\.nuget\\packages\\azure.identity\\1.7.0\\azure.identity.1.7.0.nupkg.sha512",
+    "C:\\Users\\andre\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
     "C:\\Users\\andre\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\1.1.1\\microsoft.bcl.asyncinterfaces.1.1.1.nupkg.sha512",
     "C:\\Users\\andre\\.nuget\\packages\\microsoft.csharp\\4.5.0\\microsoft.csharp.4.5.0.nupkg.sha512",
     "C:\\Users\\andre\\.nuget\\packages\\microsoft.data.sqlclient\\5.1.0-preview2.22314.2\\microsoft.data.sqlclient.5.1.0-preview2.22314.2.nupkg.sha512",

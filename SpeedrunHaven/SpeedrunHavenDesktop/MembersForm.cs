@@ -1,6 +1,7 @@
 ﻿using ClassLibrary.BLL;
 using ClassLibrary.Controllers;
 using ClassLibrary.DAL;
+using ClassLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,19 +16,16 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class MembersForm : Form
 	{
-		private Admin _admin;
-		private MemberDAL _memberDAL;
-		private UserController _memberController;
-		public MembersForm(Admin admin)
+		private User loggedInUser;
+		private UserController userController = new();
+		public MembersForm(User admin)
 		{
 			InitializeComponent();
-			_admin = admin;
-			_memberDAL = new();
-			_memberController = new(_memberDAL);
+			loggedInUser = admin;
 			
-			foreach (Member member in _memberController.GetAllMembers())
+			foreach (User user in userController.ReadAll())
 			{
-				LoadMember(member);
+				LoadMember(user);
 			}
 		}
 
@@ -38,7 +36,6 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonLogout_Click(object sender, EventArgs e)
 		{
-			_admin = null;
 			LoginForm loginForm = new LoginForm();
 			this.Hide();
 			loginForm.ShowDialog();
@@ -47,7 +44,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonSubmissions_Click(object sender, EventArgs e)
 		{
-			SubmissionsForm submissionsForm = new SubmissionsForm(_admin);
+			SubmissionsForm submissionsForm = new SubmissionsForm(loggedInUser);
 			this.Hide();
 			submissionsForm.ShowDialog();
 			this.Close();
@@ -55,7 +52,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonGames_Click(object sender, EventArgs e)
 		{
-			GamesForm gamesForm = new GamesForm(_admin);
+			GamesForm gamesForm = new GamesForm(loggedInUser);
 			this.Hide();
 			gamesForm.ShowDialog();
 			this.Close();
@@ -63,7 +60,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonHome_Click(object sender, EventArgs e)
 		{
-			LandingForm landingForm = new LandingForm(_admin);
+			LandingForm landingForm = new LandingForm(loggedInUser);
 			this.Hide();
 			landingForm.ShowDialog();
 			this.Close();
@@ -71,7 +68,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonBans_Click(object sender, EventArgs e)
 		{
-			BansForm bansForm = new BansForm(_admin);
+			BansForm bansForm = new BansForm(loggedInUser);
 			this.Hide();
 			bansForm.ShowDialog();
 			this.Close();
@@ -80,14 +77,14 @@ namespace SpeedrunHavenDesktop
 		private void buttonApplyFilters_Click(object sender, EventArgs e)
 		{
 			listViewMembers.Items.Clear();
-			foreach (Member member in _memberController.GetAllMembers())
+			foreach (User user in userController.ReadAll())
 			{
-				if (member.Username.Contains(textBoxUsername.Text))
+				if (user.Username.Contains(textBoxUsername.Text))
 				{
-					if (member.Email.Contains(textBoxEmail.Text))
+					if (user.Email.Contains(textBoxEmail.Text))
 					{
-						if (member.Banned == checkBoxBanned.Checked)
-							LoadMember(member);
+						if (user.Banned == checkBoxBanned.Checked)
+							LoadMember(user);
 					}
 				}
 			}
@@ -99,19 +96,19 @@ namespace SpeedrunHavenDesktop
 			textBoxUsername.Clear();
 			textBoxEmail.Clear();
 			checkBoxBanned.Checked = false;
-			foreach (Member member in _memberController.GetAllMembers())
+			foreach (User user in userController.ReadAll())
 			{
-				LoadMember(member);
+				LoadMember(user);
 			}
 		}
 
-		private void LoadMember(Member member)
+		private void LoadMember(User user)
 		{
 			ListViewItem item = new ListViewItem("");
-			item.SubItems.Add(member.Username);
-			item.SubItems.Add(member.Email);
-			item.SubItems.Add(member.RegistrationDate.ToString());
-			if (member.Banned)
+			item.SubItems.Add(user.Username);
+			item.SubItems.Add(user.Email);
+			item.SubItems.Add(user.RegistrationDate.ToString());
+			if (user.Banned == true)
 			{
 				item.SubItems.Add("Banned");
 			}

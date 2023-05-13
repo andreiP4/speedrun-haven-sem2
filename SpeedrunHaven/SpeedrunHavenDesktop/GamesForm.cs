@@ -15,17 +15,14 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class GamesForm : Form
 	{
-		private Admin _admin;
-		private GameDAL _gameDAL;
-		private GameController _gameController;
-		public GamesForm(Admin admin)
+		private User loggedInUser;
+		private GameController gameController = new();
+		public GamesForm(User user)
 		{
 			InitializeComponent();
-			_admin = admin;
-			_gameDAL = new();
-			_gameController = new GameController(_gameDAL);
+			loggedInUser = user;
 
-			foreach (Game game in _gameController.GetAll())
+			foreach (Game game in gameController.ReadAll())
 			{
 				LoadGame(game);
 			}
@@ -38,7 +35,6 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonLogout_Click(object sender, EventArgs e)
 		{
-			_admin = null;
 			LoginForm loginForm = new LoginForm();
 			this.Hide();
 			loginForm.ShowDialog();
@@ -47,7 +43,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonSubmissions_Click(object sender, EventArgs e)
 		{
-			SubmissionsForm submissionsForm = new SubmissionsForm(_admin);
+			SubmissionsForm submissionsForm = new SubmissionsForm(loggedInUser);
 			this.Hide();
 			submissionsForm.ShowDialog();
 			this.Close();
@@ -55,7 +51,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonHome_Click(object sender, EventArgs e)
 		{
-			LandingForm landingForm = new LandingForm(_admin);
+			LandingForm landingForm = new LandingForm(loggedInUser);
 			this.Hide();
 			landingForm.ShowDialog();
 			this.Close();
@@ -63,7 +59,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonMembers_Click(object sender, EventArgs e)
 		{
-			MembersForm membersForm = new MembersForm(_admin);
+			MembersForm membersForm = new MembersForm(loggedInUser);
 			this.Hide();
 			membersForm.ShowDialog();
 			this.Close();
@@ -71,7 +67,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonBans_Click(object sender, EventArgs e)
 		{
-			BansForm bansForm = new BansForm(_admin);
+			BansForm bansForm = new BansForm(loggedInUser);
 			this.Hide();
 			bansForm.ShowDialog();
 			this.Close();
@@ -79,7 +75,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonAddGame_Click(object sender, EventArgs e)
 		{
-			AddGameForm addGameForm = new AddGameForm(_admin);
+			AddGameForm addGameForm = new AddGameForm(loggedInUser);
 			this.Hide();
 			addGameForm.ShowDialog();
 			this.Close();
@@ -96,7 +92,7 @@ namespace SpeedrunHavenDesktop
 		private void buttonApplyFilters_Click(object sender, EventArgs e)
 		{
 			listViewGames.Items.Clear();
-			foreach (Game game in _gameController.GetAll())
+			foreach (Game game in gameController.ReadAll())
 			{
 				if (game.Name.Contains(textBoxGame.Text))
 				{
@@ -113,7 +109,7 @@ namespace SpeedrunHavenDesktop
 			listViewGames.Items.Clear();
 			textBoxGame.Clear();
 			textBoxCompany.Clear();
-			foreach (Game game in _gameController.GetAll())
+			foreach (Game game in gameController.ReadAll())
 			{
 				LoadGame(game);
 			}
@@ -124,10 +120,9 @@ namespace SpeedrunHavenDesktop
 			if (listViewGames.SelectedIndices.Count > 0)
 			{
 				int index = Convert.ToInt32(listViewGames.SelectedItems[0].SubItems[0].Text);
-				_gameDAL.Delete(_gameController.GetByID(index));
-				_gameController.Remove(_gameController.GetByID(index));
+				gameController.Delete(gameController.GetByID(index));
 				listViewGames.Items.Clear();
-				foreach (Game game in _gameController.GetAll())
+				foreach (Game game in gameController.ReadAll())
 				{
 					LoadGame(game);
 				}

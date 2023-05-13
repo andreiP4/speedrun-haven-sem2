@@ -1,4 +1,5 @@
 ﻿using ClassLibrary.BLL;
+using ClassLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace ClassLibrary.DAL
 {
-	public class GameDAL : BaseDAL
+	public class GameDAL : BaseDAL, IGameManagement
 	{
 		public bool Create(Game game)
 		{

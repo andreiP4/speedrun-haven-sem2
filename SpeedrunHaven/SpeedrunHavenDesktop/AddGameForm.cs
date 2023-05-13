@@ -15,13 +15,12 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class AddGameForm : Form
 	{
-		private Admin _admin;
-		private GameDAL _gameDAL;
-		public AddGameForm(Admin admin)
+		private User loggedInUser;
+		private GameController gameController = new GameController();
+		public AddGameForm(User user)
 		{
 			InitializeComponent();
-			_admin = admin;
-			_gameDAL = new GameDAL();
+			loggedInUser = user;
 			checkedListBoxGenres.DataSource = Enum.GetValues(typeof(EnumGenre));
 			checkedListBoxPlatforms.DataSource = Enum.GetValues(typeof(EnumPlatform));
 			buttonBack.Visible = true;
@@ -122,7 +121,7 @@ namespace SpeedrunHavenDesktop
 		private void buttonAddGame_Click(object sender, EventArgs e)
 		{
 			Game game = new Game(textBoxName.Text, textBoxCompany.Text, dateTimePickerReleaseDate.Value, textBoxTrailerLink.Text, textBoxGenres.Text, textBoxPlatforms.Text);
-			if (_gameDAL.Create(game))
+			if (gameController.Create(game))
 			{
 				MessageBox.Show("Game added successfully!");
 			}
@@ -140,7 +139,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonBack_Click(object sender, EventArgs e)
 		{
-			GamesForm gamesForm = new GamesForm(_admin);
+			GamesForm gamesForm = new GamesForm(loggedInUser);
 			this.Hide();
 			gamesForm.ShowDialog();
 			this.Close();

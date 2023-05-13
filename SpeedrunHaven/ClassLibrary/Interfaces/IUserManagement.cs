@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClassLibrary.BLL;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,12 @@ namespace ClassLibrary.Interfaces
 {
     public interface IUserManagement
     {
-
+        public bool Create(User user);
+        public User[] ReadAll();
+        public bool Update(User user);
+        public bool Delete(User user);
+        public User LoginUsername(string username, string password);
+        public User LoginEmail(string email, string password);
+        public User GetUserFromUsername(string username); 
     }
 }

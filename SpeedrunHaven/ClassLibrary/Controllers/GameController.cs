@@ -1,5 +1,6 @@
 ﻿using ClassLibrary.BLL;
 using ClassLibrary.DAL;
+using ClassLibrary.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,35 +12,29 @@ namespace ClassLibrary.Controllers
 {
     public class GameController
     {
-        private GameDAL _gameDAL = new();
-        private List<Game> _games = new();
-        public GameController(GameDAL gameDAL)
+        private IGameManagement gameManager = new GameDAL();
+        public GameController()
         {
-            _gameDAL = gameDAL;
-            foreach (Game game in _gameDAL.ReadAll())
-            {
-                Add(game);
-            }
         }
 
-        public void Add(Game game)
+        public void Create(Game game)
         {
-            _games.Add(game);
+            gameManager.Create(game);
         }
 
-        public void Remove(Game game)
+        public void Delete(Game game)
         {
-            _games.Remove(game);
+            gameManager.Delete(game);
         }
 
-        public Game[] GetAll()
+        public Game[] ReadAll()
         {
-            return _games.ToArray();
+            return gameManager.ReadAll();
         }
 
         public Game GetByID(int id)
         {
-            foreach (Game game in _games)
+            foreach (Game game in ReadAll())
             {
                 if (game.ID == id) return game;
             }

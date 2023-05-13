@@ -4,7 +4,6 @@ using ClassLibrary.BLL;
 using Microsoft.AspNetCore.Http;
 using ClassLibrary.Controllers;
 using System.ComponentModel.DataAnnotations;
-using ClassLibrary.DAL;
 
 namespace SpeedrunHavenWebsite.Pages
 {
@@ -25,7 +24,7 @@ namespace SpeedrunHavenWebsite.Pages
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        UserDAL userDAL = new();
+        private UserController userController = new();
         
         public void OnGet()
         {
@@ -37,7 +36,7 @@ namespace SpeedrunHavenWebsite.Pages
             if (ModelState.IsValid) 
             {
                 User user = new User(Username, Password, Email);
-                userDAL.Create(user);
+                userController.Create(user);
 				HttpContext.Session.SetString("username", Username);
 				return RedirectToPage("Index");
             }
