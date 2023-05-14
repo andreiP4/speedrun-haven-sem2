@@ -13,11 +13,15 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public IEnumerable<Game> GameList { get; set; }
 
-		public void OnGet()
+		public int ID { get; private set; }
+
+		public void OnGet(int id)
         {
 			ViewData["Message"] = HttpContext.Session.GetString("username");
 
-			GameList = new GameDAL().ReadAll();
+			ID = id;
+
+			GameList = new GameDAL().ReadOnePage(ID);
 		}
     }
 }

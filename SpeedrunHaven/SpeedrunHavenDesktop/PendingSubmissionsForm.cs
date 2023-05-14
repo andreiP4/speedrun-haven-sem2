@@ -1,4 +1,6 @@
 ﻿using ClassLibrary.BLL;
+using ClassLibrary.Controllers;
+using ClassLibrary.DAL;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,10 +16,16 @@ namespace SpeedrunHavenDesktop
 	public partial class PendingSubmissionsForm : Form
 	{
 		private User loggedInUser;
+		private SubmissionController submissionController = new(new SubmissionDAL());
 		public PendingSubmissionsForm(User user)
 		{
 			InitializeComponent();
 			loggedInUser = user;
+
+			foreach(Submission submission in submissionController.ReadAllPendingRanked())
+			{
+				LoadSubmission(submission);
+			}
 		}
 
 		private void PendingSubmissionsForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -39,6 +47,17 @@ namespace SpeedrunHavenDesktop
 			this.Hide();
 			landingForm.ShowDialog();
 			this.Close();
+		}
+
+		private void LoadSubmission(Submission submission)
+		{
+			ListViewItem item = new ListViewItem(submission.Id.ToString());
+			item.SubItems.Add(submission.User.Username);
+			item.SubItems.Add(submission.Game.Name);
+			item.SubItems.Add(submission.Platform.ToString());
+			item.SubItems.Add(submission.Date.ToShortDateString());
+			item.SubItems.Add(submission.TotalTime.ToString());
+			listViewPendingSubmissions.Items.Add(item);
 		}
 
 		private void buttonApplyFilters_Click(object sender, EventArgs e)

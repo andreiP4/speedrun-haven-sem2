@@ -8,8 +8,6 @@ namespace ClassLibrary.BLL
 {
 	public class Game
 	{
-		private List<EnumGenre> _genres = new();
-		private List<EnumPlatform> _platforms = new();
 		public int ID { get; set; }
 		public string Name { get; set; }
 		public string Company { get; set; }
@@ -19,10 +17,11 @@ namespace ClassLibrary.BLL
 		public string TrailerLink { get; set; }
 		public int NumberOfRuns { get; set; }
 		public int NumberOfPlayers { get; set; }
-		public string BestTime { get; set; }
-		public string TotalTime { get; set; }
+		public TimeOnly BestTime { get; set; }
+		public TimeOnly TotalTime { get; set; }
+		public string PictureLink { get; set; }
 
-		public Game(int id, string name, string company, DateTime releaseDate, string trailerLink, string genres, string platforms)
+		public Game(int id, string name, string company, DateTime releaseDate, string trailerLink, int noOfRuns, int noOfPlayers, TimeOnly bestTime, TimeOnly totalTime, string genres, string platforms, string pictureLink)
 		{
 			ID = id;
 			Name = name;
@@ -31,13 +30,14 @@ namespace ClassLibrary.BLL
 			TrailerLink = trailerLink;
 			Genres = genres;
 			Platforms = platforms;
-			NumberOfRuns = 0;
-			NumberOfPlayers = 0;
-			BestTime = TimeOnly.MinValue.ToString();
-			TotalTime = TimeOnly.MinValue.ToString();
+			NumberOfRuns = noOfRuns;
+			NumberOfPlayers = noOfPlayers;
+			BestTime = bestTime;
+			TotalTime = totalTime;
+			PictureLink = pictureLink;
 		}
 
-		public Game(string name, string company, DateTime releaseDate, string trailerLink, string genres, string platforms)
+		public Game(string name, string company, DateTime releaseDate, string trailerLink, string genres, string platforms, string pictureLink)
 		{
 			Name = name;
 			Company = company;
@@ -47,8 +47,9 @@ namespace ClassLibrary.BLL
 			Platforms = platforms;
 			NumberOfRuns = 0;
 			NumberOfPlayers = 0;
-			BestTime = TimeOnly.MinValue.ToString();
-			TotalTime = TimeOnly.MinValue.ToString();
+			BestTime = TimeOnly.MinValue;
+			TotalTime = TimeOnly.MinValue;
+			PictureLink = pictureLink;
 		}
 	}
 }

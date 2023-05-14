@@ -12,19 +12,15 @@ namespace ClassLibrary.Controllers
 {
     public class GameController
     {
-        private IGameManagement gameManager = new GameDAL();
-        public GameController()
+        private IGameManagement gameManager;
+        public GameController(IGameManagement _gameManager)
         {
+            gameManager = _gameManager;
         }
 
-        public void Create(Game game)
+        public bool Create(Game game)
         {
-            gameManager.Create(game);
-        }
-
-        public void Delete(Game game)
-        {
-            gameManager.Delete(game);
+            return gameManager.Create(game);
         }
 
         public Game[] ReadAll()
@@ -32,13 +28,34 @@ namespace ClassLibrary.Controllers
             return gameManager.ReadAll();
         }
 
-        public Game GetByID(int id)
+        public Game[] ReadOnePage(int page)
         {
-            foreach (Game game in ReadAll())
-            {
-                if (game.ID == id) return game;
-            }
-            return null;
+            return gameManager.ReadOnePage(page);
+        }
+
+        public Game? ReadByID(int id)
+        {
+            return gameManager.ReadById(id);
+        }
+
+        public Game[] ReadAllByName(string name)
+        {
+            return gameManager.ReadAllByName(name);
+        }
+
+        public Game[] ReadAllByCompany(string company)
+        {
+            return gameManager.ReadAllByCompany(company);
+        }
+
+        public bool Update(Game game)
+        {
+            return gameManager.Update(game);
+        }
+        
+        public bool Delete(Game game)
+        {
+            return gameManager.Delete(game);
         }
     }
 }

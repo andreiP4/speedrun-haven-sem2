@@ -19,7 +19,7 @@ namespace SpeedrunHavenWebsite.Pages
 		[DataType(DataType.Password)]
 		public string Password { get; set; }
 
-		private UserController userController = new();
+		private UserController userController = new(new UserDAL());
 
 		public void OnGet()
         {

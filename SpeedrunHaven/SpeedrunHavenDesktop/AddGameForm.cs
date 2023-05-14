@@ -16,7 +16,7 @@ namespace SpeedrunHavenDesktop
 	public partial class AddGameForm : Form
 	{
 		private User loggedInUser;
-		private GameController gameController = new GameController();
+		private GameController gameController = new GameController(new GameDAL());
 		public AddGameForm(User user)
 		{
 			InitializeComponent();
@@ -102,6 +102,7 @@ namespace SpeedrunHavenDesktop
 			textBoxTrailerLink.Text = string.Empty;
 			textBoxGenres.Text = string.Empty;
 			textBoxPlatforms.Text = string.Empty;
+			textBoxPictureLink.Text = string.Empty;
 
 			foreach (int i in checkedListBoxGenres.CheckedIndices)
 			{
@@ -120,7 +121,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonAddGame_Click(object sender, EventArgs e)
 		{
-			Game game = new Game(textBoxName.Text, textBoxCompany.Text, dateTimePickerReleaseDate.Value, textBoxTrailerLink.Text, textBoxGenres.Text, textBoxPlatforms.Text);
+			Game game = new Game(textBoxName.Text, textBoxCompany.Text, dateTimePickerReleaseDate.Value, textBoxTrailerLink.Text, textBoxGenres.Text, textBoxPlatforms.Text, textBoxPictureLink.Text);
 			if (gameController.Create(game))
 			{
 				MessageBox.Show("Game added successfully!");
@@ -177,7 +178,7 @@ namespace SpeedrunHavenDesktop
 
 		private void CheckValidState(object sender, EventArgs e)
 		{
-			if (textBoxName.Text.Length > 0 && textBoxCompany.Text.Length > 0 && dateTimePickerReleaseDate.Value.ToString().Length > 0 && textBoxTrailerLink.Text.Length > 0 && textBoxGenres.Text.Length > 0 && textBoxPlatforms.Text.Length > 0)
+			if (textBoxName.Text.Length > 0 && textBoxCompany.Text.Length > 0 && dateTimePickerReleaseDate.Value.ToString().Length > 0 && textBoxTrailerLink.Text.Length > 0 && textBoxGenres.Text.Length > 0 && textBoxPlatforms.Text.Length > 0 && textBoxPictureLink.Text.Length > 0)
 			{
 				buttonAddGame.Visible = true;
 				buttonBack.Visible = false;
@@ -188,5 +189,10 @@ namespace SpeedrunHavenDesktop
 				buttonBack.Visible = true;
 			}
 		}
-	}
+
+        private void textBoxPictureLink_TextChanged(object sender, EventArgs e)
+        {
+            CheckValidState(sender, e);
+        }
+    }
 }

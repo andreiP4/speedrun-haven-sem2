@@ -12,10 +12,44 @@
 		@foreach (var game in Model.GameList)
 		{
 			<div class="col">
-				<div class="row"><img src="https://opengameart.org/sites/default/files/styles/medium/public/oga-textures/115038/templategrid_albedo.png"></div>
+				<div class="row"><img src=@game.PictureLink style="height: 400px; width: 300px;" ></div>
 				<div class="row">@game.Name</div>
-				<div class="row"><a asp-page="./GameDetails" asp-route-id="@game.ID">More details...</a></div>
+				<button class="btn btn-primary" asp-page="./GameDetails" asp-route-id="@game.ID">More details...</button>
 			</div>
 		}
 	</div>
 </div>
+
+<nav aria-label="Game navigation">
+	<ul class="pagination justify-content-center">
+		@{
+			int a = Model.ID - 1;
+			if (a == -1)
+			{
+				<li class="page-item"><a class="page-link disabled">Previous</a></li>
+			}
+			else
+			{
+				<li class="page-item"><a asp-page="/Games" asp-route-id="@a" class="page-link">Previous</a></li>
+			}
+		}
+		@{
+			for (int i = 1; i <= Model.GameList.Count()/16 + 1; i++)
+			{
+				int j = i - 1;
+				<li class="page-item"><a asp-page="/Games" asp-route-id="@j" class="page-link">@i</a></li>
+			}
+		}
+		@{
+			int b = Model.ID + 1;
+			if (b > Model.GameList.Count() / 16 + 1)
+			{
+				<li class="page-item"><a class="page-link disabled">Next</a></li>
+			}
+			else
+			{
+				<li class="page-item"><a asp-page="/Games" asp-route-id="@b" class="page-link">Next</a></li>
+			}
+		}
+	</ul>
+</nav>

@@ -11,19 +11,20 @@ namespace ClassLibrary.Controllers
 {
 	public class UserController
 	{
-		private IUserManagement userManager = new UserDAL();
-		public UserController()
+		private IUserManagement userManager;
+		public UserController(IUserManagement _userManager)
 		{
+			userManager = _userManager;
 		}
 
-		public void Create(User user)
+		public bool Create(User user)
 		{
-			userManager.Create(user);
+			return userManager.Create(user);
 		}
 
-		public void Delete(User user) 
+		public bool Update(User user)
 		{
-			userManager.Delete(user);
+			return userManager.Update(user);
 		}
 
 		public User[] ReadAll()
@@ -31,23 +32,34 @@ namespace ClassLibrary.Controllers
 			return userManager.ReadAll();
 		}
 
-		public User GetUserFromUsername(string username)
+		public User? GetUserFromUsername(string username)
 		{
-			foreach (User user in ReadAll())
-			{
-				if (user.Username == username) return user;
-			}
-			return null;
+			return userManager.GetUserFromUsername(username);
 		}
 
-		public User LoginUsername(string username, string password)
+		public User? GetUserFromId(int id)
+		{
+			return userManager.GetUserFromId(id);
+		}
+
+		public bool Delete(User user)
+		{
+			return userManager.Delete(user);
+		}
+
+		public User? LoginUsername(string username, string password)
 		{
 			return userManager.LoginUsername(username, password);
 		}
 
-        public User LoginEmail(string email, string password)
+        public User? LoginEmail(string email, string password)
         {
             return userManager.LoginEmail(email, password);
         }
+
+		public User? LoginUsernameAdmin(string username, string password)
+		{
+			return userManager.LoginUsernameAdmin(username, password);
+		}
     }
 }

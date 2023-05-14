@@ -5,10 +5,11 @@
 	Layout = "_Layout";
 }
 
+
 <div class="container">
 	<div class="row">
 	<div class="col">
-		<img src="https://opengameart.org/sites/default/files/styles/medium/public/oga-textures/115038/templategrid_albedo.png" />
+		<img src=@Model.Game.PictureLink />
 	</div>
 	<div class="col">
 		<div class="row">
@@ -18,10 +19,10 @@
 			Company: @Model.Game.Company
 		</div>
 		<div class="row">
-			Release date: @Model.Game.ReleaseDate
+			Release date: @Model.Game.ReleaseDate.ToShortDateString()
 		</div>
 		<div class="row">
-			<a href ="@Model.Game.TrailerLink">Trailer link:</a>
+			<a href ="@Model.Game.TrailerLink">Trailer link</a>
 		</div>
 		<div class="row">
 			Genres: @Model.Game.Genres

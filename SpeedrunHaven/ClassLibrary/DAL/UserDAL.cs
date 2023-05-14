@@ -17,7 +17,7 @@ namespace ClassLibrary.DAL
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "INSERT INTO [User] (Username, Password, Salt, Email, RegistrationDate, Country, UsernameColour, ProfilePicture, Bio, Banned, IsAdmin) VALUES (@username, @password, @salt, @email, @registrationDate, @country, @usernameColour, @profilePicture, @bio, @banned, @isAdmin)";
+                    string sql = "INSERT INTO [User] (Username, Password, Salt, Email, RegistrationDate, UsernameColour, ProfilePicture, Bio, Banned, IsAdmin) VALUES (@username, @password, @salt, @email, @registrationDate, @usernameColour, @profilePicture, @bio, @banned, @isAdmin)";
 
                     string salt = BCrypt.Net.BCrypt.GenerateSalt();
                     string hashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password, salt);
@@ -30,7 +30,7 @@ namespace ClassLibrary.DAL
                         cmd.Parameters.AddWithValue("@salt", salt);
                         cmd.Parameters.AddWithValue("@email", user.Email);
                         cmd.Parameters.AddWithValue("@registrationDate", user.RegistrationDate.ToDateTime(TimeOnly.MinValue));
-                        cmd.Parameters.AddWithValue("@country", user.Country ?? (object)DBNull.Value);
+                        //cmd.Parameters.AddWithValue("@country", user.Country ?? (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@usernameColour", user.UsernameColour);
                         cmd.Parameters.AddWithValue("@profilePicture", user.ProfilePicture);
                         cmd.Parameters.AddWithValue("@bio", user.Bio ?? (object)DBNull.Value);
@@ -68,7 +68,67 @@ namespace ClassLibrary.DAL
 
                         while (dr.Read())
                         {
-                            users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), dr[9].ToString(), Convert.ToBoolean(dr[10]), Convert.ToBoolean(dr[11])));
+                            users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10])));
+                        }
+                    }
+
+                }
+                return users.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public User[] ReadAllBanned()
+        {
+            try
+            {
+                List<User> users = new();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM [User] WHERE Banned = @banned";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@banned", true);
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10])));
+                        }
+                    }
+
+                }
+                return users.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public User[] ReadAllAdmins()
+        {
+            try
+            {
+                List<User> users = new();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM [User] WHERE IsAdmin = @isAdmin";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@isAdmin", true);
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10])));
                         }
                     }
 
@@ -87,7 +147,7 @@ namespace ClassLibrary.DAL
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "UPDATE [User] SET Username = @username, Password = @password, Email = @email, Country = @country, UsernameColour = @usernameColour, ProfilePicture = @profilePicture, Bio = @bio, Banned = @banned WHERE Id = @id";
+                    string sql = "UPDATE [User] SET Username = @username, Password = @password, Email = @email, UsernameColour = @usernameColour, ProfilePicture = @profilePicture, Bio = @bio, Banned = @banned WHERE Id = @id";
 
                     string salt = GetSalt(user);
                     string hashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password, salt);
@@ -98,7 +158,7 @@ namespace ClassLibrary.DAL
                         cmd.Parameters.AddWithValue("@username", user.Username);
                         cmd.Parameters.AddWithValue("@password", user.Password);
                         cmd.Parameters.AddWithValue("@email", user.Email);
-                        cmd.Parameters.AddWithValue("@country", user.Country ?? (object)DBNull.Value);
+                        //cmd.Parameters.AddWithValue("@country", user.Country ?? (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@usernameColour", user.UsernameColour);
                         cmd.Parameters.AddWithValue("@profilePicture", user.ProfilePicture);
                         cmd.Parameters.AddWithValue("@bio", user.Bio ?? (object)DBNull.Value);
@@ -144,7 +204,7 @@ namespace ClassLibrary.DAL
             }
         }
 
-        public string GetSalt(User user)
+        public string? GetSalt(User user)
         {
             try
             {
@@ -175,7 +235,7 @@ namespace ClassLibrary.DAL
             }
         }
 
-        public User LoginUsername(string username, string password)
+        public User? LoginUsername(string username, string password)
         {
             foreach (User user in ReadAll())
             {
@@ -188,7 +248,7 @@ namespace ClassLibrary.DAL
             return null;
         }
 
-        public User LoginEmail(string email, string password)
+        public User? LoginEmail(string email, string password)
         {
             foreach (User user in ReadAll())
             { 
@@ -201,11 +261,76 @@ namespace ClassLibrary.DAL
             return null;
         }
 
-        public User GetUserFromUsername(string username)
+        public User? GetUserFromUsername(string username)
         {
-            foreach (User user in ReadAll())
+            try
             {
-                if (user.Username == username)
+                User user = new(); 
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM [User] WHERE Username = @username";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@username", username);
+
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        if (dr.Read())
+                        {
+                            user = new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10]));
+                        }
+                    }
+
+                }
+                return user;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public User? GetUserFromId(int id)
+        {
+            try
+            {
+                User user = new();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM [User] WHERE Id = @id";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", id);
+
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        if (dr.Read())
+                        {
+                            user = new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10]));
+                        }
+                    }
+
+                }
+                return user;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public User? LoginUsernameAdmin(string username, string password)
+        {
+            foreach (User user in ReadAllAdmins())
+            {
+                string salt = GetSalt(user);
+                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
+
+                if (user.Username == username && user.Password == hashPassword)
                     return user;
             }
             return null;

@@ -120,7 +120,7 @@ namespace SpeedrunHavenDesktop
 			if (listViewGames.SelectedIndices.Count > 0)
 			{
 				int index = Convert.ToInt32(listViewGames.SelectedItems[0].SubItems[0].Text);
-				gameController.Delete(gameController.GetByID(index));
+				gameController.Delete(gameController.ReadByID(index));
 				listViewGames.Items.Clear();
 				foreach (Game game in gameController.ReadAll())
 				{
@@ -132,5 +132,23 @@ namespace SpeedrunHavenDesktop
 				MessageBox.Show("Please select a game!");
 			}
 		}
-	}
+
+        private void buttonUpdateGame_Click(object sender, EventArgs e)
+        {
+            if (listViewGames.SelectedIndices.Count > 0)
+            {
+                int index = Convert.ToInt32(listViewGames.SelectedItems[0].SubItems[0].Text);
+                Game game = gameController.ReadByID(index);
+                
+				UpdateGameForm form = new UpdateGameForm(loggedInUser, game);
+				this.Hide();
+				form.ShowDialog();
+				this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Please select a game!");
+            }
+        }
+    }
 }

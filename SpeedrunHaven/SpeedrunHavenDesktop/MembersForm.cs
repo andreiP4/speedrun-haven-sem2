@@ -17,7 +17,7 @@ namespace SpeedrunHavenDesktop
 	public partial class MembersForm : Form
 	{
 		private User loggedInUser;
-		private UserController userController = new();
+		private UserController userController = new(new UserDAL());
 		public MembersForm(User admin)
 		{
 			InitializeComponent();
