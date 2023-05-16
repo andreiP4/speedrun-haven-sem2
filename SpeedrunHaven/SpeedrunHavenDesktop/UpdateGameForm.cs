@@ -32,7 +32,7 @@ namespace SpeedrunHavenDesktop
             textBoxGenres.Text = selectedGame.Genres;
             textBoxPlatforms.Text = selectedGame.Platforms; 
             textBoxTrailerLink.Text = selectedGame.TrailerLink;
-            dateTimePickerReleaseDate.Value = selectedGame.ReleaseDate;
+            dateTimePickerReleaseDate.Value = selectedGame.ReleaseDate.ToDateTime(TimeOnly.MinValue);
             textBoxPictureLink.Text = selectedGame.PictureLink;
 
         }
@@ -108,7 +108,7 @@ namespace SpeedrunHavenDesktop
         {
             selectedGame.Name = textBoxName.Text;
             selectedGame.Company = textBoxCompany.Text;
-            selectedGame.ReleaseDate = dateTimePickerReleaseDate.Value;
+            selectedGame.ReleaseDate = DateOnly.FromDateTime(dateTimePickerReleaseDate.Value);
             selectedGame.TrailerLink = textBoxTrailerLink.Text;
             selectedGame.Genres = textBoxGenres.Text;
             selectedGame.Platforms = textBoxPlatforms.Text;
@@ -171,7 +171,7 @@ namespace SpeedrunHavenDesktop
 
         private void CheckValidState(object sender, EventArgs e)
         {
-            if (textBoxName.Text == selectedGame.Name && textBoxCompany.Text == selectedGame.Company && dateTimePickerReleaseDate.Value == selectedGame.ReleaseDate && textBoxTrailerLink.Text == selectedGame.TrailerLink && textBoxGenres.Text == selectedGame.Genres && textBoxPlatforms.Text == selectedGame.Platforms && textBoxPictureLink.Text == selectedGame.PictureLink)
+            if (textBoxName.Text == selectedGame.Name && textBoxCompany.Text == selectedGame.Company && DateOnly.FromDateTime(dateTimePickerReleaseDate.Value) == selectedGame.ReleaseDate && textBoxTrailerLink.Text == selectedGame.TrailerLink && textBoxGenres.Text == selectedGame.Genres && textBoxPlatforms.Text == selectedGame.Platforms && textBoxPictureLink.Text == selectedGame.PictureLink)
             {
                 buttonUpdateGame.Visible = false;
                 buttonBack.Visible = true;
@@ -185,7 +185,7 @@ namespace SpeedrunHavenDesktop
 
         private void UpdateGameForm_Load(object sender, EventArgs e)
         {
-            dateTimePickerReleaseDate.Value = selectedGame.ReleaseDate;
+            dateTimePickerReleaseDate.Value = selectedGame.ReleaseDate.ToDateTime(TimeOnly.MinValue);
         }
 
         private void textBoxPictureLink_TextChanged(object sender, EventArgs e)

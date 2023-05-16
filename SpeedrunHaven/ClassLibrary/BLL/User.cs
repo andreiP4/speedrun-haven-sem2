@@ -32,6 +32,7 @@ namespace ClassLibrary.BLL
 
         }
 
+
         public User(int id, string username, string password, string email, DateOnly registrationDate, string usernameColour, string profilePicture, string bio, bool banned, bool isAdmin)
         {
             Id = id;
@@ -47,7 +48,7 @@ namespace ClassLibrary.BLL
             IsAdmin = isAdmin;
         }
 
-        public User(string username, string password, string email)
+        public User(string username, string password, string email, bool isAdmin)
         {
             Username = username;
             Password = password;
@@ -58,7 +59,7 @@ namespace ClassLibrary.BLL
             ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
             Bio = null;
             Banned = false;
-            IsAdmin = false;
+            IsAdmin = isAdmin;
         }
 
 	}

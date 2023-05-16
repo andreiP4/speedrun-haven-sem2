@@ -20,7 +20,16 @@ namespace ClassLibrary.Controllers
 
         public bool Create(Ban ban)
         {
-            return banManager.Create(ban);
+            if (ban != null)
+            {
+                foreach (Ban ban1 in ReadAll())
+                {
+                    if (ban.StartDate == ban1.StartDate && ban.EndDate == ban1.EndDate && ban.Reason == ban1.Reason && ban.Member.Id == ban1.Member.Id && ban.Admin.Id == ban1.Admin.Id)
+                        return false;
+                }
+                    return banManager.Create(ban);
+            }
+            return false;
         }
 
         public Ban[] ReadAll()
@@ -35,16 +44,24 @@ namespace ClassLibrary.Controllers
 
         public bool Update(Ban ban)
         {
-            return banManager.Update(ban);
+            if (ban != null && ReadAll().Contains(ban))
+                return banManager.Update(ban);
+            return false;
         }
         public bool Delete(Ban ban)
         {
-            return banManager.Delete(ban);
+            if (ban != null && ReadAll().Contains(ban))
+            {
+                return banManager.Delete(ban);
+            }
+            return false;
         }
 
         public bool DeleteAll(int id)
         {
-            return banManager.DeleteAll(id);
+            if (id != 0)
+                return banManager.DeleteAll(id);
+            return false;
         }
     }
 }

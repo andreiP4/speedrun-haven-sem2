@@ -42,7 +42,7 @@
 		}
 		@{
 			int b = Model.ID + 1;
-			if (b > Model.GameList.Count() / 16 + 1)
+			if (b >= Model.GameList.Count() / 16 + 1)
 			{
 				<li class="page-item"><a class="page-link disabled">Next</a></li>
 			}

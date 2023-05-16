@@ -66,7 +66,8 @@ namespace SpeedrunHavenWebsite.Pages
 
             userController.Delete(User);
             HttpContext.Session.Clear();
-            return new RedirectToPageResult("Index");
+
+            return RedirectToPage("/Index");
         }
     }
 }

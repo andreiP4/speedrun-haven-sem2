@@ -121,7 +121,7 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonAddGame_Click(object sender, EventArgs e)
 		{
-			Game game = new Game(textBoxName.Text, textBoxCompany.Text, dateTimePickerReleaseDate.Value, textBoxTrailerLink.Text, textBoxGenres.Text, textBoxPlatforms.Text, textBoxPictureLink.Text);
+			Game game = new Game(textBoxName.Text, textBoxCompany.Text, DateOnly.FromDateTime(dateTimePickerReleaseDate.Value), textBoxTrailerLink.Text, textBoxGenres.Text, textBoxPlatforms.Text, textBoxPictureLink.Text);
 			if (gameController.Create(game))
 			{
 				MessageBox.Show("Game added successfully!");

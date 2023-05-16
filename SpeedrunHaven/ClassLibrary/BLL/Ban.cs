@@ -10,8 +10,8 @@ namespace ClassLibrary.BLL
 	{
 		public int Id { get; private set; }
 		public DateOnly StartDate { get; private set; }
-		public DateOnly EndDate { get; private set; }
-		public string Reason { get; private set; }
+		public DateOnly EndDate { get; set; }
+		public string Reason { get; set; }
 		public User Member { get; private set; }
 		public User Admin { get; private set; }
 

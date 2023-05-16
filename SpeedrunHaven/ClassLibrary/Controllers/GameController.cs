@@ -20,7 +20,16 @@ namespace ClassLibrary.Controllers
 
         public bool Create(Game game)
         {
-            return gameManager.Create(game);
+            if (game != null)
+            {
+                foreach (Game game1 in ReadAll())
+                {
+                    if (game.ReleaseDate == game1.ReleaseDate && game.BestTime == game1.BestTime && game.TotalTime == game1.TotalTime && game.Name == game1.Name && game.Company == game1.Company && game.Genres == game1.Genres && game.Platforms == game1.Platforms && game.NumberOfPlayers == game1.NumberOfPlayers && game.NumberOfRuns == game1.NumberOfRuns && game.TrailerLink == game1.TrailerLink && game.PictureLink == game1.PictureLink)
+                    return false;    
+                }
+                return gameManager.Create(game);
+            }
+            return false;
         }
 
         public Game[] ReadAll()
@@ -50,12 +59,18 @@ namespace ClassLibrary.Controllers
 
         public bool Update(Game game)
         {
-            return gameManager.Update(game);
+            if (game != null && ReadAll().Contains(game))
+                return gameManager.Update(game);
+            return false;
         }
         
         public bool Delete(Game game)
         {
-            return gameManager.Delete(game);
+            if (game != null && ReadAll().Contains(game))
+            {
+                return gameManager.Delete(game);
+            }
+            return false;
         }
     }
 }

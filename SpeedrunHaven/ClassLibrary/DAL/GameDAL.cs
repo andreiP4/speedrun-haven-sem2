@@ -24,7 +24,7 @@ namespace ClassLibrary.DAL
 					{
 						cmd.Parameters.AddWithValue("@name", game.Name);
 						cmd.Parameters.AddWithValue("@company", game.Company);
-						cmd.Parameters.AddWithValue("@releaseDate", game.ReleaseDate);
+						cmd.Parameters.AddWithValue("@releaseDate", game.ReleaseDate.ToDateTime(TimeOnly.MinValue));
 						cmd.Parameters.AddWithValue("@trailerLink", game.TrailerLink);
 						cmd.Parameters.AddWithValue("@numberOfRuns", game.NumberOfRuns);
 						cmd.Parameters.AddWithValue("@numberOfPlayers", game.NumberOfPlayers);
@@ -80,7 +80,7 @@ namespace ClassLibrary.DAL
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                         }
 
                     }
@@ -120,7 +120,7 @@ namespace ClassLibrary.DAL
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
 							games.Add(game);
 						}
 
@@ -162,7 +162,7 @@ namespace ClassLibrary.DAL
 							TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
 							TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
 							games.Add(game);
 						}
 
@@ -205,7 +205,7 @@ namespace ClassLibrary.DAL
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                             games.Add(game);
                         }
 
@@ -248,7 +248,7 @@ namespace ClassLibrary.DAL
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                             games.Add(game);
                         }
 
@@ -276,7 +276,7 @@ namespace ClassLibrary.DAL
                         cmd.Parameters.AddWithValue("@id", game.ID);
                         cmd.Parameters.AddWithValue("@name", game.Name);
                         cmd.Parameters.AddWithValue("@company", game.Company);
-                        cmd.Parameters.AddWithValue("@releaseDate", game.ReleaseDate);
+                        cmd.Parameters.AddWithValue("@releaseDate", game.ReleaseDate.ToDateTime(TimeOnly.MinValue));
                         cmd.Parameters.AddWithValue("@trailerLink", game.TrailerLink);
                         cmd.Parameters.AddWithValue("@numberOfRuns", game.NumberOfRuns);
                         cmd.Parameters.AddWithValue("@numberOfPlayers", game.NumberOfPlayers);

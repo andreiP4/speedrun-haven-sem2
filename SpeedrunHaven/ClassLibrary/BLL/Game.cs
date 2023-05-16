@@ -11,7 +11,7 @@ namespace ClassLibrary.BLL
 		public int ID { get; set; }
 		public string Name { get; set; }
 		public string Company { get; set; }
-		public DateTime ReleaseDate { get; set; }
+		public DateOnly ReleaseDate { get; set; }
 		public string Genres { get; set; }
 		public string Platforms { get; set; }
 		public string TrailerLink { get; set; }
@@ -21,7 +21,7 @@ namespace ClassLibrary.BLL
 		public TimeOnly TotalTime { get; set; }
 		public string PictureLink { get; set; }
 
-		public Game(int id, string name, string company, DateTime releaseDate, string trailerLink, int noOfRuns, int noOfPlayers, TimeOnly bestTime, TimeOnly totalTime, string genres, string platforms, string pictureLink)
+		public Game(int id, string name, string company, DateOnly releaseDate, string trailerLink, int noOfRuns, int noOfPlayers, TimeOnly bestTime, TimeOnly totalTime, string genres, string platforms, string pictureLink)
 		{
 			ID = id;
 			Name = name;
@@ -37,7 +37,7 @@ namespace ClassLibrary.BLL
 			PictureLink = pictureLink;
 		}
 
-		public Game(string name, string company, DateTime releaseDate, string trailerLink, string genres, string platforms, string pictureLink)
+		public Game(string name, string company, DateOnly releaseDate, string trailerLink, string genres, string platforms, string pictureLink)
 		{
 			Name = name;
 			Company = company;

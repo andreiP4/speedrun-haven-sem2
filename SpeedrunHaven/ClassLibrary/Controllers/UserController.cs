@@ -19,12 +19,25 @@ namespace ClassLibrary.Controllers
 
 		public bool Create(User user)
 		{
-			return userManager.Create(user);
+			if (user != null)
+			{
+				foreach (User user1 in ReadAll())
+				{
+					if (user1.Username == user.Username)
+					{
+						return false;
+					}
+				}
+				return userManager.Create(user);
+			}
+			return false;
 		}
 
 		public bool Update(User user)
 		{
-			return userManager.Update(user);
+			if (user != null && ReadAll().Contains(user))
+				return userManager.Update(user);
+			return false;
 		}
 
 		public User[] ReadAll()
@@ -34,32 +47,44 @@ namespace ClassLibrary.Controllers
 
 		public User? GetUserFromUsername(string username)
 		{
-			return userManager.GetUserFromUsername(username);
+			if (username.Length > 0)
+				return userManager.GetUserFromUsername(username);
+			return null;
 		}
 
 		public User? GetUserFromId(int id)
 		{
-			return userManager.GetUserFromId(id);
+			if (id > 0)
+				return userManager.GetUserFromId(id);
+			return null;
 		}
 
 		public bool Delete(User user)
 		{
-			return userManager.Delete(user);
+			if (user != null && ReadAll().Contains(user))
+				return userManager.Delete(user);
+			return false;
 		}
 
 		public User? LoginUsername(string username, string password)
 		{
-			return userManager.LoginUsername(username, password);
+			if (username.Length > 0 && password.Length > 0)
+				return userManager.LoginUsername(username, password);
+			return null;
 		}
 
         public User? LoginEmail(string email, string password)
         {
-            return userManager.LoginEmail(email, password);
+            if (email.Length > 0 && password.Length > 0)
+				return userManager.LoginEmail(email, password);
+			return null;
         }
 
 		public User? LoginUsernameAdmin(string username, string password)
 		{
-			return userManager.LoginUsernameAdmin(username, password);
+			if (username.Length > 0 && password.Length > 0)
+				return userManager.LoginUsernameAdmin(username, password);
+			return null;
 		}
     }
 }

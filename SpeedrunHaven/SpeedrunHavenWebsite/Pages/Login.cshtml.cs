@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
 using ClassLibrary.Controllers;
+using ClassLibrary.DAL;
 using System.ComponentModel.DataAnnotations;
 
 namespace SpeedrunHavenWebsite.Pages

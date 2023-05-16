@@ -20,17 +20,33 @@ namespace ClassLibrary.Controllers
 
         public bool Create(RankedSubmission submission)
         {
-            return submissionManager.Create(submission);
+            if (submission != null)
+            {
+                foreach (RankedSubmission submission1 in ReadAllPendingRanked())
+                {
+                    if (submission.Link == submission1.Link)
+                        return false;
+                }
+                return submissionManager.Create(submission);
+            }
+            return false;
         }
 
         public bool Create(UnrankedSubmission submission)
         {
-            return submissionManager.Create(submission);
+            if (submission != null)
+                return submissionManager.Create(submission);
+            return false;
         }
 
         public Submission[] ReadAllMember(int id)
         {
             return submissionManager.ReadAllMember(id);
+        }
+
+        public RankedSubmission[] ReadAllRanked()
+        {
+            return submissionManager.ReadAllRanked();
         }
 
         public RankedSubmission[] ReadAllPendingRanked()
@@ -90,45 +106,57 @@ namespace ClassLibrary.Controllers
 
         public bool UpdateRanked(RankedSubmission submission)
         {
-            return submissionManager.UpdateRanked(submission);
+            if (submission != null && ReadAllRanked().Contains(submission))
+                return submissionManager.UpdateRanked(submission);
+            return false;
         }
 
         public bool Delete(Submission submission)
         {
-            return submissionManager.Delete(submission);
+            if (submission != null && ReadAllRanked().Contains(submission))
+                return submissionManager.Delete(submission);
+            return false;
         }
 
         public bool DeleteAll(User user)
         {
-            return submissionManager.DeleteAll(user);
+            if (user != null)
+                return submissionManager.DeleteAll(user);
+            return false;
         }
 
         public bool DeleteAll(Game game)
         {
-            return submissionManager.DeleteAll(game);
+            if (game != null)
+                return submissionManager.DeleteAll(game);
+            return false;
         }
 
         public void CalculateRank(RankedSubmission submission)
         {
-            int gameId = submission.Game.ID;
-            TimeOnly time = submission.TotalTime;
-            List<RankedSubmission> submissions = ReadAllApprovedGameRankedSorted(gameId).ToList();
-            submission.Rank = submissions.Count + 1;
-           
-            for (int i = 0; i < submissions.Count; i++)
+            if (submission != null)
             {
-                if (submissions[i].TotalTime > time) 
+                int gameId = submission.Game.ID;
+                TimeOnly time = submission.TotalTime;
+                List<RankedSubmission> submissions = ReadAllApprovedGameRankedSorted(gameId).ToList();
+                submission.Rank = submissions.Count + 1;
+
+                for (int i = 0; i < submissions.Count; i++)
                 {
-                    int rank = submissions[i].Rank;
-
-                    for (int j = i; j < submissions.Count; j++)
+                    if (submissions[i].TotalTime > time)
                     {
-                        submissions[j].Rank++;
-                    }
+                        int rank = submissions[i].Rank;
 
-                    submission.Rank = rank;
+                        for (int j = i; j < submissions.Count; j++)
+                        {
+                            submissions[j].Rank++;
+                        }
+
+                        submission.Rank = rank;
+                    }
                 }
             }
+            else return;
         }
 
     }

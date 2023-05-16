@@ -2,6 +2,7 @@ using ClassLibrary.DAL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using ClassLibrary.BLL;
+using ClassLibrary.DAL;
 using ClassLibrary.Controllers;
 
 namespace SpeedrunHavenWebsite.Pages
@@ -12,7 +13,7 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public Game Game { get; set; }
 
-        private GameController gameController = new();
+        private GameController gameController = new(new GameDAL());
 
         public void OnGet(int id)
         {
