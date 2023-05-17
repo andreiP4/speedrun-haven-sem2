@@ -12,11 +12,12 @@ namespace SpeedrunHavenWebsite.Pages
     {
 		[BindProperty]
 		[Required]
-		[MinLength(3, ErrorMessage = "Please supply a username or an email with at least 3 characters")]
-		public string LoginInfo { get; set; }
+        [StringLength(50, MinimumLength = 3, ErrorMessage = "Please supply a username or an email with at least 3 characters!")]
+        public string LoginInfo { get; set; }
 
 		[BindProperty]
 		[Required]
+		[MinLength(4)]
 		[DataType(DataType.Password)]
 		public string Password { get; set; }
 

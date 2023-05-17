@@ -44,13 +44,13 @@ namespace ClassLibrary.Controllers
 
         public bool Update(Ban ban)
         {
-            if (ban != null && ReadAll().Contains(ban))
+            if (ban != null)
                 return banManager.Update(ban);
             return false;
         }
         public bool Delete(Ban ban)
         {
-            if (ban != null && ReadAll().Contains(ban))
+            if (ban != null)
             {
                 return banManager.Delete(ban);
             }
@@ -59,7 +59,7 @@ namespace ClassLibrary.Controllers
 
         public bool DeleteAll(int id)
         {
-            if (id != 0)
+            if (id > 0)
                 return banManager.DeleteAll(id);
             return false;
         }

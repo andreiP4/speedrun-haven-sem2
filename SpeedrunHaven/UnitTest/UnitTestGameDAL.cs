@@ -79,7 +79,7 @@ namespace UnitTest
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                         }
 
                     }
@@ -119,7 +119,7 @@ namespace UnitTest
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                             games.Add(game);
                         }
 
@@ -161,7 +161,7 @@ namespace UnitTest
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                             games.Add(game);
                         }
 
@@ -204,7 +204,7 @@ namespace UnitTest
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                             games.Add(game);
                         }
 
@@ -247,7 +247,7 @@ namespace UnitTest
                             TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
                             TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), Convert.ToDateTime(dr[3]), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
                             games.Add(game);
                         }
 

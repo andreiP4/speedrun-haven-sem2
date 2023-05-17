@@ -14,7 +14,7 @@
 			<div class="col">
 				<div class="row"><img src=@game.PictureLink style="height: 400px; width: 300px;" ></div>
 				<div class="row">@game.Name</div>
-				<button class="btn btn-primary" asp-page="./GameDetails" asp-route-id="@game.ID">More details...</button>
+				<a class="btn btn-primary mb-3" asp-page="./GameDetails" asp-route-id="@game.ID">More details...</a>
 			</div>
 		}
 	</div>
@@ -26,7 +26,7 @@
 			int a = Model.ID - 1;
 			if (a == -1)
 			{
-				<li class="page-item"><a class="page-link disabled">Previous</a></li>
+				<li class="page-item"><a class="btn btn-secondary disabled">Previous</a></li>
 			}
 			else
 			{
@@ -34,17 +34,17 @@
 			}
 		}
 		@{
-			for (int i = 1; i <= Model.GameList.Count()/16 + 1; i++)
+			for (int i = 0; i < Model.AllGameList.Count() / 4 + 1; i++)
 			{
-				int j = i - 1;
-				<li class="page-item"><a asp-page="/Games" asp-route-id="@j" class="page-link">@i</a></li>
+				int j = i + 1;
+				<li class="page-item"><a asp-page="/Games" asp-route-id="@i" class="page-link">@j</a></li>
 			}
 		}
 		@{
 			int b = Model.ID + 1;
-			if (b >= Model.GameList.Count() / 16 + 1)
+			if (b >= Model.GameList.Count() / 4 + 1)
 			{
-				<li class="page-item"><a class="page-link disabled">Next</a></li>
+				<li class="page-item"><a class="btn btn-secondary disabled">Next</a></li>
 			}
 			else
 			{

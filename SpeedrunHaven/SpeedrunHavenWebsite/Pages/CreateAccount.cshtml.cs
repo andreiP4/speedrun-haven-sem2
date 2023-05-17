@@ -11,16 +11,19 @@ namespace SpeedrunHavenWebsite.Pages
     public class CreateAccountModel : PageModel
     {
         [BindProperty]
+        [StringLength(50, MinimumLength = 3, ErrorMessage = "Please supply an email with at least 3 characters!")]
         [Required]
+        [RegularExpression(@"^[\w\.]+@([\w]+\.)+[\w]{2,4}$")]
         [DataType(DataType.EmailAddress)]
         public string Email { get; set; }
 
         [BindProperty]
-		[Required]
-        [MinLength(3, ErrorMessage = "Please supply a username with at least 3 characters")]
+        [StringLength(50, MinimumLength = 3, ErrorMessage = "Please supply a username with at least 3 characters!")]
+        [Required]
 		public string Username { get; set; }
 
         [BindProperty]
+        [MinLength(4, ErrorMessage = "Please supply a password with at least 4 characters!")]
         [Required]
         [DataType(DataType.Password)]
         public string Password { get; set; }

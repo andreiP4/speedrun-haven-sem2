@@ -22,7 +22,7 @@ namespace SpeedrunHavenDesktop
 			InitializeComponent();
 			loggedInUser = user;
 
-			foreach(Submission submission in submissionController.ReadAllPendingRanked())
+			foreach(RankedSubmission submission in submissionController.ReadAllPendingRanked())
 			{
 				LoadSubmission(submission);
 			}
@@ -49,9 +49,10 @@ namespace SpeedrunHavenDesktop
 			this.Close();
 		}
 
-		private void LoadSubmission(Submission submission)
+		private void LoadSubmission(RankedSubmission submission)
 		{
 			ListViewItem item = new ListViewItem(submission.Id.ToString());
+			item.SubItems.Add(submission.Rank.ToString());
 			item.SubItems.Add(submission.User.Username);
 			item.SubItems.Add(submission.Game.Name);
 			item.SubItems.Add(submission.Platform.ToString());
@@ -72,7 +73,52 @@ namespace SpeedrunHavenDesktop
 
 		private void buttonReview_Click(object sender, EventArgs e)
 		{
+            if (listViewPendingSubmissions.SelectedIndices.Count > 0)
+            {
+                int index = Convert.ToInt32(listViewPendingSubmissions.SelectedItems[0].SubItems[0].Text);
+                RankedSubmission submission = submissionController.ReadRanked(index);
 
-		}
-	}
+                ReviewSubmissionForm form = new ReviewSubmissionForm(loggedInUser, submission);
+                this.Hide();
+                form.ShowDialog();
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Please select a submission!");
+            }
+        }
+
+        private void buttonSubmissions_Click(object sender, EventArgs e)
+        {
+			SubmissionsForm form = new SubmissionsForm(loggedInUser);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+        }
+
+        private void buttonGames_Click(object sender, EventArgs e)
+        {
+            GamesForm gamesForm = new GamesForm(loggedInUser);
+            this.Hide();
+            gamesForm.ShowDialog();
+            this.Close();
+        }
+
+        private void buttonMembers_Click(object sender, EventArgs e)
+        {
+            MembersForm membersForm = new MembersForm(loggedInUser);
+            this.Hide();
+            membersForm.ShowDialog();
+            this.Close();
+        }
+
+        private void buttonBans_Click(object sender, EventArgs e)
+        {
+            BansForm bansForm = new BansForm(loggedInUser);
+            this.Hide();
+            bansForm.ShowDialog();
+            this.Close();
+        }
+    }
 }

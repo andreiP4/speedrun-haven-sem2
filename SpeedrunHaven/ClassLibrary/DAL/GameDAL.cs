@@ -142,11 +142,11 @@ namespace ClassLibrary.DAL
 				List<Game> games = new();
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "SELECT * FROM Game ORDER BY Name OFFSET @page ROWS FETCH FIRST 16 ROWS ONLY";
+					string sql = "SELECT * FROM Game ORDER BY Name OFFSET @page ROWS FETCH FIRST 4 ROWS ONLY";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
-                        cmd.Parameters.AddWithValue("@page", page);
+                        cmd.Parameters.AddWithValue("@page", page * 4);
 						conn.Open();
 						SqlDataReader dr = cmd.ExecuteReader();
 

@@ -35,7 +35,7 @@ namespace ClassLibrary.Controllers
 
 		public bool Update(User user)
 		{
-			if (user != null && ReadAll().Contains(user))
+			if (user != null && GetUserFromId(user.Id) != null)
 				return userManager.Update(user);
 			return false;
 		}
@@ -43,9 +43,21 @@ namespace ClassLibrary.Controllers
 		public User[] ReadAll()
 		{
 			return userManager.ReadAll();
+        }
+        public User[] ReadAllBanned()
+		{
+			return userManager.ReadAllBanned();
+		}
+        public User[] ReadAllMembers()
+		{
+			return userManager.ReadAllMembers();
+		}
+        public User[] ReadAllAdmins()
+		{
+			return userManager.ReadAllAdmins();
 		}
 
-		public User? GetUserFromUsername(string username)
+        public User? GetUserFromUsername(string username)
 		{
 			if (username.Length > 0)
 				return userManager.GetUserFromUsername(username);
@@ -61,7 +73,7 @@ namespace ClassLibrary.Controllers
 
 		public bool Delete(User user)
 		{
-			if (user != null && ReadAll().Contains(user))
+			if (user != null && GetUserFromId(user.Id) != null)
 				return userManager.Delete(user);
 			return false;
 		}

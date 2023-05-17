@@ -16,7 +16,7 @@ namespace SpeedrunHavenDesktop
 	public partial class GamesForm : Form
 	{
 		private User loggedInUser;
-		private GameController gameController = new();
+		private GameController gameController = new(new GameDAL());
 		public GamesForm(User user)
 		{
 			InitializeComponent();

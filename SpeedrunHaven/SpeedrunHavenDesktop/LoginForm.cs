@@ -37,6 +37,8 @@ namespace SpeedrunHavenDesktop
 			else
 			{
 				MessageBox.Show("Incorrect login details.");
+				textBoxUsername.Text = string.Empty;
+				textBoxPassword.Text = string.Empty;
 			}
 		}
 	}

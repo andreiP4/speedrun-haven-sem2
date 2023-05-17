@@ -23,7 +23,7 @@ namespace SpeedrunHavenDesktop
 			InitializeComponent();
 			loggedInUser = admin;
 			
-			foreach (User user in userController.ReadAll())
+			foreach (User user in userController.ReadAllMembers())
 			{
 				LoadMember(user);
 			}
@@ -77,7 +77,7 @@ namespace SpeedrunHavenDesktop
 		private void buttonApplyFilters_Click(object sender, EventArgs e)
 		{
 			listViewMembers.Items.Clear();
-			foreach (User user in userController.ReadAll())
+			foreach (User user in userController.ReadAllMembers())
 			{
 				if (user.Username.Contains(textBoxUsername.Text))
 				{
@@ -96,7 +96,7 @@ namespace SpeedrunHavenDesktop
 			textBoxUsername.Clear();
 			textBoxEmail.Clear();
 			checkBoxBanned.Checked = false;
-			foreach (User user in userController.ReadAll())
+			foreach (User user in userController.ReadAllMembers())
 			{
 				LoadMember(user);
 			}

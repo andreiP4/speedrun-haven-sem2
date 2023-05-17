@@ -147,6 +147,51 @@ namespace ClassLibrary.DAL
 
         #region ReadRanked
 
+        public RankedSubmission ReadRanked(int id)
+        {
+            try
+            {
+                UserController userController = new UserController(new UserDAL());
+                GameController gameController = new GameController(new GameDAL());
+                RankedSubmission submission = null;
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM Submission WHERE Id = @id";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@id", id);
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        if (dr.Read())
+                        {
+                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
+                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
+
+                            int hours = Convert.ToInt32(dr[4]);
+                            int minutes = Convert.ToInt32(dr[5]);
+                            int seconds = Convert.ToInt32(dr[6]);
+
+                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            EnumPlatform platform;
+
+                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+
+
+                            submission = new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11]));
+                        }
+                    }
+
+                }
+                return submission;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public RankedSubmission[] ReadAllRanked()
         {
             try

@@ -59,14 +59,14 @@ namespace ClassLibrary.Controllers
 
         public bool Update(Game game)
         {
-            if (game != null && ReadAll().Contains(game))
+            if (game != null && ReadByID(game.ID) != null)
                 return gameManager.Update(game);
             return false;
         }
         
         public bool Delete(Game game)
         {
-            if (game != null && ReadAll().Contains(game))
+            if (game != null && ReadByID(game.ID) != null)
             {
                 return gameManager.Delete(game);
             }

@@ -44,6 +44,11 @@ namespace ClassLibrary.Controllers
             return submissionManager.ReadAllMember(id);
         }
 
+        public RankedSubmission ReadRanked(int id)
+        {
+            return submissionManager.ReadRanked(id);
+        }
+
         public RankedSubmission[] ReadAllRanked()
         {
             return submissionManager.ReadAllRanked();
@@ -106,14 +111,14 @@ namespace ClassLibrary.Controllers
 
         public bool UpdateRanked(RankedSubmission submission)
         {
-            if (submission != null && ReadAllRanked().Contains(submission))
+            if (submission != null)
                 return submissionManager.UpdateRanked(submission);
             return false;
         }
 
         public bool Delete(Submission submission)
         {
-            if (submission != null && ReadAllRanked().Contains(submission))
+            if (submission != null)
                 return submissionManager.Delete(submission);
             return false;
         }
@@ -132,8 +137,9 @@ namespace ClassLibrary.Controllers
             return false;
         }
 
-        public void CalculateRank(RankedSubmission submission)
+        public int CalculateRank(RankedSubmission submission)
         {
+            int rank = 0;
             if (submission != null)
             {
                 int gameId = submission.Game.ID;
@@ -143,20 +149,41 @@ namespace ClassLibrary.Controllers
 
                 for (int i = 0; i < submissions.Count; i++)
                 {
-                    if (submissions[i].TotalTime > time)
+                    if (submissions[i].TotalTime >= time)
                     {
-                        int rank = submissions[i].Rank;
+                        rank = submissions[i].Rank;
 
                         for (int j = i; j < submissions.Count; j++)
                         {
                             submissions[j].Rank++;
+                            submissionManager.UpdateRanked(submissions[j]);
                         }
-
-                        submission.Rank = rank;
                     }
                 }
             }
-            else return;
+            return rank;
+        }
+
+        public int PredictRank(RankedSubmission submission)
+        {
+            int rank = 0;
+            if (submission != null)
+            {
+                
+                int gameId = submission.Game.ID;
+                TimeOnly time = submission.TotalTime;
+                List<RankedSubmission> submissions = ReadAllApprovedGameRankedSorted(gameId).ToList();
+                submission.Rank = submissions.Count + 1;
+
+                for (int i = 0; i < submissions.Count; i++)
+                {
+                    if (submissions[i].TotalTime >= time)
+                    {
+                        rank = submissions[i].Rank;
+                    }
+                }
+            }
+            return rank;
         }
 
     }

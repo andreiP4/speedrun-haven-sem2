@@ -1,4 +1,6 @@
 ﻿using ClassLibrary.BLL;
+using ClassLibrary.DAL;
+using ClassLibrary.Controllers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,11 +15,17 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class SubmissionsForm : Form
 	{
+		private SubmissionController submissionController = new(new SubmissionDAL());
 		private User loggedInUser;
 		public SubmissionsForm(User user)
 		{
 			InitializeComponent();
 			loggedInUser = user;
+
+			foreach (RankedSubmission submission in submissionController.ReadAllApprovedRanked())
+			{
+				LoadSubmission(submission);
+			}
 		}
 
 		private void SubmissionsForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -64,5 +72,62 @@ namespace SpeedrunHavenDesktop
 			bansForm.ShowDialog();
 			this.Close();
 		}
-	}
+
+		private void LoadSubmission(RankedSubmission submission)
+		{
+			ListViewItem item = new ListViewItem(submission.Id.ToString());
+            item.SubItems.Add(submission.Rank.ToString());
+            item.SubItems.Add(submission.User.Username);
+            item.SubItems.Add(submission.Game.Name);
+            item.SubItems.Add(submission.Platform.ToString());
+            item.SubItems.Add(submission.Date.ToShortDateString());
+            item.SubItems.Add(submission.TotalTime.ToString());
+            listViewSubmissions.Items.Add(item);
+        }
+
+        private void buttonPendingSubmissions_Click(object sender, EventArgs e)
+        {
+			PendingSubmissionsForm form = new PendingSubmissionsForm(loggedInUser);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+        }
+
+        private void buttonDelete_Click(object sender, EventArgs e)
+        {
+            if (listViewSubmissions.SelectedIndices.Count > 0)
+            {
+                int index = Convert.ToInt32(listViewSubmissions.SelectedItems[0].SubItems[0].Text);
+                RankedSubmission submission = submissionController.ReadRanked(index);
+
+                if (submissionController.Delete(submission))
+				{
+					MessageBox.Show("Submission deleted successfully!");
+					listViewSubmissions.Items.Clear();
+                    foreach (RankedSubmission submission1 in submissionController.ReadAllApprovedRanked())
+                    {
+                        LoadSubmission(submission1);
+                    }
+                }
+				else
+				{
+					MessageBox.Show("Error deleting submission.");
+				}
+            }
+            else
+            {
+                MessageBox.Show("Please select a submission!");
+            }
+        }
+
+        private void buttonApplyFilters_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonClearFilters_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
 }

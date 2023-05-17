@@ -16,6 +16,8 @@ namespace SpeedrunHavenWebsite.Pages
         public User User{ get; set; }
 
         [BindProperty]
+        [Required]
+        [StringLength(50, MinimumLength = 3, ErrorMessage = "Please supply an email with at least 3 characters!")]
         [DataType(DataType.EmailAddress)]
         public string Email { get; set; }
 
@@ -25,7 +27,11 @@ namespace SpeedrunHavenWebsite.Pages
         //public string Country { get; set; }
 
         [BindProperty]
+        [MaxLength(100, ErrorMessage = "Bio cannot be longer than 100 characters!")]
         public string Bio { get; set; }
+
+        [BindProperty]
+        public string UsernameColour { get; set; }
 
         public void OnGet()
         { 
@@ -50,8 +56,7 @@ namespace SpeedrunHavenWebsite.Pages
 
             User.Email = Email;
             User.Bio = Bio;
-
-            //User.UsernameColour = UsernameColour;
+            User.UsernameColour = UsernameColour;
             //User.Country = Country;
             
 			userController.Update(User);

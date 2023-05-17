@@ -147,6 +147,51 @@ namespace UnitTest
         #endregion
 
         #region ReadRanked
+
+        public RankedSubmission[] ReadAllRanked()
+        {
+            try
+            {
+                UserController userController = new UserController(new UserDAL());
+                GameController gameController = new GameController(new GameDAL());
+                List<RankedSubmission> submissions = new();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM Submission WHERE Link IS NOT NULL";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
+                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
+
+                            int hours = Convert.ToInt32(dr[4]);
+                            int minutes = Convert.ToInt32(dr[5]);
+                            int seconds = Convert.ToInt32(dr[6]);
+
+                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            EnumPlatform platform;
+
+                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+
+
+                            submissions.Add(new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11])));
+                        }
+                    }
+
+                }
+                return submissions.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public RankedSubmission[] ReadAllPendingRanked()
         {
             try

@@ -27,7 +27,7 @@ namespace UnitTest
             }
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void CreateTest()
         {
             //Arrange
@@ -40,7 +40,7 @@ namespace UnitTest
             Assert.AreEqual(true, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void CreateNullTest()
         {
             //Arrange
@@ -53,7 +53,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void CreateDuplicateTest()
         {
             //Arrange
@@ -67,7 +67,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void ReadAllTest()
         {
             //Arrange
@@ -82,7 +82,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { game1, game2 }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadAllIsEmptyTest()
         {
             //Arrange
@@ -93,7 +93,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void ReadOnePageTest()
         {
             //Arrange
@@ -108,7 +108,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { game1, game2 }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadOnePageIsEmptyTest()
         {
             //Arrange
@@ -123,7 +123,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void ReadByIdTest()
         {
             //Arrange
@@ -138,7 +138,7 @@ namespace UnitTest
             Assert.AreEqual(game1, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadByIdNullTest() 
         {
             //Arrange
@@ -153,7 +153,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void ReadAllByNameTest()
         {
             //Arrange
@@ -171,7 +171,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { game1, game2 }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadAllByNameNullTest()
         {
             //Arrange
@@ -189,7 +189,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { game1, game2, game3 }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadAllByNameIsEmptyTest() 
         {
             //Arrange
@@ -200,7 +200,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void ReadAllByCompanyTest()
         {
             //Arrange
@@ -218,7 +218,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { game1, game2 }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadAllByCompanyNullTest()
         {
             //Arrange
@@ -236,7 +236,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { game1, game2, game3 }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadAllByCompanyIsEmptyTest()
         {
             //Arrange
@@ -247,7 +247,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new Game[] { }, games);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void UpdateTest()
         {
             //Arrange
@@ -262,7 +262,7 @@ namespace UnitTest
             Assert.AreEqual(true, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void UpdateNullTest()
         {
             //Arrange
@@ -277,7 +277,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void UpdateNonExistent()
         {
             //Arrange
@@ -293,7 +293,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void DeleteTest()
         {
             //Arrange
@@ -307,7 +307,7 @@ namespace UnitTest
             Assert.AreEqual(true, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void DeleteNullTest()
         {
             //Arrange
@@ -322,7 +322,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void DeleteDuplicateTest()
         {
             //Arrange

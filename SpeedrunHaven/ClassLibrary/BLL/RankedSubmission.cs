@@ -23,6 +23,7 @@ namespace ClassLibrary.BLL
             Approved = false;
             Pending = true;
             Link = link;
+            Rank = 0;
         }
 
         public RankedSubmission(int id, User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform, bool approved, bool pending, string link, int rank) : base(id, user, game, date, time, platform)

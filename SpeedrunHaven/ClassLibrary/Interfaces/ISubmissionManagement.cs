@@ -12,6 +12,7 @@ namespace ClassLibrary.Interfaces
         public bool Create(RankedSubmission submission);
         public bool Create(UnrankedSubmission submission);
         public Submission[] ReadAllMember(int id);
+        public RankedSubmission ReadRanked(int id);
         public RankedSubmission[] ReadAllRanked();
         public RankedSubmission[] ReadAllPendingRanked();
         public RankedSubmission[] ReadAllApprovedRanked();

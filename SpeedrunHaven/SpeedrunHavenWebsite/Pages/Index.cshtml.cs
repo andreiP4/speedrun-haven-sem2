@@ -11,7 +11,6 @@ namespace SpeedrunHavenWebsite.Pages
 		
 		private readonly ILogger<IndexModel> _logger;
 
-
 		public string PageTitle { get; private set; }
 
 		public string Layout { get; private set; }

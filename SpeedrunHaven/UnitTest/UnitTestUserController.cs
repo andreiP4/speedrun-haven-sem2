@@ -35,7 +35,7 @@ namespace UnitTest
             }
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void CreateTest()
         {
             //Arrange
@@ -48,7 +48,7 @@ namespace UnitTest
             Assert.AreEqual(true, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void CreateNullTest()
         {
             //Arrange
@@ -61,7 +61,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void CreateDuplicateTest()
         {
             //Arrange
@@ -75,7 +75,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void UpdateTest()
         {
             //Arrange
@@ -90,7 +90,7 @@ namespace UnitTest
             Assert.AreEqual(true, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void UpdateNullTest()
         {
             //Arrange
@@ -105,7 +105,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod] 
+        [TestMethod]  //EDGE CASE
         public void UpdateNonExistentTest() 
         {
             //Arrange
@@ -121,7 +121,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void ReadAllTest()
         {
             //Arrange
@@ -136,7 +136,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new User[] { user1, user2 }, users);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void ReadAllIsEmptyTest()
         {
             //Arrange
@@ -147,7 +147,7 @@ namespace UnitTest
             CollectionAssert.AreEquivalent(new User[] { }, users);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void GetUserFromUsernameTest()
         {
             //Arrange
@@ -160,7 +160,7 @@ namespace UnitTest
             Assert.AreEqual(user, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void GetUserFromUsernameNullTest()
         {
             //Arrange
@@ -173,7 +173,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void GetUserFromIdTest()
         {
             //Arrange
@@ -186,7 +186,7 @@ namespace UnitTest
             Assert.AreEqual(user, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void GetUserFromIdNullTest()
         {
             //Arrange
@@ -199,7 +199,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void DeleteTest()
         {
             //Arrange
@@ -212,7 +212,7 @@ namespace UnitTest
             Assert.AreEqual(true, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void DeleteNullTest()
         {
             //Arrange
@@ -227,7 +227,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void DeleteDuplicateTest()
         {
             //Arrange
@@ -241,7 +241,7 @@ namespace UnitTest
             Assert.AreEqual(false, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void LoginUsernameTest()
         {
             //Arrange
@@ -254,7 +254,7 @@ namespace UnitTest
             Assert.AreEqual(user, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginUsernameNullTest() 
         {
             //Arrange
@@ -267,7 +267,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginUsernameNullPasswordTest()
         {
             //Arrange
@@ -280,7 +280,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginUsernameBothNullTest()
         {
             //Arrange
@@ -293,7 +293,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void LoginEmailTest()
         {
             //Arrange
@@ -306,7 +306,7 @@ namespace UnitTest
             Assert.AreEqual(user, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginEmailNullTest()
         {
             //Arrange
@@ -319,7 +319,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginEmailNullPasswordTest()
         {
             //Arrange
@@ -332,7 +332,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginEmailBothNullTest() 
         {
             //Arrange
@@ -345,7 +345,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //SUCCESS
         public void LoginUsernameAdminTest()
         {
             //Arrange
@@ -358,7 +358,7 @@ namespace UnitTest
             Assert.AreEqual(user, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginUsernameAdminNullTest()
         {
             //Arrange
@@ -371,7 +371,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginUsernameAdminNullPasswordTest()
         {
             //Arrange
@@ -384,7 +384,7 @@ namespace UnitTest
             Assert.AreEqual(null, result);
         }
 
-        [TestMethod]
+        [TestMethod] //EDGE CASE
         public void LoginUsernameAdminBothNullTest()
         {
             //Arrange
