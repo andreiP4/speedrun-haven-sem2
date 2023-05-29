@@ -22,7 +22,10 @@ namespace SpeedrunHavenDesktop
 			InitializeComponent();
 			loggedInUser = user;
 
-			foreach(RankedSubmission submission in submissionController.ReadAllPendingRanked())
+			Strategy strategy = new FilterPending();
+			string query = strategy.Filter();
+
+			foreach(RankedSubmission submission in submissionController.ReadAllRanked(query))
 			{
 				LoadSubmission(submission);
 			}

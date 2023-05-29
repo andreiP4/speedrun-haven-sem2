@@ -7,6 +7,17 @@
 
 <h1>Games</h1>
 
+<div class="text-center">
+	<form method="post">
+		<div class="input-group">
+			<input type="text" asp-for="@Model.SearchQuery" class="form-control" placeholder ="Search games...">
+			<input type="submit" asp-page-handler="OnPost" asp-route-id="0" class="btn btn-primary" value="Search"/>
+			<input type="submit" asp-page-handler="Clear" class="btn btn-outline-secondary" value="Clear" />
+		</div>
+	</form>
+</div>
+<br />
+
 <div class="container">
 	<div class="row">
 		@foreach (var game in Model.GameList)
@@ -34,7 +45,7 @@
 			}
 		}
 		@{
-			for (int i = 0; i < Model.AllGameList.Count() / 4 + 1; i++)
+			for (int i = 0; i < Model.TotalPages; i++)
 			{
 				int j = i + 1;
 				<li class="page-item"><a asp-page="/Games" asp-route-id="@i" class="page-link">@j</a></li>
@@ -42,7 +53,8 @@
 		}
 		@{
 			int b = Model.ID + 1;
-			if (b >= Model.GameList.Count() / 4 + 1)
+
+			if (b == Model.TotalPages)
 			{
 				<li class="page-item"><a class="btn btn-secondary disabled">Next</a></li>
 			}

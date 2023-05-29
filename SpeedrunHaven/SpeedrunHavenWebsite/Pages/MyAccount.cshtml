@@ -4,12 +4,23 @@
 	Layout = "_Layout";
 }
 
+
 <div class="container">
     <div class="row mt-5">
+        
+        
         <div class="col-3">
-            <img src=@Model.User.ProfilePicture style="width: 100%;" class="border" />
-            <button class="btn btn-primary btn-lg mt-3">Change profile picture</button>
+
+            <img src="~/uploads/@Model.LoggedUser.ProfilePicture" style="width: 300px; height: 300px;" class="border" />
+            <br />
+            <form method="post" enctype="multipart/form-data">
+                <input type="file" asp-for="@Model.Image"/>
+                <input type="submit" asp-page-handler="Image" class="btn btn-primary" value="Change profile picture"></input>
+            </form>
+
         </div>
+        
+        
         <div class="col-9">
             <h1>My account</h1>
             <br />
@@ -18,19 +29,13 @@
                 <div class="text-danger" asp-validation-summary="ModelOnly"></div>
 
                 <div class="form-group row">
-                    <div class="col-2">
-                        <label asp-for="@Model.User.Username">Username:</label>
+                    <div class="col-3">
+                        <label asp-for="@Model.LoggedUser.Username">Username:</label>
                     </div>
-                    <div class="col-5">
+                    <div class="col-6">
                         <div class="input-group">
-                            <label asp-for="@Model.User.Username" class="form-control" disabled style="color: @Model.User.UsernameColour">@Model.User.Username</label>
-                            
-                            <input type="color" asp-for="@Model.UsernameColour" class="form-control-color" value ="@Model.User.UsernameColour" id="colourPicker" onclick="getColour();"/>
-                            <div class="input-group-btn">
-                                <button type="submit" asp-page-handler="OnPost" class="btn btn-default">
-                                    <i class="fa-regular fa-floppy-disk fa-xl" ></i>
-                                </button>
-                            </div>
+                            <label asp-for="@Model.LoggedUser.Username" class="form-control" disabled style="color: @Model.LoggedUser.UsernameColour">@Model.LoggedUser.Username</label>
+                            <input type="color" asp-for="@Model.UsernameColour" class="form-control-color" value ="@Model.LoggedUser.UsernameColour" id="colourPicker" onclick="getColour();"/>
                             
                         </div>
                     </div>
@@ -39,277 +44,45 @@
 
 
                 <div class="form-group row">
-                    <div class="col-2">
+                    <div class="col-3">
                         <label asp-for="@Model.Email">Email:</label>
                     </div>
-                    <div class="col-5">
-                        <div class="input-group">
-                            <input type="email" asp-for="@Model.Email" class="form-control" value="@Model.User.Email" />
-                            <div class="input-group-btn">
-                                <button type="submit" asp-page-handler="OnPost" class="btn btn-default">
-                                    <i class="fa-regular fa-floppy-disk fa-xl" ></i>
-                                </button>
-                            </div>
-                        </div>
+                    <div class="col-6">
+                            <input type="email" asp-for="@Model.Email" class="form-control" value="@Model.LoggedUser.Email" />
                     </div>
                     <span class="text-danger" asp-validation-for="@Model.Email"></span>
                 </div>
                 <br />
 
                 <div class="form-group row">
-                    <div class="col-2">
+                    <div class="col-3">
                         <label asp-for="@Model.Bio">Bio:</label>
                     </div>
-                    <div class="col-5">
-                        <div class="input-group">
-                            <input type="text" asp-for="@Model.Bio" class="form-control" value="@Model.User.Bio" />
-                            <div class="input-group-btn">
-                                <button type="submit" asp-page-handler="OnPost" class="btn btn-default">
-                                    <i class="fa-regular fa-floppy-disk fa-xl"></i>
-                                </button>
-                            </div>
-                        </div>
+                    <div class="col-6">
+                            <input type="text" asp-for="@Model.Bio" class="form-control" value="@Model.LoggedUser.Bio" />
                     </div>
                 </div>
                 <br />
 
                 <div class="form-group row">
-                    <div class="col-2">
-                        <label asp-for="@Model.User.RegistrationDate">Registration date:</label>
+                    <div class="col-3">
+                        <label asp-for="@Model.LoggedUser.RegistrationDate">Registration date:</label>
                     </div>
-                    <div class="col-5">
-                        <label asp-for="@Model.User.RegistrationDate" class="form-control" disabled>@Model.User.RegistrationDate</label>
+                    <div class="col-6">
+                        <label asp-for="@Model.LoggedUser.RegistrationDate" class="form-control" disabled>@Model.LoggedUser.RegistrationDate</label>
                     </div>
                 </div>
 
                 <div class="form-group row">
-                    <div class="text-center col-6 mt-2">
-                        <input type="submit" asp-page-handler="Delete" class="btn btn-danger" value="Delete account" onclick="return confirmPost();"/>
+                    <div class="text-center mt-2">
+                        <div class="w3-show-inline-block">
+                            <input type="submit" asp-page-handler="OnPost" class="btn btn-primary" value="Save changes"/>
+                            <input type="submit" asp-page-handler="Delete" class="btn btn-danger" value="Delete account" onclick="return confirmPost();" />
+                        </div>
                     </div>
                 </div>
+
             </form>
-           
-
-
-            @*
-
-            <div class="row mt-2">
-                <div class="col-3">
-                    <h5>Country:</h5>
-                </div>
-                <div class="col-3">
-                    <select id="country-select" asp-for = "@Model.Country" value="@Model.User.Country">
-                        <option value="Afghanistan" selected="@(Model.Country = "Afghanistan")">Afghanistan</option>
-                        <option value="Albania" selected="@(Model.Country = "Albania")">Albania</option>
-                        <option value="Algeria" selected="@(Model.Country = "Algeria")">Algeria</option>
-                        <option value="American Samoa" selected="@(Model.Country = "American Samoa")">American Samoa</option>
-                        <option value="Andorra" selected="@(Model.Country = "Andorra")">Andorra</option>
-                        <option value="Angola" selected="@(Model.Country = "Angola")">Angola</option>
-                        <option value="Anguilla" selected="@(Model.Country = "Anguilla")">Anguilla</option>
-                        <option value="Antarctica" selected="@(Model.Country = "Antarctica")">Antarctica</option>
-                        <option value="Antigua and Barbuda" selected="@(Model.Country = "Antigua and Barbuda")">Antigua and Barbuda</option>
-                        <option value="Argentina" selected="@(Model.Country = "Argentina")">Argentina</option>
-                        <option value="Armenia" selected="@(Model.Country = "Armenia")">Armenia</option>
-                        <option value="Aruba" selected="@(Model.Country = "Aruba")">Aruba</option>
-                        <option value="Australia" selected="@(Model.Country = "Australia")">Australia</option>
-                        <option value="Austria" selected="@(Model.Country = "Austria")">Austria</option>
-                        <option value="Azerbaijan" selected="@(Model.Country = "Azerbaijan")">Azerbaijan</option>
-                        <option value="Bahamas" selected="@(Model.Country = "Bahamas")">Bahamas</option>
-                        <option value="Bahrain" selected="@(Model.Country = "Bahrain")">Bahrain</option>
-                        <option value="Bangladesh" selected="@(Model.Country = "Bangladesh")">Bangladesh</option>
-                        <option value="Barbados" selected="@(Model.Country = "Barbados")">Barbados</option>
-                        <option value="Belarus" selected="@(Model.Country = "Belarus")">Belarus</option>
-                        <option value="Belgium" selected="@(Model.Country = "Belgium")">Belgium</option>
-                        <option value="Belize" selected="@(Model.Country = "Belize")">Belize</option>
-                        <option value="Benin" selected="@(Model.Country = "Benin")">Benin</option>
-                        <option value="Bermuda" selected="@(Model.Country = "Bermuda")">Bermuda</option>
-                        <option value="Bhutan" selected="@(Model.Country = "Bhutan")">Bhutan</option>
-                        <option value="Bolivia" selected="@(Model.Country = "Bolivia")">Bolivia</option>
-                        <option value="Bosnia and Herzegovina" selected="@(Model.Country = "Bosnia and Herzegovina")">Bosnia and Herzegovina</option>
-                        <option value="Botswana" selected="@(Model.Country = "Botswana")">Botswana</option>
-                        <option value="Brazil" selected="@(Model.Country = "Brazil")">Brazil</option>
-                        <option value="Brunei" selected="@(Model.Country = "Brunei")">Brunei</option>
-                        <option value="Bulgaria" selected="@(Model.Country = "Bulgaria")">Bulgaria</option>
-                        <option value="Burkina Faso" selected="@(Model.Country = "Burkina Faso")">Burkina Faso</option>
-                        <option value="Burundi" selected="@(Model.Country = "Burundi")">Burundi</option>
-                        <option value="Cambodia" selected="@(Model.Country = "Cambodia")">Cambodia</option>
-                        <option value="Cameroon" selected="@(Model.Country = "Cameroon")">Cameroon</option>
-                        <option value="Canada" selected="@(Model.Country = "Canada")">Canada</option>
-                        <option value="Central African Republic" selected="@(Model.Country = "Central African Republic")">Central African Republic</option>
-                        <option value="Chad" selected="@(Model.Country = "Chad")">Chad</option>
-                        <option value="Chile" selected="@(Model.Country = "Chile")">Chile</option>
-                        <option value="China" selected="@(Model.Country = "China")">China</option>
-                        <option value="Colombia" selected="@(Model.Country = "Colombia")">Colombia</option>
-                        <option value="Congo" selected="@(Model.Country = "Congo")">Congo</option>
-                        <option value="Congo, Democratic Republic" selected="@(Model.Country = "Congo, Democratic Republic")">Congo, Democratic Republic</option>
-                        <option value="Costa Rica" selected="@(Model.Country = "Costa Rica")">Costa Rica</option>
-                        <option value="Croatia" selected="@(Model.Country = "Croatia")">Croatia</option>
-                        <option value="Cuba" selected="@(Model.Country = "Cuba")">Cuba</option>
-                        <option value="Curaçao" selected="@(Model.Country = "Curaçao")">Curaçao</option>
-                        <option value="Cyprus" selected="@(Model.Country = "Cyprus")">Cyprus</option>
-                        <option value="Czech Republic" selected="@(Model.Country = "Czech Republic")">Czech Republic</option>
-                        <option value="Denmark" selected="@(Model.Country = "Denmark")">Denmark</option>
-                        <option value="Djibouti" selected="@(Model.Country = "Djibouti")">Djibouti</option>
-                        <option value="Dominica" selected="@(Model.Country = "Dominica")">Dominica</option>
-                        <option value="Dominican Republic" selected="@(Model.Country = "Dominican Republic")">Dominican Republic</option>
-                        <option value="Ecuador" selected="@(Model.Country = "Ecuador")">Ecuador</option>
-                        <option value="Egypt" selected="@(Model.Country = "Egypt")">Egypt</option>
-                        <option value="El Salvador" selected="@(Model.Country = "El Salvador")">El Salvador</option>
-                        <option value="Equatorial Guinea" selected="@(Model.Country = "Equatorial Guinea")">Equatorial Guinea</option>
-                        <option value="Eritrea" selected="@(Model.Country = "Eritrea")">Eritrea</option>
-                        <option value="Estonia" selected="@(Model.Country = "Estonia")">Estonia</option>
-                        <option value="Eswatini" selected="@(Model.Country = "Eswatini")">Eswatini</option>
-                        <option value="Ethiopia" selected="@(Model.Country = "Ethiopia")">Ethiopia</option>
-                        <option value="Fiji" selected="@(Model.Country = "Fiji")">Fiji</option>
-                        <option value="Finland" selected="@(Model.Country = "Finland")">Finland</option>
-                        <option value="France" selected="@(Model.Country = "France")">France</option>
-                        <option value="French Guiana" selected="@(Model.Country = "French Guiana")">French Guiana</option>
-                        <option value="Gabon" selected="@(Model.Country = "Gabon")">Gabon</option>
-                        <option value="Gambia" selected="@(Model.Country = "Gambia")">Gambia</option>
-                        <option value="Georgia" selected="@(Model.Country = "Georgia")">Georgia</option>
-                        <option value="Germany" selected="@(Model.Country = "Germany")">Germany</option>
-                        <option value="Ghana" selected="@(Model.Country = "Ghana")">Ghana</option>
-                        <option value="Gibraltar" selected="@(Model.Country = "Gibraltar")">Gibraltar</option>
-                        <option value="Greece" selected="@(Model.Country = "Greece")">Greece</option>
-                        <option value="Greenland" selected="@(Model.Country = "Greenland")">Greenland</option>
-                        <option value="Grenada" selected="@(Model.Country = "Grenada")">Grenada</option>
-                        <option value="Guadeloupe" selected="@(Model.Country = "Guadeloupe")">Guadeloupe</option>
-                        <option value="Guam" selected="@(Model.Country = "Guam")">Guam</option>
-                        <option value="Guatemala" selected="@(Model.Country = "Guatemala")">Guatemala</option>
-                        <option value="Guinea" selected="@(Model.Country = "Guinea")">Guinea</option>
-                        <option value="Guinea-Bissau" selected="@(Model.Country = "Guinea-Bissau")">Guinea-Bissau</option>
-                        <option value="Guyana" selected="@(Model.Country = "Guyana")">Guyana</option>
-                        <option value="Haiti" selected="@(Model.Country = "Haiti")">Haiti</option>
-                        <option value="Honduras" selected="@(Model.Country = "Honduras")">Honduras</option>
-                        <option value="Honk Kong" selected="@(Model.Country = "Hong Kong")">Hong Kong</option>
-                        <option value="Hungary" selected="@(Model.Country = "Hungary")">Hungary</option>
-                        <option value="Icelands" selected="@(Model.Country = "Iceland")">Iceland</option>
-                        <option value="India" selected="@(Model.Country = "India")">India</option>
-                        <option value="Indonesia" selected="@(Model.Country = "Indonesia")">Indonesia</option>
-                        <option value="Iran" selected="@(Model.Country = "Iran")">Iran</option>
-                        <option value="Iraq" selected="@(Model.Country = "Iraq")">Iraq</option>
-                        <option value="Ireland" selected="@(Model.Country = "Ireland")">Ireland</option>
-                        <option value="Israel" selected="@(Model.Country = "Israel")">Israel</option>
-                        <option value="Italy" selected="@(Model.Country = "Italy")">Italy</option>
-                        <option value="Ivory Coast" selected="@(Model.Country = "Ivory Coast")">Ivory Coast</option>
-                        <option value="Jamaica" selected="@(Model.Country = "Jamaica")">Jamaica</option>
-                        <option value="Japan" selected="@(Model.Country = "Japan")">Japan</option>
-                        <option value="Jersey" selected="@(Model.Country = "Jersey")">Jersey</option>
-                        <option value="Jordan" selected="@(Model.Country = "Jordan")">Jordan</option>
-                        <option value="Kazakhstan" selected="@(Model.Country = "Kazakhstan")">Kazakhstan</option>
-                        <option value="Kenya" selected="@(Model.Country = "Kenya")">Kenya</option>
-                        <option value="Kiribati" selected="@(Model.Country = "Kiribati")">Kiribati</option>
-                        <option value="Kosovo" selected="@(Model.Country = "Kosovo")">Kosovo</option>
-                        <option value="Kuwait" selected="@(Model.Country = "Kuwait")">Kuwait</option>
-                        <option value="Kyrgyzstan" selected="@(Model.Country = "Kyrgyzstan")">Kyrgyzstan</option>
-                        <option value="Laos" selected="@(Model.Country = "Laos")">Laos</option>
-                        <option value="Latvia" selected="@(Model.Country = "Latvia")">Latvia</option>
-                        <option value="Lebanon" selected="@(Model.Country = "Lebanon")">Lebanon</option>
-                        <option value="Lesotho" selected="@(Model.Country = "Lesotho")">Lesotho</option>
-                        <option value="Liberia" selected="@(Model.Country = "Liberia")">Liberia</option>
-                        <option value="Libya" selected="@(Model.Country = "Libya")">Libya</option>
-                        <option value="Liechtenstein" selected="@(Model.Country = "Liechtenstein")">Liechtenstein</option>
-                        <option value="Lithuania" selected="@(Model.Country = "Lithuania")">Lithuania</option>
-                        <option value="Luxembourg" selected="@(Model.Country = "Luxembourg")">Luxembourg</option>
-                        <option value="Macau" selected="@(Model.Country = "Macau")">Macau</option>
-                        <option value="Madagascar" selected="@(Model.Country = "Madagascar")">Madagascar</option>
-                        <option value="Malawi" selected="@(Model.Country = "Malawi")">Malawi</option>
-                        <option value="Malaysia" selected="@(Model.Country = "Malaysia")">Malaysia</option>
-                        <option value="Maldives" selected="@(Model.Country = "Maldives")">Maldives</option>
-                        <option value="Mali" selected="@(Model.Country = "Mali")">Mali</option>
-                        <option value="Malta" selected="@(Model.Country = "Malta")">Malta</option>
-                        <option value="Martinique" selected="@(Model.Country = "Martinique")">Martinique</option>
-                        <option value="Mauritania" selected="@(Model.Country = "Mauritania")">Mauritania</option>
-                        <option value="Mauritius" selected="@(Model.Country = "Mauritius")">Mauritius</option>
-                        <option value="Mayotte" selected="@(Model.Country = "Mayotte")">Mayotte</option>
-                        <option value="Mexico" selected="@(Model.Country = "Mexico")">Mexico</option>
-                        <option value="Moldova" selected="@(Model.Country = "Moldova")">Moldova</option>
-                        <option value="Monaco" selected="@(Model.Country = "Monaco")">Monaco</option>
-                        <option value="Mongolia" selected="@(Model.Country = "Mongolia")">Mongolia</option>
-                        <option value="Montenegro" selected="@(Model.Country = "Montenegro")">Montenegro</option>
-                        <option value="Morocco" selected="@(Model.Country = "Morocco")">Morocco</option>
-                        <option value="Mozambique" selected="@(Model.Country = "Mozmbique")">Mozambique</option>
-                        <option value="Myanmar" selected="@(Model.Country = "Myanmar")">Myanmar</option>
-                        <option value="Namibia" selected="@(Model.Country = "Namibia")">Namibia</option>
-                        <option value="Nauru" selected="@(Model.Country = "Nauru")">Nauru</option>
-                        <option value="Nepal" selected="@(Model.Country = "Nepal")">Nepal</option>
-                        <option value="Netherlands" selected="@(Model.Country = "Netherlands")">Netherlands</option>
-                        <option value="New Zealand" selected="@(Model.Country = "New Zealand")">New Zealand</option>
-                        <option value="Nicaragua" selected="@(Model.Country = "Nicaragua")">Nicaragua</option>
-                        <option value="Niger" selected="@(Model.Country = "Niger")">Niger</option>
-                        <option value="Nigeria" selected="@(Model.Country = "Nigeria")">Nigeria</option>
-                        <option value="North Korea" selected="@(Model.Country = "North Korea")">North Korea</option>
-                        <option value="North Macedonia" selected="@(Model.Country = "North Macedonia")">North Macedonia</option>
-                        <option value="Norway" selected="@(Model.Country = "Norway")">Norway</option>
-                        <option value="Oman" selected="@(Model.Country = "Oman")">Oman</option>
-                        <option value="Pakistan" selected="@(Model.Country = "Pakistan")">Pakistan</option>
-                        <option value="Palau" selected="@(Model.Country = "Palau")">Palau</option>
-                        <option value="Palestine" selected="@(Model.Country = "Palestine")">Palestine</option>
-                        <option value="Panama" selected="@(Model.Country = "Panama")">Panama</option>
-                        <option value="Papua New Guinea" selected="@(Model.Country = "Papua New Guinea")">Papua New Guinea</option>
-                        <option value="Paraguay" selected="@(Model.Country = "Paraguay")">Paraguay</option>
-                        <option value="Peru" selected="@(Model.Country = "Peru")">Peru</option>
-                        <option value="Philippines" selected="@(Model.Country = "Philippines")">Philippines</option>
-                        <option value="Poland" selected="@(Model.Country = "Poland")">Poland</option>
-                        <option value="Portugal" selected="@(Model.Country = "Portugal")">Portugal</option>
-                        <option value="Puerto Rico" selected="@(Model.Country = "Puerto Rico")">Puerto Rico</option>
-                        <option value="Qatar" selected="@(Model.Country = "Qatar")">Qatar</option>
-                        <option value="Réunion" selected="@(Model.Country = "Réunion")">Réunion</option>
-                        <option value="Romania" selected="@(Model.Country = "Romania")">Romania</option>
-                        <option value="Russia" selected="@(Model.Country = "Russia")">Russia</option>
-                        <option value="Rwanda" selected="@(Model.Country = "Rwanda")">Rwanda</option>
-                        <option value="Samoa" selected="@(Model.Country = "Samoa")">Samoa</option>
-                        <option value="San Marino" selected="@(Model.Country = "San Marino")">San Marino</option>
-                        <option value="Sao Tome and Principe" selected="@(Model.Country = "Sao Tome and Principe")">Sao Tome and Principe</option>
-                        <option value="Saudi Arabia" selected="@(Model.Country = "Saudi Arabia")">Saudi Arabia</option>
-                        <option value="Senegal" selected="@(Model.Country = "Senegal")">Senegal</option>
-                        <option value="Serbia" selected="@(Model.Country = "Serbia")">Serbia</option>
-                        <option value="Seychelles" selected="@(Model.Country = "Seychelles")">Seychelles</option>
-                        <option value="Sierra Leone" selected="@(Model.Country = "Sierra Leone")">Sierra Leone</option>
-                        <option value="Singapore" selected="@(Model.Country = "Singapore")">Singapore</option>
-                        <option value="Slovakia" selected="@(Model.Country = "Slovakia")">Slovakia</option>
-                        <option value="Slovenia" selected="@(Model.Country = "Slovenia")">Slovenia</option>
-                        <option value="Somalia" selected="@(Model.Country = "Somalia")">Somalia</option>
-                        <option value="South Africa" selected="@(Model.Country = "South Africa")">South Africa</option>
-                        <option value="South Georgia" selected="@(Model.Country = "South Georgia")">South Georgia</option>
-                        <option value="South Korea" selected="@(Model.Country = "South Korea")">South Korea</option>
-                        <option value="South Sudan" selected="@(Model.Country = "South Sudan")">South Sudan</option>
-                        <option value="Spain" selected="@(Model.Country = "Spain")">Spain</option>
-                        <option value="Sri Lanka" selected="@(Model.Country = "Sri Lanka")">Sri Lanka</option>
-                        <option value="Sudan" selected="@(Model.Country = "Sudan")">Sudan</option>
-                        <option value="Suriname" selected="@(Model.Country = "Suriname")">Suriname</option>
-                        <option value="Sweden" selected="@(Model.Country = "Sweden")">Sweden</option>
-                        <option value="Switzerland" selected="@(Model.Country = "Switzerland")">Switzerland</option>
-                        <option value="Syria" selected="@(Model.Country = "Syria")">Syria</option>
-                        <option value="Taiwan" selected="@(Model.Country = "Taiwan")">Taiwan</option>
-                        <option value="Tajikistan" selected="@(Model.Country = "Tajikistan")">Tajikistan</option>
-                        <option value="Tanzania" selected="@(Model.Country = "Tanzania")">Tanzania</option>
-                        <option value="Thailand" selected="@(Model.Country = "Thailand")">Thailand</option>
-                        <option value="Togo" selected="@(Model.Country = "Togo")">Togo</option>
-                        <option value="Tonga" selected="@(Model.Country = "Tonga")">Tonga</option>
-                        <option value="Trinidad and Tobago" selected="@(Model.Country = "Trinidad and Tobago")">Trinidad and Tobago</option>
-                        <option value="Tunisia" selected="@(Model.Country = "Tunisia")">Tunisia</option>
-                        <option value="Turkey" selected="@(Model.Country = "Turkey")">Turkey</option>
-                        <option value="Turkey" selected="@(Model.Country = "Turkmenistan")">Turkmenistan</option>
-                        <option value="Tuvalu" selected="@(Model.Country = "Tuvalu")">Tuvalu</option>
-                        <option value="Uganda" selected="@(Model.Country = "Uganda")">Uganda</option>
-                        <option value="Ukraine" selected="@(Model.Country = "Ukraine")">Ukraine</option>
-                        <option value="United Arab Emirates" selected="@(Model.Country = "United Arab Emirates")">United Arab Emirates</option>
-                        <option value="United Kingdom" selected="@(Model.Country = "United Kingdom")">United Kingdom</option>
-                        <option value="United States" selected="@(Model.Country = "United States")">United States</option>
-                        <option value="Uruguay" selected="@(Model.Country = "Uruguay")">Uruguay</option>
-                        <option value="Uzbekistan" selected="@(Model.Country = "Uzbekistan")">Uzbekistan</option>
-                        <option value="Vanuatu" selected="@(Model.Country = "Vanuatu")">Vanuatu</option>
-                        <option value="Vatican City" selected="@(Model.Country = "Vatican City")">Vatican City</option>
-                        <option value="Venezuela" selected="@(Model.Country = "Venezuela")">Venezuela</option>
-                        <option value="Vietnam" selected="@(Model.Country = "Vietnam")">Vietnam</option>
-                        <option value="Yemen" selected="@(Model.Country = "Yemen")">Yemen</option>
-                        <option value="Zambia" selected="@(Model.Country = "Zambia")">Zambia</option>
-                        <option value="Zimbabwe" selected="@(Model.Country = "Zimbabwe")">Zimbabwe</option>
-                    </select>
-                </div>
-            </div>
-*@
             
         </div>
     </div>
@@ -330,8 +103,6 @@
 
                 @Model.UsernameColour = selectedColour;
             }
-
-
         </script>
 }
 

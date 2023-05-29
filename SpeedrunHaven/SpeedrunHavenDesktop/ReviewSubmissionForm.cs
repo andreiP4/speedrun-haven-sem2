@@ -29,7 +29,7 @@ namespace SpeedrunHavenDesktop
 			labelPlatform.Text = rankedSubmission.Platform.ToString();
 			labelDate.Text = rankedSubmission.Date.ToShortDateString();
 			labelTime.Text = rankedSubmission.TotalTime.ToShortTimeString();
-			labelRank.Text = submissionController.PredictRank(rankedSubmission).ToString();
+			labelRank.Text = submissionController.PredictRank(rankedSubmission)[0].ToString();
 			labelLink.Text = rankedSubmission.Link;
 		}
 

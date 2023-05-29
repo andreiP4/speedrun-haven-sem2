@@ -81,6 +81,7 @@ namespace ClassLibrary.DAL
             }
         }
 
+
         public User[] ReadAllBanned()
         {
             try

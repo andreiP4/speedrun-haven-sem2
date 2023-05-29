@@ -1,14 +1,21 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = @Model.PageTitle;
+    if(ViewData["Message"] != null)
+    {
+        ViewData["Title"] = "Speedrun Haven - Logged in";
+    }
+    else
+    {
+        ViewData["Title"] = "Speedrun Haven - Logged out";
+    }
     Layout = "_Layout";
 }
 
 <div class="text-center">
     @if (ViewData["Message"] != null)
     {
-        <h1 class="display-4">Welcome to Speedrun Haven, @ViewData["Message"]! </h1>
+        <h1 class="display-4">Welcome to Speedrun Haven, <span style="color: @Model.LoggedUser.UsernameColour">@Model.LoggedUser.Username</span>!</h1>
     }
     else
     {

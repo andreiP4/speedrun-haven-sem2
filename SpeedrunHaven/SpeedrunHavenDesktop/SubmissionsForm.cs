@@ -22,7 +22,10 @@ namespace SpeedrunHavenDesktop
 			InitializeComponent();
 			loggedInUser = user;
 
-			foreach (RankedSubmission submission in submissionController.ReadAllApprovedRanked())
+            Strategy strategy = new FilterApproved();
+            string query = strategy.Filter();
+
+            foreach (RankedSubmission submission in submissionController.ReadAllRanked(query))
 			{
 				LoadSubmission(submission);
 			}
@@ -104,7 +107,11 @@ namespace SpeedrunHavenDesktop
 				{
 					MessageBox.Show("Submission deleted successfully!");
 					listViewSubmissions.Items.Clear();
-                    foreach (RankedSubmission submission1 in submissionController.ReadAllApprovedRanked())
+
+                    Strategy strategy = new FilterApproved();
+                    string query = strategy.Filter();
+
+                    foreach (RankedSubmission submission1 in submissionController.ReadAllRanked(query))
                     {
                         LoadSubmission(submission1);
                     }

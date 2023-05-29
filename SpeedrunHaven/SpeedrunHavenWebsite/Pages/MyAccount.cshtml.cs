@@ -1,19 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Http;
 using ClassLibrary.BLL;
 using ClassLibrary.Controllers;
 using ClassLibrary.DAL;
 using ClassLibrary.Interfaces;
 using System.Net.NetworkInformation;
 using System.ComponentModel.DataAnnotations;
+using System.IO;
+using System.Web.Helpers;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SpeedrunHavenWebsite.Pages
 {
+    [Authorize]
     public class MyAccountModel : PageModel
     {
+        public MyAccountModel(IWebHostEnvironment environment)
+        {
+            _environment = environment;
+        }
+
         [BindProperty]
-        public User User{ get; set; }
+        
+        public User LoggedUser{ get; set; }
 
         [BindProperty]
         [Required]
@@ -33,46 +43,80 @@ namespace SpeedrunHavenWebsite.Pages
         [BindProperty]
         public string UsernameColour { get; set; }
 
+        [BindProperty]
+        public IFormFile Image { get; set; }
+
+        private IWebHostEnvironment _environment;
+        
+
         public void OnGet()
-        { 
-            string username = HttpContext.Session.GetString("username");
+        {
+            string username = HttpContext.User.Identity.Name;
             ViewData["Message"] = username;
 
-            User = userController.GetUserFromUsername(username);
-
-            //if (User.Country == null || User.Country == "")
-            //{
-            //    Country = "Select a country...";
-            //}
-            //else Country = User.Country;
+            LoggedUser = userController.GetUserFromUsername(username);
 
         }
 
         public IActionResult OnPost()
         {
-			string username = HttpContext.Session.GetString("username");
-			ViewData["Message"] = username;
-			User = userController.GetUserFromUsername(username);
+            string username = HttpContext.User.Identity.Name;
+            ViewData["Message"] = username;
+			LoggedUser = userController.GetUserFromUsername(username);
 
-            User.Email = Email;
-            User.Bio = Bio;
-            User.UsernameColour = UsernameColour;
+            LoggedUser.Email = Email;
+            LoggedUser.Bio = Bio;
+            LoggedUser.UsernameColour = UsernameColour;
             //User.Country = Country;
-            
-			userController.Update(User);
+
+            userController.Update(LoggedUser);
             return Page();
         }
 
         public IActionResult OnPostDelete()
         {
-            string username = HttpContext.Session.GetString("username");
+            string username = HttpContext.User.Identity.Name;
             ViewData["Message"] = username;
-            User = userController.GetUserFromUsername(username);
+            LoggedUser = userController.GetUserFromUsername(username);
 
-            userController.Delete(User);
+            userController.Delete(LoggedUser);
             HttpContext.Session.Clear();
 
             return RedirectToPage("/Index");
+        }
+
+        public async Task<IActionResult> OnPostImageAsync()
+        {
+
+            string username = HttpContext.User.Identity.Name;
+            ViewData["Message"] = username;
+            LoggedUser = userController.GetUserFromUsername(username);
+
+            Email = LoggedUser.Email;
+            Bio = LoggedUser.Bio;
+            UsernameColour = LoggedUser.UsernameColour;
+
+            if (Image != null)
+            {
+                var fileName = GetUniqueName(Image.FileName);
+                var uploads = Path.Combine(_environment.WebRootPath, "uploads");
+                var filePath = Path.Combine(uploads, fileName);
+                Image.CopyTo(new FileStream(filePath, FileMode.Create));
+
+                LoggedUser.ProfilePicture = fileName;
+
+                userController.Update(LoggedUser);
+            }
+            
+            return Page();
+        }
+
+        private string GetUniqueName(string fileName)
+        {
+            fileName = Path.GetFileName(fileName);
+            return Path.GetFileNameWithoutExtension(fileName)
+                   + "_" + Guid.NewGuid().ToString().Substring(0, 4)
+                   + Path.GetExtension(fileName);
         }
     }
 }

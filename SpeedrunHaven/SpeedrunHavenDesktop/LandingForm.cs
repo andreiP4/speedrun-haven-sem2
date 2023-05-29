@@ -24,9 +24,12 @@ namespace SpeedrunHavenDesktop
 			loggedInUser = admin;
 			labelWelcome.Text = $"Welcome, {loggedInUser.Username}!";
 
-			if (submissionController.ReadAllPendingRanked().Count() > 0)
+            Strategy strategy = new FilterPending();
+            string query = strategy.Filter();
+
+            if (submissionController.ReadAllRanked(query).Count() > 0)
 			{
-				int numberPending = submissionController.ReadAllPendingRanked().Count();
+				int numberPending = submissionController.ReadAllRanked(query).Count();
 				labelNrSubmissions.Text = $"There are {numberPending} pending submissions!\nReview them now!";
 			}
 			else

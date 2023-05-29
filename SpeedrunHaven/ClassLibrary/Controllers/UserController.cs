@@ -59,14 +59,14 @@ namespace ClassLibrary.Controllers
 
         public User? GetUserFromUsername(string username)
 		{
-			if (username.Length > 0)
+			if (username != null)
 				return userManager.GetUserFromUsername(username);
 			return null;
 		}
 
 		public User? GetUserFromId(int id)
 		{
-			if (id > 0)
+			if (id != null)
 				return userManager.GetUserFromId(id);
 			return null;
 		}
@@ -87,14 +87,14 @@ namespace ClassLibrary.Controllers
 
         public User? LoginEmail(string email, string password)
         {
-            if (email.Length > 0 && password.Length > 0)
+            if (email != null && password != null)
 				return userManager.LoginEmail(email, password);
 			return null;
         }
 
 		public User? LoginUsernameAdmin(string username, string password)
 		{
-			if (username.Length > 0 && password.Length > 0)
+			if (username != null && password != null)
 				return userManager.LoginUsernameAdmin(username, password);
 			return null;
 		}

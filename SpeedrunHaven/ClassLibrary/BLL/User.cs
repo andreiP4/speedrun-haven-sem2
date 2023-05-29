@@ -56,7 +56,7 @@ namespace ClassLibrary.BLL
             RegistrationDate = DateOnly.FromDateTime(DateTime.Now);
             //Country = null;
             UsernameColour = "#000000";
-            ProfilePicture = "https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg";
+            ProfilePicture = "Default_pfp.png";
             Bio = null;
             Banned = false;
             IsAdmin = isAdmin;

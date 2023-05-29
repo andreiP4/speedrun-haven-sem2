@@ -421,6 +421,58 @@
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\Default_pfp.png",
+      "PackagePath": "staticwebassets\\uploads\\Default_pfp.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\background_98a7.jpg",
+      "PackagePath": "staticwebassets\\uploads\\background_98a7.jpg"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\colors_5b72.png",
+      "PackagePath": "staticwebassets\\uploads\\colors_5b72.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\osky_6c44.jpg",
+      "PackagePath": "staticwebassets\\uploads\\osky_6c44.jpg"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\osky_6cd2.jpg",
+      "PackagePath": "staticwebassets\\uploads\\osky_6cd2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\osky_7c86.jpg",
+      "PackagePath": "staticwebassets\\uploads\\osky_7c86.jpg"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\pic_919f.jpg",
+      "PackagePath": "staticwebassets\\uploads\\pic_919f.jpg"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_169f.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_169f.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_746b.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_746b.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_7ad2.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_7ad2.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_bd3b.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_bd3b.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_be04.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_be04.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_f31c.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_f31c.png"
+    },
+    {
       "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.SpeedrunHavenWebsite.Microsoft.AspNetCore.StaticWebAssets.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
     },

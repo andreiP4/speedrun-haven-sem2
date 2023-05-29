@@ -55,6 +55,7 @@ namespace UnitTest
             //Arrange
             SubmissionController submissionController = new(new UnitTestSubmissionDAL());
             RankedSubmission submission = DefaultRanked1;
+            submission.Rank = submissionController.CalculateRank(submission);
             bool result;
             //Act
             result = submissionController.Create(submission);
@@ -81,6 +82,7 @@ namespace UnitTest
             //Arrange
             SubmissionController submissionController = new(new UnitTestSubmissionDAL());
             RankedSubmission submission = DefaultRanked1;
+            submission.Rank = submissionController.CalculateRank(submission);
             bool result;
             //Act
             submissionController.Create(submission);
@@ -179,7 +181,10 @@ namespace UnitTest
             submissionController.Create(rankedSubmission1);
             RankedSubmission rankedSubmission2 = DefaultRanked2;
             submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllRanked();
+            Strategy strategy = new FilterRanked();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllRanked(query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission1, rankedSubmission2 }, submissions);
         }
@@ -189,13 +194,16 @@ namespace UnitTest
         {
             //Arrange
             SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            Submission[] submissions = submissionController.ReadAllRanked();
+            Strategy strategy = new FilterRanked();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllRanked(query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
         }
 
         [TestMethod] //SUCCESS
-        public void ReadAllPendingRankedTest()
+        public void ReadAllMemberRankedTest()
         {
             //Arrange
             SubmissionController submissionController = new(new UnitTestSubmissionDAL());
@@ -206,28 +214,29 @@ namespace UnitTest
             rankedSubmission2.Approved = true;
             rankedSubmission2.Pending = false;
             submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllPendingRanked();
+            Strategy strategy = new FilterRanked();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllMemberRanked(user.Id, query);
             //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission1 }, submissions);
+            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission1, rankedSubmission2 }, submissions);
         }
 
         [TestMethod] //EDGE CASE
-        public void ReadAllPendingRankedIsEmptyTest()
+        public void ReadAllMemberRankedIsEmptyTest()
         {
             //Arrange
             SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission = DefaultRanked1;
-            submissionController.Create(rankedSubmission);
-            rankedSubmission.Approved = true;
-            rankedSubmission.Pending = false;
-            submissionController.UpdateRanked(rankedSubmission);
-            Submission[] submissions = submissionController.ReadAllPendingRanked();
+            Strategy strategy = new FilterRanked();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllMemberRanked(user.Id, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
         }
 
-        [TestMethod] //SUCCESS
-        public void ReadAllApprovedRankedTest()
+        [TestMethod] //EDGE CASE
+        public void ReadAllMemberNullRankedTest()
         {
             //Arrange
             SubmissionController submissionController = new(new UnitTestSubmissionDAL());
@@ -238,180 +247,10 @@ namespace UnitTest
             rankedSubmission2.Approved = true;
             rankedSubmission2.Pending = false;
             submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedRanked();
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllApprovedRankedIsEmptyTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedRanked();
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //SUCCESS
-        public void ReadAllRejectedRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            rankedSubmission2.Approved = false;
-            rankedSubmission2.Pending = false;
-            submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllRejectedRanked();
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllRejectedRankedIsEmptyTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            Submission[] submissions = submissionController.ReadAllRejectedRanked();
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //SUCCESS
-        public void ReadAllPendingMemberRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            rankedSubmission2.Approved = true;
-            rankedSubmission2.Pending = false;
-            submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllPendingMemberRanked(user.Id);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission1 }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllPendingMemberRankedIsEmptyTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission = DefaultRanked1;
-            submissionController.Create(rankedSubmission);
-            rankedSubmission.Approved = true;
-            rankedSubmission.Pending = false;
-            submissionController.UpdateRanked(rankedSubmission);
-            Submission[] submissions = submissionController.ReadAllPendingMemberRanked(user.Id);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllPendingMemberNullRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission = DefaultRanked1;
-            submissionController.Create(rankedSubmission);
-            Submission[] submissions = submissionController.ReadAllPendingMemberRanked(0);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //SUCCESS
-        public void ReadAllApprovedMemberRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            rankedSubmission2.Approved = true;
-            rankedSubmission2.Pending = false;
-            submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedMemberRanked(user.Id);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllApprovedMemberRankedIsEmptyTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedMemberRanked(user.Id);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllApprovedMemberNullRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedMemberRanked(0);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //SUCCESS
-        public void ReadAllRejectedMemberRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
-            submissionController.Create(rankedSubmission2);
-            rankedSubmission2.Approved = false;
-            rankedSubmission2.Pending = false;
-            submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllRejectedMemberRanked(user.Id);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllRejectedMemberRankedIsEmptyTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            Submission[] submissions = submissionController.ReadAllRejectedMemberRanked(user.Id);
-            //Assert
-            CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
-        }
-
-        [TestMethod] //EDGE CASE
-        public void ReadAllRejectedMemberNullRankedTest()
-        {
-            //Arrange
-            SubmissionController submissionController = new(new UnitTestSubmissionDAL());
-            RankedSubmission rankedSubmission1 = DefaultRanked1;
-            submissionController.Create(rankedSubmission1);
-            Submission[] submissions = submissionController.ReadAllRejectedMemberRanked(0);
+            Strategy strategy = new FilterRanked();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllMemberRanked(0, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
         }
@@ -428,7 +267,10 @@ namespace UnitTest
             rankedSubmission2.Approved = true;
             rankedSubmission2.Pending = false;
             submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(game.ID);
+            Strategy strategy = new FilterApprovedGame();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(game.ID, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
         }
@@ -442,7 +284,10 @@ namespace UnitTest
             submissionController.Create(rankedSubmission1);
             RankedSubmission rankedSubmission2 = DefaultRanked2;
             submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(game.ID);
+            Strategy strategy = new FilterApprovedGame();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(game.ID, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
         }
@@ -456,7 +301,10 @@ namespace UnitTest
             submissionController.Create(rankedSubmission1);
             RankedSubmission rankedSubmission2 = DefaultRanked2;
             submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(0);
+            Strategy strategy = new FilterApprovedGame();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(0, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { rankedSubmission2 }, submissions);
         }
@@ -476,7 +324,10 @@ namespace UnitTest
             rankedSubmission2.Approved = true;
             rankedSubmission2.Pending = false;
             submissionController.UpdateRanked(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedGameRankedSorted(game.ID);
+            Strategy strategy = new FilterApprovedGameSorted();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(game.ID, query);
             //Assert
             CollectionAssert.AreEqual(new Submission[] { rankedSubmission1, rankedSubmission2 }, submissions);
         }
@@ -490,7 +341,10 @@ namespace UnitTest
             submissionController.Create(rankedSubmission1);
             RankedSubmission rankedSubmission2 = DefaultRanked2;
             submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedGameRankedSorted(game.ID);
+            Strategy strategy = new FilterApprovedGameSorted();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(game.ID, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
         }
@@ -504,7 +358,10 @@ namespace UnitTest
             submissionController.Create(rankedSubmission1);
             RankedSubmission rankedSubmission2 = DefaultRanked2;
             submissionController.Create(rankedSubmission2);
-            Submission[] submissions = submissionController.ReadAllApprovedGameRankedSorted(0);
+            Strategy strategy = new FilterApprovedGameSorted();
+            string query = strategy.Filter();
+            //Act
+            Submission[] submissions = submissionController.ReadAllApprovedGameRanked(0, query);
             //Assert
             CollectionAssert.AreEquivalent(new Submission[] { }, submissions);
         }
@@ -735,15 +592,10 @@ namespace UnitTest
             //Arrange
             SubmissionController submissionController = new SubmissionController(new UnitTestSubmissionDAL());
             RankedSubmission rankedSubmission1 = DefaultRanked1;
-            RankedSubmission rankedSubmission2 = DefaultRanked2;
             //Act
-            submissionController.PredictRank(rankedSubmission1);
-            submissionController.Create(rankedSubmission1);
-            submissionController.PredictRank(rankedSubmission2);
-            submissionController.Create(rankedSubmission2);
+            rankedSubmission1.Rank = submissionController.PredictRank(rankedSubmission1)[0];
             //Assert
             Assert.AreEqual(1, rankedSubmission1.Rank);
-            //Assert.AreEqual(2, rankedSubmission2.Rank);
         }
 
         [TestMethod] //EDGE CASE
@@ -755,7 +607,38 @@ namespace UnitTest
             submissionController.Create(rankedSubmission1);
             RankedSubmission rankedSubmission2 = null;
             //Act
-            int result = submissionController.PredictRank(rankedSubmission2);
+            int result = submissionController.PredictRank(rankedSubmission2)[0];
+            //Assert
+            Assert.AreEqual(0, result);
+        }
+
+        [TestMethod] //SUCCESS
+        public void CalculateRankTest()
+        {
+            //Arrange
+            SubmissionController submissionController = new SubmissionController(new UnitTestSubmissionDAL());
+            RankedSubmission rankedSubmission1 = DefaultRanked1;
+            RankedSubmission rankedSubmission2 = DefaultRanked2;
+            rankedSubmission2.Rank = submissionController.CalculateRank(rankedSubmission2);
+            submissionController.Create(rankedSubmission2);
+            //Act
+            rankedSubmission1.Rank = submissionController.CalculateRank(rankedSubmission1);
+            submissionController.Create(rankedSubmission1);
+            //Assert
+            Assert.AreEqual(1, rankedSubmission1.Rank);
+        }
+
+        [TestMethod] //EDGE CASE
+        public void CalculateRankNullTest()
+        {
+            //Arrange
+            SubmissionController submissionController = new SubmissionController(new UnitTestSubmissionDAL());
+            RankedSubmission rankedSubmission1 = DefaultRanked1;
+            rankedSubmission1.Rank = submissionController.CalculateRank(rankedSubmission1);
+            submissionController.Create(rankedSubmission1);
+            RankedSubmission rankedSubmission2 = null;
+            //Act
+            int result = submissionController.CalculateRank(rankedSubmission2);
             //Assert
             Assert.AreEqual(0, result);
         }

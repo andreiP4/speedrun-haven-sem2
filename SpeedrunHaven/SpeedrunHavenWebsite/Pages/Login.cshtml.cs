@@ -5,9 +5,14 @@ using Microsoft.AspNetCore.Http;
 using ClassLibrary.Controllers;
 using ClassLibrary.DAL;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SpeedrunHavenWebsite.Pages
 {
+    [AllowAnonymous]
     public class LoginModel : PageModel
     {
 		[BindProperty]
@@ -27,17 +32,27 @@ namespace SpeedrunHavenWebsite.Pages
         {
         }
 
-		public IActionResult OnPost()
+		public async Task<IActionResult> OnPostAsync()
 		{
-			User loggedInUser = new User();
+            User loggedInUser = null;
 			if (LoginInfo.Contains("@"))
 			{
 				loggedInUser = userController.LoginEmail(LoginInfo, Password);
-                if (loggedInUser!= null)
+                if (loggedInUser != null)
 				{
-					HttpContext.Session.SetString("username", loggedInUser.Username);
+                    var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.Name, loggedInUser.Username),
+                        new Claim(ClaimTypes.Role, "LoggedIn"),
+                    };
+
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                    await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+
 					return RedirectToPage("Index");
 				}
+				ModelState.AddModelError(string.Empty, "Wrong email or password.");
 				return Page();
 			}
 			else
@@ -45,11 +60,21 @@ namespace SpeedrunHavenWebsite.Pages
 				loggedInUser = userController.LoginUsername(LoginInfo, Password);
                 if (loggedInUser != null)
 				{
-					HttpContext.Session.SetString("username", loggedInUser.Username);
-					return RedirectToPage("Index");
-					
-				}
-				return Page();
+                    var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.Name, loggedInUser.Username),
+                        new Claim("id", loggedInUser.Id.ToString()),
+                    };
+
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                    await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+
+                    return RedirectToPage("Index");
+
+                }
+                ModelState.AddModelError(string.Empty, "Wrong username or password.");
+                return Page();
 			}
 		}
     }

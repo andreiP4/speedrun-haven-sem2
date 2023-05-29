@@ -5,9 +5,14 @@ using ClassLibrary.DAL;
 using Microsoft.AspNetCore.Http;
 using ClassLibrary.Controllers;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SpeedrunHavenWebsite.Pages
 {
+    [AllowAnonymous]
     public class CreateAccountModel : PageModel
     {
         [BindProperty]
@@ -34,15 +39,24 @@ namespace SpeedrunHavenWebsite.Pages
         {
         }
 
-        public IActionResult OnPost()
+        public async Task<IActionResult> OnPostAsync()
         {
             
             if (ModelState.IsValid) 
             {
                 User user = new User(Username, Password, Email, false);
                 userController.Create(user);
-				HttpContext.Session.SetString("username", Username);
-				return RedirectToPage("Index");
+                var claims = new List<Claim>
+                    {
+                        new Claim(ClaimTypes.Name, user.Username),
+                        new Claim(ClaimTypes.Role, "LoggedIn"),
+                    };
+
+                var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+
+                return RedirectToPage("Index");
             }
             else
                 return Page();

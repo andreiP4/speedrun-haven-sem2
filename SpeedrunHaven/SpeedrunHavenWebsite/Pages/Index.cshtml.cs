@@ -3,17 +3,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Diagnostics.SymbolStore;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
+using ClassLibrary.Controllers;
+using ClassLibrary.DAL;
 
 namespace SpeedrunHavenWebsite.Pages
 {
+	[AllowAnonymous]
 	public class IndexModel : PageModel
 	{
-		
+		private UserController userController = new(new UserDAL());
 		private readonly ILogger<IndexModel> _logger;
 
-		public string PageTitle { get; private set; }
-
-		public string Layout { get; private set; }
+		[BindProperty]
+		public User LoggedUser { get; private set; }
 
 		public IndexModel(ILogger<IndexModel> logger)
 		{
@@ -22,18 +25,11 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public void OnGet()
 		{
+            string username = HttpContext.User.Identity.Name;
 
-			ViewData["Message"] = HttpContext.Session.GetString("username");
+            ViewData["Message"] = username;
 
-
-			if (ViewData["Message"] != null)
-			{
-				PageTitle = "Speedrun Haven - Logged in";
-			}
-			else
-			{
-				PageTitle = "Speedrun Haven - Logged out";
-			}
+            LoggedUser = userController.GetUserFromUsername(username);
 		}
 	}
 }
