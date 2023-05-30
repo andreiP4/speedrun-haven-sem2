@@ -13,6 +13,7 @@ namespace ClassLibrary.Interfaces
         public Game? ReadById(int id);
         public Game[] ReadAll();
         public Game[] ReadOnePage(int page);
+        public Game[] ReadOnePageByName(int page, string name);
         public Game[] ReadAllByName(string name);
         public Game[] ReadAllByCompany(string company);
         public bool Update(Game game);  

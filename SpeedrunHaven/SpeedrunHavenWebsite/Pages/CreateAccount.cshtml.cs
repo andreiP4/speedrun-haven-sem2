@@ -52,7 +52,7 @@ namespace SpeedrunHavenWebsite.Pages
                         new Claim(ClaimTypes.Role, "LoggedIn"),
                     };
 
-                var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+				var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
                 await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 

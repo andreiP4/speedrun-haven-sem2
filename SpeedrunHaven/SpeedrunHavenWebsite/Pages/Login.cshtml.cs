@@ -46,7 +46,7 @@ namespace SpeedrunHavenWebsite.Pages
                         new Claim(ClaimTypes.Role, "LoggedIn"),
                     };
 
-                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+					var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
                     await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 
@@ -66,7 +66,8 @@ namespace SpeedrunHavenWebsite.Pages
                         new Claim("id", loggedInUser.Id.ToString()),
                     };
 
-                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+					var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
                     await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 

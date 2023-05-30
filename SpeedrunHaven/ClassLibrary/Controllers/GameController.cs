@@ -42,6 +42,11 @@ namespace ClassLibrary.Controllers
             return gameManager.ReadOnePage(page);
         }
 
+        public Game[] ReadOnePageByName(int page, string name)
+        {
+            return gameManager.ReadOnePageByName(page, name);
+        }
+
         public Game? ReadByID(int id)
         {
             return gameManager.ReadById(id);

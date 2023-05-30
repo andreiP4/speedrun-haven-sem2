@@ -39,7 +39,7 @@ namespace SpeedrunHavenWebsite.Pages
 
             Count = AllGameList.Count();
 
-			GameList = AllGameList.Skip(ID * pageSize).Take(pageSize).ToArray();
+			GameList = gameController.ReadOnePage(ID);
 
 			TotalPages = (int)Math.Ceiling(decimal.Divide(Count, pageSize));
 
@@ -66,7 +66,7 @@ namespace SpeedrunHavenWebsite.Pages
 
 			Count = AllGameList.Count();
 
-			GameList = AllGameList.Skip(ID * pageSize).Take(pageSize).ToArray();
+			GameList = gameController.ReadOnePageByName(ID, SearchQuery);
 
 			TotalPages = (int)Math.Ceiling(decimal.Divide(Count, pageSize));
 

@@ -177,7 +177,50 @@ namespace ClassLibrary.DAL
 			}
 		}
 
-		public Game[] ReadAllByName(string name)
+        public Game[] ReadOnePageByName(int page, string name)
+        {
+            try
+            {
+                List<Game> games = new();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM Game WHERE Name LIKE @name ORDER BY Name OFFSET @page ROWS FETCH FIRST 4 ROWS ONLY";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@name", "%" + name + "%");
+                        cmd.Parameters.AddWithValue("@page", page * 4);
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            int bestHours = Convert.ToInt32(dr[7]);
+                            int bestMinutes = Convert.ToInt32(dr[8]);
+                            int bestSeconds = Convert.ToInt32(dr[9]);
+                            int totalHours = Convert.ToInt32(dr[10]);
+                            int totalMinutes = Convert.ToInt32(dr[11]);
+                            int totalSeconds = Convert.ToInt32(dr[12]);
+
+                            TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
+                            TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            games.Add(game);
+                        }
+
+                    }
+
+                }
+                return games.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
+        public Game[] ReadAllByName(string name)
         {
             try
             {

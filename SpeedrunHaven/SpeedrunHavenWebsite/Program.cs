@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Http;
-using ClassLibrary;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
 
@@ -10,7 +9,7 @@ builder.Services.AddSession(options =>
 { 
 	options.IdleTimeout = TimeSpan.FromMinutes(20); 
 	options.Cookie.HttpOnly = true; 
-	options.Cookie.IsEssential = true; 
+	options.Cookie.IsEssential = true;
 });
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options=>
 {
