@@ -10,8 +10,6 @@ namespace SpeedrunHavenWebsite.Pages
 {
     public class GamesModel : PageModel
     {
-        public string Layout { get; private set; }
-
         public Game[] GameList { get; set; }
 
         public Game[] AllGameList { get; set; }
@@ -31,6 +29,9 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public IActionResult OnGet(int id)
         {
+			string username = HttpContext.User.Identity.Name;
+
+			ViewData["Message"] = username;
 
 			ID = id;
 
@@ -55,6 +56,10 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public IActionResult OnPost(int id)
         {
+			string username = HttpContext.User.Identity.Name;
+
+			ViewData["Message"] = username;
+
 			ID = id;
 
 			AllGameList = gameController.ReadAllByName(SearchQuery);
@@ -77,6 +82,10 @@ namespace SpeedrunHavenWebsite.Pages
 
 		public IActionResult OnPostClear()
 		{
+			string username = HttpContext.User.Identity.Name;
+
+			ViewData["Message"] = username;
+
 			return RedirectToPage("/Games");
 		}
     }

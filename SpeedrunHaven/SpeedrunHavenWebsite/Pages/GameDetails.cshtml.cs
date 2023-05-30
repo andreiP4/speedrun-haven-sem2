@@ -9,15 +9,15 @@ namespace SpeedrunHavenWebsite.Pages
 {
 	public class GameDetailsModel : PageModel
 	{
-		public string Layout { get; private set; }
-
 		public Game Game { get; set; }
 
         private GameController gameController = new(new GameDAL());
 
         public void OnGet(int id)
         {
-			ViewData["Message"] = HttpContext.Session.GetString("username");
+			string username = HttpContext.User.Identity.Name;
+
+			ViewData["Message"] = username;
 
 			Game = gameController.ReadByID(id);
 		}

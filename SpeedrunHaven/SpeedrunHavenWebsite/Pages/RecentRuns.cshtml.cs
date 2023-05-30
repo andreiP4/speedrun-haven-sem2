@@ -6,11 +6,11 @@ namespace SpeedrunHavenWebsite.Pages
 {
     public class RecentRunsModel : PageModel
     {
-		public string Layout { get; private set; }
-
 		public void OnGet()
 		{
-			ViewData["Message"] = HttpContext.Session.GetString("username");
+			string username = HttpContext.User.Identity.Name;
+
+			ViewData["Message"] = username;
 		}
 	}
 }
