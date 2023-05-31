@@ -22,7 +22,6 @@ namespace SpeedrunHavenWebsite.Pages
         }
 
         [BindProperty]
-        
         public User LoggedUser{ get; set; }
 
         [BindProperty]

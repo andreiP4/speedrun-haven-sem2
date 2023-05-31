@@ -78,24 +78,10 @@ namespace ClassLibrary.Controllers
 			return false;
 		}
 
-		public User? LoginUsername(string username, string password)
+		public string? GetSalt(User user)
 		{
-			if (username.Length > 0 && password.Length > 0)
-				return userManager.LoginUsername(username, password);
-			return null;
-		}
-
-        public User? LoginEmail(string email, string password)
-        {
-            if (email != null && password != null)
-				return userManager.LoginEmail(email, password);
-			return null;
-        }
-
-		public User? LoginUsernameAdmin(string username, string password)
-		{
-			if (username != null && password != null)
-				return userManager.LoginUsernameAdmin(username, password);
+			if (user != null && GetUserFromId(user.Id) != null)
+				return userManager.GetSalt(user);
 			return null;
 		}
     }

@@ -16,10 +16,8 @@ namespace ClassLibrary.Interfaces
         public User[] ReadAllAdmins();
         public bool Update(User user);
         public bool Delete(User user);
-        public User? LoginUsername(string username, string password);
-        public User? LoginEmail(string email, string password);
+        public string? GetSalt(User user);
         public User? GetUserFromUsername(string username);
         public User? GetUserFromId(int id);
-        public User? LoginUsernameAdmin(string username, string pasword);
     }
 }

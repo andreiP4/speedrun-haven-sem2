@@ -15,7 +15,7 @@
 <div class="text-center">
     @if (ViewData["Message"] != null)
     {
-        <h1 class="display-4">Welcome to Speedrun Haven, <span style="color: @Model.LoggedUser.UsernameColour">@Model.LoggedUser.Username</span>!</h1>
+        <h1 class="display-4">Welcome to Speedrun Haven, <span style="color: @Model.LoggedUser.UsernameColour; font-weight:500">@Model.LoggedUser.Username</span>!</h1>
     }
     else
     {

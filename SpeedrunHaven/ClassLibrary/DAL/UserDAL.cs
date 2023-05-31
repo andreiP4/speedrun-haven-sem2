@@ -19,9 +19,8 @@ namespace ClassLibrary.DAL
                 {
                     string sql = "INSERT INTO [User] (Username, Password, Salt, Email, RegistrationDate, UsernameColour, ProfilePicture, Bio, Banned, IsAdmin) VALUES (@username, @password, @salt, @email, @registrationDate, @usernameColour, @profilePicture, @bio, @banned, @isAdmin)";
 
-                    string salt = BCrypt.Net.BCrypt.GenerateSalt();
-                    string hashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password, salt);
-                    user.Password = hashPassword;
+                    string salt = HashPassword.GenerateSalt();
+                    user.Password = HashPassword.GenerateHashedPassword(user.Password, salt);
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -180,9 +179,6 @@ namespace ClassLibrary.DAL
                 {
                     string sql = "UPDATE [User] SET Username = @username, Password = @password, Email = @email, UsernameColour = @usernameColour, ProfilePicture = @profilePicture, Bio = @bio, Banned = @banned WHERE Id = @id";
 
-                    string salt = GetSalt(user);
-                    string hashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password, salt);
-
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@id", user.Id);
@@ -266,32 +262,6 @@ namespace ClassLibrary.DAL
             }
         }
 
-        public User? LoginUsername(string username, string password)
-        {
-            foreach (User user in ReadAll())
-            {
-                string salt = GetSalt(user);
-                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
-
-                if (user.Username == username && user.Password == hashPassword)
-                    return user;
-            }
-            return null;
-        }
-
-        public User? LoginEmail(string email, string password)
-        {
-            foreach (User user in ReadAll())
-            { 
-                string salt = GetSalt(user);
-                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
-
-                if (user.Email == email && user.Password == hashPassword)
-                    return user;
-            }
-            return null;
-        }
-
         public User? GetUserFromUsername(string username)
         {
             try
@@ -352,19 +322,6 @@ namespace ClassLibrary.DAL
             {
                 return null;
             }
-        }
-
-        public User? LoginUsernameAdmin(string username, string password)
-        {
-            foreach (User user in ReadAllAdmins())
-            {
-                string salt = GetSalt(user);
-                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
-
-                if (user.Username == username && user.Password == hashPassword)
-                    return user;
-            }
-            return null;
         }
     }
 }

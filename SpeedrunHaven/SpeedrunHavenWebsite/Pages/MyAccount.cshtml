@@ -31,7 +31,7 @@
                     </div>
                     <div class="col-6">
                         <div class="input-group">
-                            <label asp-for="@Model.LoggedUser.Username" class="form-control" disabled style="color: @Model.LoggedUser.UsernameColour">@Model.LoggedUser.Username</label>
+                            <label asp-for="@Model.LoggedUser.Username" class="form-control" disabled style="color: @Model.LoggedUser.UsernameColour; font-weight:500">@Model.LoggedUser.Username</label>
                             <input type="color" asp-for="@Model.UsernameColour" class="form-control-color" value ="@Model.LoggedUser.UsernameColour" id="colourPicker" onclick="getColour();"/>
                             
                         </div>

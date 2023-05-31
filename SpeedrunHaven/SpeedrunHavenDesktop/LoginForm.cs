@@ -6,7 +6,7 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class LoginForm : Form
 	{
-		private UserController userController = new(new UserDAL());
+		private LoginController loginController = new();
 
 		public LoginForm()
 		{
@@ -24,7 +24,7 @@ namespace SpeedrunHavenDesktop
 				return;
 			}
 
-			User loggedInUser = userController.LoginUsernameAdmin(username, password);
+			User loggedInUser = loginController.LoginUsernameAdmin(username, password);
 
 
 			if (loggedInUser != null)

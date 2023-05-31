@@ -26,7 +26,10 @@ namespace SpeedrunHavenWebsite.Pages
 		[DataType(DataType.Password)]
 		public string Password { get; set; }
 
-		private UserController userController = new(new UserDAL());
+        [BindProperty]
+        public bool RememberMe { get; set; }    
+
+		private LoginController loginController = new();
 
 		public void OnGet()
         {
@@ -35,9 +38,10 @@ namespace SpeedrunHavenWebsite.Pages
 		public async Task<IActionResult> OnPostAsync()
 		{
             User loggedInUser = null;
+
 			if (LoginInfo.Contains("@"))
 			{
-				loggedInUser = userController.LoginEmail(LoginInfo, Password);
+				loggedInUser = loginController.LoginEmail(LoginInfo, Password);
                 if (loggedInUser != null)
 				{
                     var claims = new List<Claim>
@@ -46,9 +50,14 @@ namespace SpeedrunHavenWebsite.Pages
                         new Claim(ClaimTypes.Role, "LoggedIn"),
                     };
 
-					var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var authProperties = new AuthenticationProperties
+                    {
+                        IsPersistent = RememberMe,
+                    };
 
-                    await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+
+                    await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity), authProperties);
 
 					return RedirectToPage("Index");
 				}
@@ -57,7 +66,7 @@ namespace SpeedrunHavenWebsite.Pages
 			}
 			else
 			{
-				loggedInUser = userController.LoginUsername(LoginInfo, Password);
+				loggedInUser = loginController.LoginUsername(LoginInfo, Password);
                 if (loggedInUser != null)
 				{
                     var claims = new List<Claim>
@@ -66,10 +75,14 @@ namespace SpeedrunHavenWebsite.Pages
                         new Claim("id", loggedInUser.Id.ToString()),
                     };
 
+                    var authProperties = new AuthenticationProperties
+                    {
+                        IsPersistent = RememberMe,
+                    };
 
-					var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
-                    await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+                    await HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity), authProperties);
 
                     return RedirectToPage("Index");
 
