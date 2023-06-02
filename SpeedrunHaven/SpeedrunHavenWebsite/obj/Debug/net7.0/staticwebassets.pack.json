@@ -425,24 +425,8 @@
       "PackagePath": "staticwebassets\\uploads\\Default_pfp.png"
     },
     {
-      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\Speedrun Haven UML Class Diagram_365b.ncp",
-      "PackagePath": "staticwebassets\\uploads\\Speedrun Haven UML Class Diagram_365b.ncp"
-    },
-    {
-      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\UML Activity Diagram_4ef3.pdf",
-      "PackagePath": "staticwebassets\\uploads\\UML Activity Diagram_4ef3.pdf"
-    },
-    {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\background_98a7.jpg",
       "PackagePath": "staticwebassets\\uploads\\background_98a7.jpg"
-    },
-    {
-      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\colors_5b72.png",
-      "PackagePath": "staticwebassets\\uploads\\colors_5b72.png"
-    },
-    {
-      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\colors_fea6.png",
-      "PackagePath": "staticwebassets\\uploads\\colors_fea6.png"
     },
     {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\gold_8472.jpg",
@@ -503,6 +487,10 @@
     {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_f31c.png",
       "PackagePath": "staticwebassets\\uploads\\speedrunhaven_f31c.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_fda8.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_fda8.png"
     },
     {
       "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.SpeedrunHavenWebsite.Microsoft.AspNetCore.StaticWebAssets.props",

@@ -12,7 +12,7 @@
             <img src="~/uploads/@Model.LoggedUser.ProfilePicture" style="width: 300px; height: 300px;" class="border mb-1" />
             <br />
             <form method="post" enctype="multipart/form-data">
-                <input type="file" asp-for="@Model.Image" class="form-control mb-1"/>
+                <input type="file" asp-for="@Model.Image" class="form-control mb-1" accept="image/png, image/jpg, image/jpeg, image/bmp, image/gif"/>
                 <input type="submit" asp-page-handler="Image" class="btn btn-primary" value="Change profile picture"></input>
             </form>
         </div>
@@ -84,6 +84,18 @@
         </div>
     </div>
 </div>
+
+@{
+    if (Model.ViewData["Error"] != null)
+    {
+        <div class="container">
+            <div class="fixed-bottom alert alert-danger alert-dismissible fade show" role="alert">
+                @Model.ViewData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+}
 
 @section Scripts {
         <script>

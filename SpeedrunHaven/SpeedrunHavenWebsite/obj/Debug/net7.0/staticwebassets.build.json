@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "xDpibdxnlhVM2WL9YoFdqgJIHvRbw0/Jb7TfZ2UKsp8=",
+  "Hash": "bY/bOtxsXhT2eOFznMjs5o9Ra40m/X+XvyiIZ8bDHPc=",
   "Source": "SpeedrunHavenWebsite",
   "BasePath": "_content/SpeedrunHavenWebsite",
   "Mode": "Default",
@@ -1836,40 +1836,6 @@
       "OriginalItemSpec": "wwwroot\\uploads\\background_98a7.jpg"
     },
     {
-      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\colors_5b72.png",
-      "SourceId": "SpeedrunHavenWebsite",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
-      "BasePath": "_content/SpeedrunHavenWebsite",
-      "RelativePath": "uploads/colors_5b72.png",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\colors_5b72.png"
-    },
-    {
-      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\colors_fea6.png",
-      "SourceId": "SpeedrunHavenWebsite",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
-      "BasePath": "_content/SpeedrunHavenWebsite",
-      "RelativePath": "uploads/colors_fea6.png",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\colors_fea6.png"
-    },
-    {
       "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\Default_pfp.png",
       "SourceId": "SpeedrunHavenWebsite",
       "SourceType": "Discovered",
@@ -1987,23 +1953,6 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\pic_ba81.jpg"
-    },
-    {
-      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\Speedrun Haven UML Class Diagram_365b.ncp",
-      "SourceId": "SpeedrunHavenWebsite",
-      "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
-      "BasePath": "_content/SpeedrunHavenWebsite",
-      "RelativePath": "uploads/Speedrun Haven UML Class Diagram_365b.ncp",
-      "AssetKind": "All",
-      "AssetMode": "All",
-      "AssetRole": "Primary",
-      "RelatedAsset": "",
-      "AssetTraitName": "",
-      "AssetTraitValue": "",
-      "CopyToOutputDirectory": "Never",
-      "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\Speedrun Haven UML Class Diagram_365b.ncp"
     },
     {
       "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_169f.png",
@@ -2159,12 +2108,12 @@
       "OriginalItemSpec": "wwwroot\\uploads\\speedrunhaven_f31c.png"
     },
     {
-      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\UML Activity Diagram_4ef3.pdf",
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_fda8.png",
       "SourceId": "SpeedrunHavenWebsite",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
       "BasePath": "_content/SpeedrunHavenWebsite",
-      "RelativePath": "uploads/UML Activity Diagram_4ef3.pdf",
+      "RelativePath": "uploads/speedrunhaven_fda8.png",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -2173,7 +2122,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\uploads\\UML Activity Diagram_4ef3.pdf"
+      "OriginalItemSpec": "wwwroot\\uploads\\speedrunhaven_fda8.png"
     }
   ]
 }

@@ -97,16 +97,28 @@ namespace SpeedrunHavenWebsite.Pages
 
             if (Image != null)
             {
-                var fileName = GetUniqueName(Image.FileName);
-                var uploads = Path.Combine(_environment.WebRootPath, "uploads");
-                var filePath = Path.Combine(uploads, fileName);
-                Image.CopyTo(new FileStream(filePath, FileMode.Create));
+                var index = Image.FileName.LastIndexOf(".");
+                var extension = Image.FileName.Substring(index);
 
-                LoggedUser.ProfilePicture = fileName;
+                List<string> extensions = new List<string> { ".jpg", ".jpeg", ".png", ".gif", ".bmp" };
 
-                userController.Update(LoggedUser);
+                if (extensions.Contains(extension))
+                {
+                    var fileName = GetUniqueName(Image.FileName);
+                    var uploads = Path.Combine(_environment.WebRootPath, "uploads");
+                    var filePath = Path.Combine(uploads, fileName);
+                    Image.CopyTo(new FileStream(filePath, FileMode.Create));
+
+                    LoggedUser.ProfilePicture = fileName;
+
+                    userController.Update(LoggedUser);
+                }
+                else
+                {
+                    ViewData["Error"] = "Invalid file type.";
+                }
+                
             }
-            
             return Page();
         }
 
