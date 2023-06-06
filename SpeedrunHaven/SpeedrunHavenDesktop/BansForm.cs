@@ -190,5 +190,13 @@ namespace SpeedrunHavenDesktop
 		{
 			Search();
 		}
+
+		private void buttonBan_Click(object sender, EventArgs e)
+		{
+			BanMemberForm form = new(new User(), loggedInUser);
+			this.Hide();
+			form.ShowDialog();
+			this.Close();
+		}
 	}
 }

@@ -71,5 +71,10 @@ namespace SpeedrunHavenDesktop
             }
             buttonBack_Click(sender, e);
         }
-    }
+
+		private void ReviewSubmissionForm_FormClosing(object sender, FormClosingEventArgs e)
+		{
+			Application.Exit();
+		}
+	}
 }

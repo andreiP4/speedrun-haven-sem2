@@ -50,6 +50,7 @@
 			this.columnHeaderEndDate = new System.Windows.Forms.ColumnHeader();
 			this.columnHeaderReason = new System.Windows.Forms.ColumnHeader();
 			this.label1 = new System.Windows.Forms.Label();
+			this.buttonBan = new System.Windows.Forms.Button();
 			this.groupBoxFilter.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -129,7 +130,7 @@
 			this.buttonUnban.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
 			this.buttonUnban.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
 			this.buttonUnban.ForeColor = System.Drawing.Color.White;
-			this.buttonUnban.Location = new System.Drawing.Point(325, 490);
+			this.buttonUnban.Location = new System.Drawing.Point(242, 490);
 			this.buttonUnban.Name = "buttonUnban";
 			this.buttonUnban.Size = new System.Drawing.Size(150, 60);
 			this.buttonUnban.TabIndex = 24;
@@ -302,6 +303,20 @@
 			this.label1.TabIndex = 20;
 			this.label1.Text = "Bans";
 			// 
+			// buttonBan
+			// 
+			this.buttonBan.BackColor = System.Drawing.Color.Crimson;
+			this.buttonBan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+			this.buttonBan.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+			this.buttonBan.ForeColor = System.Drawing.Color.White;
+			this.buttonBan.Location = new System.Drawing.Point(408, 490);
+			this.buttonBan.Name = "buttonBan";
+			this.buttonBan.Size = new System.Drawing.Size(150, 60);
+			this.buttonBan.TabIndex = 25;
+			this.buttonBan.Text = "Ban a member";
+			this.buttonBan.UseVisualStyleBackColor = false;
+			this.buttonBan.Click += new System.EventHandler(this.buttonBan_Click);
+			// 
 			// BansForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -309,6 +324,7 @@
 			this.BackgroundImage = global::SpeedrunHavenDesktop.Properties.Resources.gold_background1;
 			this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
 			this.ClientSize = new System.Drawing.Size(784, 561);
+			this.Controls.Add(this.buttonBan);
 			this.Controls.Add(this.buttonUnban);
 			this.Controls.Add(this.groupBoxFilter);
 			this.Controls.Add(this.listViewBans);
@@ -354,5 +370,6 @@
 		private RadioButton radioButtonEndDate;
 		private RadioButton radioButtonStartDate;
 		private RadioButton radioButtonDate;
+		private Button buttonBan;
 	}
 }

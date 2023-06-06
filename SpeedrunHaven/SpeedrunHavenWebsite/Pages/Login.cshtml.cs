@@ -53,6 +53,7 @@ namespace SpeedrunHavenWebsite.Pages
                     var authProperties = new AuthenticationProperties
                     {
                         IsPersistent = RememberMe,
+                        ExpiresUtc = DateTime.UtcNow.AddYears(100),
                     };
 
                     var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
