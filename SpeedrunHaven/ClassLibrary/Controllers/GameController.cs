@@ -62,7 +62,13 @@ namespace ClassLibrary.Controllers
             return gameManager.ReadAllByCompany(company);
         }
 
-        public bool Update(Game game)
+		public Game[] ReadAllSearch(string game, string company)
+        {
+            return gameManager.ReadAllSearch(game, company);
+        }
+
+
+		public bool Update(Game game)
         {
             if (game != null && ReadByID(game.ID) != null)
                 return gameManager.Update(game);

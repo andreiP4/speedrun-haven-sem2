@@ -18,6 +18,7 @@ namespace SpeedrunHavenDesktop
 	{
 		private User loggedInUser;
 		private UserController userController = new(new UserDAL());
+		private List<User> users = new List<User>();
 		public MembersForm(User admin)
 		{
 			InitializeComponent();
@@ -74,37 +75,26 @@ namespace SpeedrunHavenDesktop
 			this.Close();
 		}
 
-		private void buttonApplyFilters_Click(object sender, EventArgs e)
-		{
-			listViewMembers.Items.Clear();
-			foreach (User user in userController.ReadAllMembers())
-			{
-				if (user.Username.Contains(textBoxUsername.Text))
-				{
-					if (user.Email.Contains(textBoxEmail.Text))
-					{
-						if (user.Banned == checkBoxBanned.Checked)
-							LoadMember(user);
-					}
-				}
-			}
-		}
-
 		private void buttonClearFilters_Click(object sender, EventArgs e)
 		{
 			listViewMembers.Items.Clear();
-			textBoxUsername.Clear();
-			textBoxEmail.Clear();
-			checkBoxBanned.Checked = false;
-			foreach (User user in userController.ReadAllMembers())
+			if (textBoxUsername.Text != string.Empty || checkBoxBanned.Checked)
 			{
-				LoadMember(user);
+				textBoxUsername.Clear();
+				checkBoxBanned.Checked = false;
+			}
+			else
+			{
+				foreach (User user in userController.ReadAllMembers())
+				{
+					LoadMember(user);
+				}
 			}
 		}
 
 		private void LoadMember(User user)
 		{
-			ListViewItem item = new ListViewItem("");
+			ListViewItem item = new ListViewItem(user.Id.ToString());
 			item.SubItems.Add(user.Username);
 			item.SubItems.Add(user.Email);
 			item.SubItems.Add(user.RegistrationDate.ToString());
@@ -117,6 +107,80 @@ namespace SpeedrunHavenDesktop
 				item.SubItems.Add("Not banned");
 			}
 			listViewMembers.Items.Add(item);
+		}
+
+		private void buttonMember_Click(object sender, EventArgs e)
+		{
+			if (listViewMembers.SelectedItems.Count == 0)
+			{
+				MessageBox.Show("Please select a user!");
+			}
+			else
+			{
+				string username = listViewMembers.SelectedItems[0].SubItems[1].Text;
+				User user = userController.GetUserFromUsername(username);
+
+				MemberDetails details = new MemberDetails(user, loggedInUser);
+				this.Hide();
+				details.ShowDialog();
+				this.Close();
+			}
+		}
+
+		private void buttonBan_Click(object sender, EventArgs e)
+		{
+			if (listViewMembers.SelectedItems.Count == 0)
+			{
+				MessageBox.Show("Please select a user!");
+			}
+			else
+			{
+				string username = listViewMembers.SelectedItems[0].SubItems[1].Text;
+				User user = userController.GetUserFromUsername(username);
+				
+				BanMemberForm form = new BanMemberForm(user, loggedInUser);
+				this.Hide();
+				form.ShowDialog();
+				this.Close();
+			}
+		}
+
+		private void Search()
+		{
+			listViewMembers.Items.Clear();
+			string search = textBoxUsername.Text;
+			bool banned = checkBoxBanned.Checked;
+			
+			users = userController.ReadAllMembersSearch(search).ToList();
+
+			foreach (User user in users)
+			{
+				if (search != string.Empty)
+				{
+					if (user.Banned == banned)
+					{
+						LoadMember(user);
+					}
+				}
+				else
+				{
+					if (banned == false)
+					{
+						LoadMember(user);
+					}
+				}
+			}
+			
+		}
+
+		private void textBoxUsername_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void checkBoxBanned_CheckedChanged(object sender, EventArgs e)
+		{
+			Search();
 		}
 	}
 }

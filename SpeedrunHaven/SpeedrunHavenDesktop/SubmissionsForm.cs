@@ -17,6 +17,7 @@ namespace SpeedrunHavenDesktop
 	{
 		private SubmissionController submissionController = new(new SubmissionDAL());
 		private User loggedInUser;
+		private List<RankedSubmission> submissions = new();
 		public SubmissionsForm(User user)
 		{
 			InitializeComponent();
@@ -127,14 +128,53 @@ namespace SpeedrunHavenDesktop
             }
         }
 
-        private void buttonApplyFilters_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void buttonClearFilters_Click(object sender, EventArgs e)
         {
+			listViewSubmissions.Items.Clear();
+			if (textBoxGame.Text != string.Empty || textBoxUsername.Text != string.Empty || textBoxPlatform.Text != string.Empty)
+			{
+				textBoxGame.Clear();
+				textBoxPlatform.Clear();
+				textBoxUsername.Clear();
+			}
+			else
+			{
+				Strategy strategy = new FilterApproved();
+				string query = strategy.Filter();
+				foreach (RankedSubmission submission in submissionController.ReadAllRanked(query))
+				{
+					LoadSubmission(submission);
+				}
+			}
+		}
 
-        }
-    }
+		private void textBoxPlatform_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void textBoxGame_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void textBoxUsername_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void Search()
+		{
+			string username = textBoxUsername.Text;
+			string platform = textBoxPlatform.Text;
+			string game = textBoxGame.Text;
+
+			submissions = submissionController.ReadAllApprovedSearch(username, platform, game).ToList();
+
+			foreach (RankedSubmission submission in submissions)
+			{
+				LoadSubmission(submission);
+			}
+		}
+	}
 }

@@ -65,8 +65,16 @@ namespace ClassLibrary.Controllers
         {
             return submissionManager.ReadAllApprovedGameRanked(id, query);
         }
+		public RankedSubmission[] ReadAllPendingSearch(string username, string platform, string game)
+        {
+            return submissionManager.ReadAllPendingSearch(username, platform, game);
+        }
+		public RankedSubmission[] ReadAllApprovedSearch(string username, string platform, string game)
+        {
+            return submissionManager.ReadAllApprovedSearch(username, platform, game);
+        }
 
-        public UnrankedSubmission[] ReadAllUnranked()
+		public UnrankedSubmission[] ReadAllUnranked()
         {
             return submissionManager.ReadAllUnranked();
         }

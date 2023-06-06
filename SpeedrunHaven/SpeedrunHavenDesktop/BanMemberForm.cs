@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClassLibrary.BLL;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,7 +13,7 @@ namespace SpeedrunHavenDesktop
 {
 	public partial class BanMemberForm : Form
 	{
-		public BanMemberForm()
+		public BanMemberForm(User user, User admin)
 		{
 			InitializeComponent();
 		}

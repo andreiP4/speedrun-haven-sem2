@@ -42,6 +42,11 @@ namespace ClassLibrary.Controllers
             return banManager.ReadAll(id);
         }
 
+        public Ban[] ReadAllSearch(string search)
+        {
+            return banManager.ReadAllSearch(search);
+        }
+
         public bool Update(Ban ban)
         {
             if (ban != null)

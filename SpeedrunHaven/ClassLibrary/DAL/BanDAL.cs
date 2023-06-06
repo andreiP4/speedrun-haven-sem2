@@ -80,7 +80,44 @@ namespace ClassLibrary.DAL
             }
         }
 
-        public Ban[] ReadAll(int id)
+		public Ban[] ReadAllSearch(string search)
+		{
+			try
+			{
+				UserController userController = new UserController(new UserDAL());
+				List<Ban> bans = new();
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT * FROM Ban AS b INNER JOIN [User] AS u ON b.BannedMemberId = u.Id WHERE u.Username LIKE @search";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+                        cmd.Parameters.AddWithValue("@search", "%" + search + "%");
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							int memberId = Convert.ToInt32(dr[4]);
+							int adminId = Convert.ToInt32(dr[5]);
+
+							User member = userController.GetUserFromId(memberId);
+							User admin = userController.GetUserFromId(adminId);
+
+							bans.Add(new Ban(Convert.ToInt32(dr[0]), DateOnly.FromDateTime(Convert.ToDateTime(dr[1])), DateOnly.FromDateTime(Convert.ToDateTime(dr[2])), dr[3].ToString(), member, admin));
+						}
+					}
+
+				}
+				return bans.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
+
+		public Ban[] ReadAll(int id)
         {
             try
             {

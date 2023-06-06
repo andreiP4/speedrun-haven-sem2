@@ -17,6 +17,7 @@ namespace SpeedrunHavenDesktop
 	{
 		private User loggedInUser;
 		private SubmissionController submissionController = new(new SubmissionDAL());
+		private List<RankedSubmission> submissions = new(); 
 		public PendingSubmissionsForm(User user)
 		{
 			InitializeComponent();
@@ -55,7 +56,6 @@ namespace SpeedrunHavenDesktop
 		private void LoadSubmission(RankedSubmission submission)
 		{
 			ListViewItem item = new ListViewItem(submission.Id.ToString());
-			item.SubItems.Add(submission.Rank.ToString());
 			item.SubItems.Add(submission.User.Username);
 			item.SubItems.Add(submission.Game.Name);
 			item.SubItems.Add(submission.Platform.ToString());
@@ -64,14 +64,24 @@ namespace SpeedrunHavenDesktop
 			listViewPendingSubmissions.Items.Add(item);
 		}
 
-		private void buttonApplyFilters_Click(object sender, EventArgs e)
-		{
-
-		}
-
 		private void buttonClearFilters_Click(object sender, EventArgs e)
 		{
-
+			listViewPendingSubmissions.Items.Clear();	
+			if (textBoxGame.Text != string.Empty || textBoxUsername.Text != string.Empty || textBoxPlatform.Text != string.Empty) 
+			{
+				textBoxGame.Clear();
+				textBoxPlatform.Clear();
+				textBoxUsername.Clear();
+			}
+			else
+			{
+				Strategy strategy = new FilterPending();
+				string query = strategy.Filter();
+				foreach (RankedSubmission submission in submissionController.ReadAllRanked(query))
+				{
+					LoadSubmission(submission);
+				}
+			}
 		}
 
 		private void buttonReview_Click(object sender, EventArgs e)
@@ -123,5 +133,34 @@ namespace SpeedrunHavenDesktop
             bansForm.ShowDialog();
             this.Close();
         }
-    }
+
+		private void Search()
+		{
+			string username = textBoxUsername.Text;
+			string platform = textBoxPlatform.Text;
+			string game = textBoxGame.Text;
+
+			submissions = submissionController.ReadAllPendingSearch(username, platform, game).ToList();
+
+			foreach (RankedSubmission submission in submissions)
+			{
+				LoadSubmission(submission);
+			}
+		}
+
+		private void textBoxUsername_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void textBoxGame_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void textBoxPlatform_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+	}
 }

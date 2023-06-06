@@ -119,15 +119,15 @@
 			this.labelWelcome.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-			this.labelWelcome.AutoSize = true;
 			this.labelWelcome.BackColor = System.Drawing.Color.Transparent;
 			this.labelWelcome.Font = new System.Drawing.Font("Segoe UI", 24F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point);
 			this.labelWelcome.ForeColor = System.Drawing.Color.White;
-			this.labelWelcome.Location = new System.Drawing.Point(266, 90);
+			this.labelWelcome.Location = new System.Drawing.Point(12, 90);
 			this.labelWelcome.Name = "labelWelcome";
-			this.labelWelcome.Size = new System.Drawing.Size(186, 45);
+			this.labelWelcome.Size = new System.Drawing.Size(760, 45);
 			this.labelWelcome.TabIndex = 5;
 			this.labelWelcome.Text = "Welcome, !";
+			this.labelWelcome.TextAlign = System.Drawing.ContentAlignment.TopCenter;
 			// 
 			// groupBox1
 			// 
@@ -179,7 +179,7 @@
 			this.groupBox2.Size = new System.Drawing.Size(380, 200);
 			this.groupBox2.TabIndex = 9;
 			this.groupBox2.TabStop = false;
-			this.groupBox2.Text = "Info about bans";
+			this.groupBox2.Text = "Information about bans";
 			// 
 			// buttonViewBans
 			// 
@@ -229,7 +229,6 @@
 			this.groupBox2.ResumeLayout(false);
 			this.groupBox2.PerformLayout();
 			this.ResumeLayout(false);
-			this.PerformLayout();
 
 		}
 

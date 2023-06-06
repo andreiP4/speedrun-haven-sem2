@@ -14,6 +14,7 @@ namespace ClassLibrary.Interfaces
         public User[] ReadAllBanned();
         public User[] ReadAllMembers();
         public User[] ReadAllAdmins();
+        public User[] ReadAllMembersSearch(string search);
         public bool Update(User user);
         public bool Delete(User user);
         public string? GetSalt(User user);

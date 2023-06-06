@@ -236,7 +236,101 @@ namespace ClassLibrary.DAL
             }
         }
 
-        public RankedSubmission[] ReadAllMemberRanked(int id, string query)
+		public RankedSubmission[] ReadAllPendingSearch(string username, string p, string g)
+		{
+			try
+			{
+				UserController userController = new UserController(new UserDAL());
+				GameController gameController = new GameController(new GameDAL());
+				List<RankedSubmission> submissions = new();
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT s.* FROM [User] AS u INNER JOIN Submission AS s ON u.Id = s.MemberID INNER JOIN Game AS g ON s.GameID = g.Id WHERE s.PendingState = 1 AND u.Username LIKE @username AND s.Platform LIKE @platform AND g.Name LIKE @game";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+                        cmd.Parameters.AddWithValue("@username", "%" + username + "%");
+						cmd.Parameters.AddWithValue("@platform", "%" + p + "%");
+						cmd.Parameters.AddWithValue("@game", "%" + g + "%");
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
+							Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
+
+							int hours = Convert.ToInt32(dr[4]);
+							int minutes = Convert.ToInt32(dr[5]);
+							int seconds = Convert.ToInt32(dr[6]);
+
+							TimeOnly time = new TimeOnly(hours, minutes, seconds);
+							EnumPlatform platform;
+
+							Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+
+
+							submissions.Add(new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11])));
+						}
+					}
+
+				}
+				return submissions.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
+
+		public RankedSubmission[] ReadAllApprovedSearch(string username, string p, string g)
+		{
+			try
+			{
+				UserController userController = new UserController(new UserDAL());
+				GameController gameController = new GameController(new GameDAL());
+				List<RankedSubmission> submissions = new();
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT s.* FROM [User] AS u INNER JOIN Submission AS s ON u.Id = s.MemberID INNER JOIN Game AS g ON s.GameID = g.Id WHERE s.ApprovedState = 1 AND u.Username LIKE @username AND s.Platform LIKE @platform AND g.Name LIKE @game";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@username", "%" + username + "%");
+						cmd.Parameters.AddWithValue("@platform", "%" + p + "%");
+						cmd.Parameters.AddWithValue("@game", "%" + g + "%");
+						conn.Open();
+						SqlDataReader dr = cmd.ExecuteReader();
+
+						while (dr.Read())
+						{
+							User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
+							Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
+
+							int hours = Convert.ToInt32(dr[4]);
+							int minutes = Convert.ToInt32(dr[5]);
+							int seconds = Convert.ToInt32(dr[6]);
+
+							TimeOnly time = new TimeOnly(hours, minutes, seconds);
+							EnumPlatform platform;
+
+							Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+
+
+							submissions.Add(new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11])));
+						}
+					}
+
+				}
+				return submissions.ToArray();
+			}
+			catch (Exception ex)
+			{
+				return null;
+			}
+		}
+
+		public RankedSubmission[] ReadAllMemberRanked(int id, string query)
         {
             try
             {

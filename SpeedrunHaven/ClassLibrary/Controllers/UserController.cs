@@ -56,6 +56,10 @@ namespace ClassLibrary.Controllers
 		{
 			return userManager.ReadAllAdmins();
 		}
+		public User[] ReadAllMembersSearch(string search)
+		{
+			return userManager.ReadAllMembersSearch(search);
+		}
 
         public User? GetUserFromUsername(string username)
 		{

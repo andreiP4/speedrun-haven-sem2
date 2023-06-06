@@ -16,7 +16,9 @@ namespace ClassLibrary.Interfaces
         public RankedSubmission[] ReadAllRanked(string query);
         public RankedSubmission[] ReadAllMemberRanked(int id, string query);
         public RankedSubmission[] ReadAllApprovedGameRanked(int id, string query);
-        public UnrankedSubmission[] ReadAllUnranked();
+        public RankedSubmission[] ReadAllPendingSearch(string username, string platform, string game);
+		public RankedSubmission[] ReadAllApprovedSearch(string username, string platform, string game);
+		public UnrankedSubmission[] ReadAllUnranked();
         public UnrankedSubmission[] ReadAllMemberUnranked(int id);
         public UnrankedSubmission[] ReadAllGameUnranked(int id);
         public bool UpdateRanked(RankedSubmission submission);

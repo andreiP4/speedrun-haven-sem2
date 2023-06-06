@@ -17,6 +17,7 @@ namespace SpeedrunHavenDesktop
 	{
 		private User loggedInUser;
 		private GameController gameController = new(new GameDAL());
+		private List<Game> games= new List<Game>();
 		public GamesForm(User user)
 		{
 			InitializeComponent();
@@ -89,29 +90,20 @@ namespace SpeedrunHavenDesktop
 			listViewGames.Items.Add(item);
 		}
 
-		private void buttonApplyFilters_Click(object sender, EventArgs e)
-		{
-			listViewGames.Items.Clear();
-			foreach (Game game in gameController.ReadAll())
-			{
-				if (game.Name.Contains(textBoxGame.Text))
-				{
-					if (game.Company.Contains(textBoxCompany.Text))
-					{
-						LoadGame(game);
-					}
-				}
-			}
-		}
-
 		private void buttonClearFilters_Click(object sender, EventArgs e)
 		{
 			listViewGames.Items.Clear();
-			textBoxGame.Clear();
-			textBoxCompany.Clear();
-			foreach (Game game in gameController.ReadAll())
+			if (textBoxGame.Text != string.Empty || textBoxCompany.Text != string.Empty)
 			{
-				LoadGame(game);
+				textBoxGame.Clear();
+				textBoxCompany.Clear();
+			}
+			else
+			{
+				foreach (Game game in gameController.ReadAll())
+				{
+					LoadGame(game);
+				}
 			}
 		}
 
@@ -150,5 +142,30 @@ namespace SpeedrunHavenDesktop
                 MessageBox.Show("Please select a game!");
             }
         }
-    }
+
+		private void textBoxGame_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void textBoxCompany_TextChanged(object sender, EventArgs e)
+		{
+			Search();
+		}
+
+		private void Search()
+		{
+			listViewGames.Items.Clear();
+			string game = textBoxGame.Text;
+			string company = textBoxCompany.Text;
+
+			games = gameController.ReadAllSearch(game, company).ToList();
+
+			foreach (Game g in games)
+			{
+				LoadGame(g);
+			}
+
+		}
+	}
 }
