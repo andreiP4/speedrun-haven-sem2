@@ -2335,7 +2335,7 @@
       },
       "ClassLibrary/1.0.0": {
         "type": "project",
-        "framework": ".NETCoreApp,Version=v7.0",
+        "framework": ".NETCoreApp,Version=v6.0",
         "dependencies": {
           "BCrypt.Net-Next": "4.0.3",
           "Microsoft.Data.SqlClient": "5.1.0-preview2.22314.2",
