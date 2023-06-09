@@ -17,11 +17,17 @@ namespace ClassLibrary.BLL
 		public string TrailerLink { get; set; }
 		public int NumberOfRuns { get; set; }
 		public int NumberOfPlayers { get; set; }
-		public TimeOnly BestTime { get; set; }
-		public TimeOnly TotalTime { get; set; }
+		public TimeSpan BestTime { get; set; }
+		public TimeSpan TotalTime { get; set; }
 		public string PictureLink { get; set; }
+		public string BackgroundPictureLink { get; set; }
 
-		public Game(int id, string name, string company, DateOnly releaseDate, string trailerLink, int noOfRuns, int noOfPlayers, TimeOnly bestTime, TimeOnly totalTime, string genres, string platforms, string pictureLink)
+		public Game()
+		{
+				
+		}
+
+		public Game(int id, string name, string company, DateOnly releaseDate, string trailerLink, int noOfRuns, int noOfPlayers, TimeSpan bestTime, TimeSpan totalTime, string genres, string platforms, string pictureLink, string backgroundPictureLink)
 		{
 			ID = id;
 			Name = name;
@@ -35,9 +41,10 @@ namespace ClassLibrary.BLL
 			BestTime = bestTime;
 			TotalTime = totalTime;
 			PictureLink = pictureLink;
+			BackgroundPictureLink = backgroundPictureLink;
 		}
 
-		public Game(string name, string company, DateOnly releaseDate, string trailerLink, string genres, string platforms, string pictureLink)
+		public Game(string name, string company, DateOnly releaseDate, string trailerLink, string genres, string platforms, string pictureLink, string backgroundPictureLink)
 		{
 			Name = name;
 			Company = company;
@@ -47,9 +54,10 @@ namespace ClassLibrary.BLL
 			Platforms = platforms;
 			NumberOfRuns = 0;
 			NumberOfPlayers = 0;
-			BestTime = TimeOnly.MinValue;
-			TotalTime = TimeOnly.MinValue;
+			BestTime = TimeSpan.MinValue;
+			TotalTime = TimeSpan.MinValue;
 			PictureLink = pictureLink;
+			BackgroundPictureLink = backgroundPictureLink;
 		}
 	}
 }

@@ -18,7 +18,11 @@ namespace SpeedrunHavenWebsite.Pages
 		[BindProperty]
 		public User LoggedUser { get; private set; }
 
-		public IndexModel(ILogger<IndexModel> logger)
+        private SubmissionController submissionController = new(new SubmissionDAL());
+        [BindProperty]
+        public Submission[] submissions { get; set; }
+
+        public IndexModel(ILogger<IndexModel> logger)
 		{
 			_logger = logger;
 		}
@@ -29,7 +33,9 @@ namespace SpeedrunHavenWebsite.Pages
 
             ViewData["Message"] = username;
 
-            LoggedUser = userController.GetUserFromUsername(username);
-		}
+			LoggedUser = userController.GetUserFromUsername(username);
+
+            submissions = submissionController.ReadRecent("");
+        }
 	}
 }

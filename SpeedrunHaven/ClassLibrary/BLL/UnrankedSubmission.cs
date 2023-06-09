@@ -17,14 +17,14 @@ namespace ClassLibrary.BLL
 
         }
 
-        public UnrankedSubmission(int id, User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform, bool tas, bool glitchless, bool anypercent) : base(id, user, game, date, time, platform)
+        public UnrankedSubmission(int id, User user, Game game, DateOnly date, TimeSpan time, EnumPlatform platform, bool tas, bool glitchless, bool anypercent) : base(id, user, game, date, time, platform)
         {
             TAS = tas;
             Glitchless = glitchless;
             AnyPercent = anypercent;
         }
 
-        public UnrankedSubmission(User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform, bool tas, bool glitchless, bool anypercent) : base(user, game, date, time, platform)
+        public UnrankedSubmission(User user, Game game, DateOnly date, TimeSpan time, EnumPlatform platform, bool tas, bool glitchless, bool anypercent) : base(user, game, date, time, platform)
         {
             TAS = tas;
             Glitchless = glitchless;

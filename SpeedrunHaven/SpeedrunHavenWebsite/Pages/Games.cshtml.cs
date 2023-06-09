@@ -10,21 +10,16 @@ namespace SpeedrunHavenWebsite.Pages
 {
     public class GamesModel : PageModel
     {
+		[BindProperty]
+		public Game[] GamePage { get; set; }
         public Game[] GameList { get; set; }
-
-        public Game[] AllGameList { get; set; }
-
         private GameController gameController = new(new GameDAL());
-
         public int ID { get; private set; } = 0;
-
-        public int Count { get; private set; }
-
+		public int Count { get; set; }
         public int pageSize = 4;
-
 		[BindProperty]
         public string SearchQuery { get; set; }
-
+		[BindProperty]
 		public int TotalPages { get; set; }
 
 		public IActionResult OnGet(int id)
@@ -35,13 +30,10 @@ namespace SpeedrunHavenWebsite.Pages
 
 			ID = id;
 
-			AllGameList = gameController.ReadAll();
-
-            Count = AllGameList.Count();
-
-			GameList = gameController.ReadOnePage(ID);
-
-			TotalPages = (int)Math.Ceiling(decimal.Divide(Count, pageSize));
+			GameList = gameController.ReadAllByName(SearchQuery);
+			Count = GameList.Count();
+			GamePage = gameController.ReadOnePageByName(ID, SearchQuery);
+			TotalPages = gameController.GetTotalPages(Count);
 
 			if (ID >= TotalPages)
             {
@@ -62,15 +54,12 @@ namespace SpeedrunHavenWebsite.Pages
 
 			ID = id;
 
-			AllGameList = gameController.ReadAllByName(SearchQuery);
+            GameList = gameController.ReadAllByName(SearchQuery);
+            Count = GameList.Count();
+            GamePage = gameController.ReadOnePageByName(ID, SearchQuery);
+            TotalPages = gameController.GetTotalPages(Count);
 
-			Count = AllGameList.Count();
-
-			GameList = gameController.ReadOnePageByName(ID, SearchQuery);
-
-			TotalPages = (int)Math.Ceiling(decimal.Divide(Count, pageSize));
-
-			if (ID >= TotalPages)
+            if (ID >= TotalPages)
 			{
 				return RedirectToPage("/Games");
 			}

@@ -34,7 +34,7 @@ namespace SpeedrunHavenDesktop
             textBoxTrailerLink.Text = selectedGame.TrailerLink;
             dateTimePickerReleaseDate.Value = selectedGame.ReleaseDate.ToDateTime(TimeOnly.MinValue);
             textBoxPictureLink.Text = selectedGame.PictureLink;
-
+            textBoxBackgroundLink.Text = selectedGame.BackgroundPictureLink;
         }
 
         private void buttonShowGenres_Click(object sender, EventArgs e)
@@ -113,6 +113,7 @@ namespace SpeedrunHavenDesktop
             selectedGame.Genres = textBoxGenres.Text;
             selectedGame.Platforms = textBoxPlatforms.Text;
             selectedGame.PictureLink = textBoxPictureLink.Text;
+            selectedGame.BackgroundPictureLink = textBoxBackgroundLink.Text;
             
             if (gameController.Update(selectedGame))
             {
@@ -171,7 +172,7 @@ namespace SpeedrunHavenDesktop
 
         private void CheckValidState(object sender, EventArgs e)
         {
-            if (textBoxName.Text == selectedGame.Name && textBoxCompany.Text == selectedGame.Company && DateOnly.FromDateTime(dateTimePickerReleaseDate.Value) == selectedGame.ReleaseDate && textBoxTrailerLink.Text == selectedGame.TrailerLink && textBoxGenres.Text == selectedGame.Genres && textBoxPlatforms.Text == selectedGame.Platforms && textBoxPictureLink.Text == selectedGame.PictureLink)
+            if (textBoxName.Text == selectedGame.Name && textBoxCompany.Text == selectedGame.Company && DateOnly.FromDateTime(dateTimePickerReleaseDate.Value) == selectedGame.ReleaseDate && textBoxTrailerLink.Text == selectedGame.TrailerLink && textBoxGenres.Text == selectedGame.Genres && textBoxPlatforms.Text == selectedGame.Platforms && textBoxPictureLink.Text == selectedGame.PictureLink && textBoxBackgroundLink.Text == selectedGame.BackgroundPictureLink)
             {
                 buttonUpdateGame.Visible = false;
                 buttonBack.Visible = true;
@@ -192,5 +193,10 @@ namespace SpeedrunHavenDesktop
         {
             CheckValidState(sender, e);
         }
-    }
+
+		private void textBoxBackgroundLink_TextChanged(object sender, EventArgs e)
+		{
+            CheckValidState(sender, e);
+		}
+	}
 }

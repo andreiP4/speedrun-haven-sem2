@@ -18,7 +18,7 @@ namespace ClassLibrary.DAL
 			{
 				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
 				{
-					string sql = "INSERT INTO Game (Name, Company, ReleaseDate, TrailerLink, NumberOfRuns, NumberOfPlayers, BestTimeHours, BestTimeMinutes, BestTimeSeconds, TotalTimeHours, TotalTimeMinutes, TotalTimeSeconds, Genres, Platforms, PictureLink) VALUES (@name, @company, @releaseDate, @trailerLink, @numberOfRuns, @numberOfPlayers, @bestTimeHours, @bestTimeMinutes, @bestTimeSeconds, @totalTimeHours, @totalTimeMinutes, @totalTimeSeconds, @genres, @platforms, @pictureLink)";
+					string sql = "INSERT INTO Game (Name, Company, ReleaseDate, TrailerLink, NumberOfRuns, NumberOfPlayers, BestTimeHours, BestTimeMinutes, BestTimeSeconds, TotalTimeHours, TotalTimeMinutes, TotalTimeSeconds, Genres, Platforms, PictureLink, BackgroundPictureLink) VALUES (@name, @company, @releaseDate, @trailerLink, @numberOfRuns, @numberOfPlayers, @bestTimeHours, @bestTimeMinutes, @bestTimeSeconds, @totalTimeHours, @totalTimeMinutes, @totalTimeSeconds, @genres, @platforms, @pictureLink, @backgroundPictureLink)";
 
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
@@ -28,15 +28,16 @@ namespace ClassLibrary.DAL
 						cmd.Parameters.AddWithValue("@trailerLink", game.TrailerLink);
 						cmd.Parameters.AddWithValue("@numberOfRuns", game.NumberOfRuns);
 						cmd.Parameters.AddWithValue("@numberOfPlayers", game.NumberOfPlayers);
-						cmd.Parameters.AddWithValue("@bestTimeHours", game.BestTime.Hour);
-						cmd.Parameters.AddWithValue("@bestTimeMinutes", game.BestTime.Minute);
-						cmd.Parameters.AddWithValue("@bestTimeSeconds", game.BestTime.Second);
-						cmd.Parameters.AddWithValue("@totalTimeHours", game.TotalTime.Hour);
-                        cmd.Parameters.AddWithValue("@totalTimeMinutes", game.TotalTime.Minute);
-                        cmd.Parameters.AddWithValue("@totalTimeSeconds", game.TotalTime.Second);
+						cmd.Parameters.AddWithValue("@bestTimeHours", game.BestTime.Hours);
+						cmd.Parameters.AddWithValue("@bestTimeMinutes", game.BestTime.Minutes);
+						cmd.Parameters.AddWithValue("@bestTimeSeconds", game.BestTime.Seconds);
+						cmd.Parameters.AddWithValue("@totalTimeHours", game.TotalTime.Hours);
+                        cmd.Parameters.AddWithValue("@totalTimeMinutes", game.TotalTime.Minutes);
+                        cmd.Parameters.AddWithValue("@totalTimeSeconds", game.TotalTime.Seconds);
                         cmd.Parameters.AddWithValue("@genres", game.Genres);
 						cmd.Parameters.AddWithValue("@platforms", game.Platforms);
                         cmd.Parameters.AddWithValue("@pictureLink", game.PictureLink);
+						cmd.Parameters.AddWithValue("@backgroundPictureLink", game.BackgroundPictureLink);
 
 						conn.Open();
 						int result = cmd.ExecuteNonQuery();
@@ -77,10 +78,10 @@ namespace ClassLibrary.DAL
                             int totalMinutes = Convert.ToInt32(dr[11]);
                             int totalSeconds = Convert.ToInt32(dr[12]);
 
-                            TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-                            TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+                            TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+                            TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-                            game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
                         }
 
                     }
@@ -117,10 +118,10 @@ namespace ClassLibrary.DAL
                             int totalMinutes = Convert.ToInt32(dr[11]);
                             int totalSeconds = Convert.ToInt32(dr[12]);
 
-                            TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-                            TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+                            TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+                            TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
 							games.Add(game);
 						}
 
@@ -159,10 +160,10 @@ namespace ClassLibrary.DAL
 							int totalMinutes = Convert.ToInt32(dr[11]);
 							int totalSeconds = Convert.ToInt32(dr[12]);
 
-							TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-							TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+							TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+							TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
 							games.Add(game);
 						}
 
@@ -202,10 +203,10 @@ namespace ClassLibrary.DAL
                             int totalMinutes = Convert.ToInt32(dr[11]);
                             int totalSeconds = Convert.ToInt32(dr[12]);
 
-                            TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-                            TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+                            TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+                            TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
                             games.Add(game);
                         }
 
@@ -245,10 +246,10 @@ namespace ClassLibrary.DAL
                             int totalMinutes = Convert.ToInt32(dr[11]);
                             int totalSeconds = Convert.ToInt32(dr[12]);
 
-                            TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-                            TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+                            TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+                            TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
                             games.Add(game);
                         }
 
@@ -288,10 +289,10 @@ namespace ClassLibrary.DAL
                             int totalMinutes = Convert.ToInt32(dr[11]);
                             int totalSeconds = Convert.ToInt32(dr[12]);
 
-                            TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-                            TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+                            TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+                            TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
                             games.Add(game);
                         }
 
@@ -332,10 +333,10 @@ namespace ClassLibrary.DAL
 							int totalMinutes = Convert.ToInt32(dr[11]);
 							int totalSeconds = Convert.ToInt32(dr[12]);
 
-							TimeOnly bestTime = new TimeOnly(bestHours, bestMinutes, bestSeconds);
-							TimeOnly totalTime = new TimeOnly(totalHours, totalMinutes, totalSeconds);
+							TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
+							TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
 
-							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString());
+							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
 							games.Add(game);
 						}
 
@@ -356,7 +357,7 @@ namespace ClassLibrary.DAL
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "UPDATE Game SET Name = @name, Company = @company, ReleaseDate = @releaseDate, TrailerLink = @trailerLink, NumberOfRuns = @numberOfRuns, NumberOfPlayers = @numberOfPlayers, BestTimeHours = @bestTimeHours, BestTimeMinutes = @bestTimeMinutes, BestTimeSeconds = @bestTimeSeconds, TotalTimeHours = @totalTimeHours, TotalTimeMinutes = @totalTimeMinutes, TotalTimeSeconds = @totalTimeSeconds, Genres = @genres, Platforms = @platforms, PictureLink = @pictureLink WHERE Id = @id";
+                    string sql = "UPDATE Game SET Name = @name, Company = @company, ReleaseDate = @releaseDate, TrailerLink = @trailerLink, NumberOfRuns = @numberOfRuns, NumberOfPlayers = @numberOfPlayers, BestTimeHours = @bestTimeHours, BestTimeMinutes = @bestTimeMinutes, BestTimeSeconds = @bestTimeSeconds, TotalTimeHours = @totalTimeHours, TotalTimeMinutes = @totalTimeMinutes, TotalTimeSeconds = @totalTimeSeconds, Genres = @genres, Platforms = @platforms, PictureLink = @pictureLink, BackgroundPictureLink = @backgroundPictureLink WHERE Id = @id";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -367,17 +368,18 @@ namespace ClassLibrary.DAL
                         cmd.Parameters.AddWithValue("@trailerLink", game.TrailerLink);
                         cmd.Parameters.AddWithValue("@numberOfRuns", game.NumberOfRuns);
                         cmd.Parameters.AddWithValue("@numberOfPlayers", game.NumberOfPlayers);
-                        cmd.Parameters.AddWithValue("@bestTimeHours", game.BestTime.Hour);
-                        cmd.Parameters.AddWithValue("@bestTimeMinutes", game.BestTime.Minute);
-                        cmd.Parameters.AddWithValue("@bestTimeSeconds", game.BestTime.Second);
-                        cmd.Parameters.AddWithValue("@totalTimeHours", game.TotalTime.Hour);
-                        cmd.Parameters.AddWithValue("@totalTimeMinutes", game.TotalTime.Minute);
-                        cmd.Parameters.AddWithValue("@totalTimeSeconds", game.TotalTime.Second);
+                        cmd.Parameters.AddWithValue("@bestTimeHours", game.BestTime.Hours);
+                        cmd.Parameters.AddWithValue("@bestTimeMinutes", game.BestTime.Minutes);
+                        cmd.Parameters.AddWithValue("@bestTimeSeconds", game.BestTime.Seconds);
+                        cmd.Parameters.AddWithValue("@totalTimeHours", game.TotalTime.Hours);
+                        cmd.Parameters.AddWithValue("@totalTimeMinutes", game.TotalTime.Minutes);
+                        cmd.Parameters.AddWithValue("@totalTimeSeconds", game.TotalTime.Seconds);
                         cmd.Parameters.AddWithValue("@genres", game.Genres);
                         cmd.Parameters.AddWithValue("@platforms", game.Platforms);
                         cmd.Parameters.AddWithValue("@pictureLink", game.PictureLink);
+						cmd.Parameters.AddWithValue("@backgroundPictureLink", game.BackgroundPictureLink);
 
-                        conn.Open();
+						conn.Open();
                         int result = cmd.ExecuteNonQuery();
 
                         if (result < 0) return false;
@@ -410,6 +412,85 @@ namespace ClassLibrary.DAL
 					}
 				}
 				return true;
+			}
+			catch (Exception ex)
+			{
+				return false;
+			}
+		}
+
+        public int GetTotalPages(int count)
+        {
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "Select CEILING(@count/ (4 * 1.0)) FROM Game";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@count", count);
+
+						conn.Open();
+						int result = Convert.ToInt32(cmd.ExecuteScalar());
+
+						return result;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+		public int GetTotalPagesByName(int pagesize, string search)
+		{
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "Select CEILING(COUNT(Id)/ ((@pageSize) * 1.0)) FROM Game WHERE Name LIKE @search";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@search", "%" + search + "%");
+						cmd.Parameters.AddWithValue("@pageSize", pagesize);
+
+						conn.Open();
+						int result = Convert.ToInt32(cmd.ExecuteScalar());
+
+						return result;
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
+
+		public bool UserPlayedBefore(User user, Game game)
+		{
+			try
+			{
+				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+				{
+					string sql = "SELECT s.* FROM Game AS g INNER JOIN Submission AS s ON g.Id = s.GameID INNER JOIN [User] AS u ON s.MemberID = u.Id WHERE s.GameID = @gameId AND s.MemberID = @memberId";
+
+					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					{
+						cmd.Parameters.AddWithValue("@gameId", game.ID);
+						cmd.Parameters.AddWithValue("@memberId", user.Id);
+
+						conn.Open();
+						int result = Convert.ToInt32(cmd.ExecuteScalar());
+
+						if (result > 0)
+						return true;
+					}
+				}
+				return false;
 			}
 			catch (Exception ex)
 			{

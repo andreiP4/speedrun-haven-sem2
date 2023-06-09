@@ -23,10 +23,7 @@ namespace SpeedrunHavenDesktop
 			InitializeComponent();
 			loggedInUser = user;
 
-            Strategy strategy = new FilterApproved();
-            string query = strategy.Filter();
-
-            foreach (RankedSubmission submission in submissionController.ReadAllRanked(query))
+            foreach (RankedSubmission submission in submissionController.ReadApprovedAdmin(1, "", "", ""))
 			{
 				LoadSubmission(submission);
 			}
@@ -109,10 +106,7 @@ namespace SpeedrunHavenDesktop
 					MessageBox.Show("Submission deleted successfully!");
 					listViewSubmissions.Items.Clear();
 
-                    Strategy strategy = new FilterApproved();
-                    string query = strategy.Filter();
-
-                    foreach (RankedSubmission submission1 in submissionController.ReadAllRanked(query))
+                    foreach (RankedSubmission submission1 in submissionController.ReadApprovedAdmin(1, "", "", ""))
                     {
                         LoadSubmission(submission1);
                     }
@@ -139,9 +133,7 @@ namespace SpeedrunHavenDesktop
 			}
 			else
 			{
-				Strategy strategy = new FilterApproved();
-				string query = strategy.Filter();
-				foreach (RankedSubmission submission in submissionController.ReadAllRanked(query))
+				foreach (RankedSubmission submission in submissionController.ReadApprovedAdmin(1, "", "", ""))
 				{
 					LoadSubmission(submission);
 				}
@@ -169,7 +161,7 @@ namespace SpeedrunHavenDesktop
 			string platform = textBoxPlatform.Text;
 			string game = textBoxGame.Text;
 
-			submissions = submissionController.ReadAllApprovedSearch(username, platform, game).ToList();
+			submissions = submissionController.ReadApprovedAdmin(1, username, game, platform).ToList();
 
 			foreach (RankedSubmission submission in submissions)
 			{

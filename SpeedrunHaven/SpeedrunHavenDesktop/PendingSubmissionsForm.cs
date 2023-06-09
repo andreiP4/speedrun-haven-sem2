@@ -23,10 +23,7 @@ namespace SpeedrunHavenDesktop
 			InitializeComponent();
 			loggedInUser = user;
 
-			Strategy strategy = new FilterPending();
-			string query = strategy.Filter();
-
-			foreach(RankedSubmission submission in submissionController.ReadAllRanked(query))
+			foreach(RankedSubmission submission in submissionController.ReadPendingAdmin(1, "", "", ""))
 			{
 				LoadSubmission(submission);
 			}
@@ -75,9 +72,7 @@ namespace SpeedrunHavenDesktop
 			}
 			else
 			{
-				Strategy strategy = new FilterPending();
-				string query = strategy.Filter();
-				foreach (RankedSubmission submission in submissionController.ReadAllRanked(query))
+				foreach (RankedSubmission submission in submissionController.ReadPendingAdmin(1, "", "", ""))
 				{
 					LoadSubmission(submission);
 				}
@@ -140,7 +135,7 @@ namespace SpeedrunHavenDesktop
 			string platform = textBoxPlatform.Text;
 			string game = textBoxGame.Text;
 
-			submissions = submissionController.ReadAllPendingSearch(username, platform, game).ToList();
+			submissions = submissionController.ReadPendingAdmin(1, username, game, platform).ToList();
 
 			foreach (RankedSubmission submission in submissions)
 			{

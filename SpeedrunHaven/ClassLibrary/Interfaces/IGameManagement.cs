@@ -20,6 +20,9 @@ namespace ClassLibrary.Interfaces
 
 		public bool Update(Game game);  
         public bool Delete(Game game);
+        public int GetTotalPages(int pagesize);
+        public int GetTotalPagesByName(int pagesize, string search);
+        public bool UserPlayedBefore(User user, Game game);
 
-    }
+	}
 }

@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace SpeedrunHavenDesktop
 {
@@ -17,7 +18,9 @@ namespace SpeedrunHavenDesktop
 	{
 		private User loggedInUser = null;
 		private RankedSubmission rankedSubmission = null;
+		private UserController userController = new UserController(new UserDAL());
 		private SubmissionController submissionController = new SubmissionController(new SubmissionDAL());
+		private GameController gameController = new GameController(new GameDAL());
 		public ReviewSubmissionForm(User user, RankedSubmission submission)
 		{
 			InitializeComponent();
@@ -28,7 +31,7 @@ namespace SpeedrunHavenDesktop
 			labelGame.Text = rankedSubmission.Game.Name;
 			labelPlatform.Text = rankedSubmission.Platform.ToString();
 			labelDate.Text = rankedSubmission.Date.ToShortDateString();
-			labelTime.Text = rankedSubmission.TotalTime.ToShortTimeString();
+			labelTime.Text = rankedSubmission.TotalTime.ToString();
 			labelRank.Text = submissionController.PredictRank(rankedSubmission)[0].ToString();
 			labelLink.Text = rankedSubmission.Link;
 		}
@@ -48,6 +51,19 @@ namespace SpeedrunHavenDesktop
 			rankedSubmission.Rank = submissionController.CalculateRank(rankedSubmission);
 			if (submissionController.UpdateRanked(rankedSubmission))
 			{
+				User user = userController.GetUserFromId(rankedSubmission.User.Id);
+				Game game = gameController.ReadByID(rankedSubmission.Game.ID);
+				if (rankedSubmission.TotalTime < game.BestTime)
+				{
+					game.BestTime = rankedSubmission.TotalTime;
+				}
+				game.TotalTime = game.TotalTime.Add(rankedSubmission.TotalTime);
+				game.NumberOfRuns++;
+				if (!gameController.UserPlayedBefore(user, game))
+				{
+					game.NumberOfPlayers++;
+				}
+				gameController.Update(game);
 				MessageBox.Show("Submission approved successfully!");
 			}
 			else

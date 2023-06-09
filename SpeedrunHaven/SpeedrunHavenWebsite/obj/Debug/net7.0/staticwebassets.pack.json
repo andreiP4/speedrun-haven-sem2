@@ -425,8 +425,16 @@
       "PackagePath": "staticwebassets\\uploads\\Default_pfp.png"
     },
     {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\amogus_cbc3.gif",
+      "PackagePath": "staticwebassets\\uploads\\amogus_cbc3.gif"
+    },
+    {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\background_98a7.jpg",
       "PackagePath": "staticwebassets\\uploads\\background_98a7.jpg"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\cat_eaf0.gif",
+      "PackagePath": "staticwebassets\\uploads\\cat_eaf0.gif"
     },
     {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\gold_8472.jpg",
@@ -455,6 +463,10 @@
     {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_169f.png",
       "PackagePath": "staticwebassets\\uploads\\speedrunhaven_169f.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_1c01.png",
+      "PackagePath": "staticwebassets\\uploads\\speedrunhaven_1c01.png"
     },
     {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_313e.png",
@@ -491,6 +503,14 @@
     {
       "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_fda8.png",
       "PackagePath": "staticwebassets\\uploads\\speedrunhaven_fda8.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\sunglasses.png",
+      "PackagePath": "staticwebassets\\uploads\\sunglasses.png"
+    },
+    {
+      "Id": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\trophy.png",
+      "PackagePath": "staticwebassets\\uploads\\trophy.png"
     },
     {
       "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.SpeedrunHavenWebsite.Microsoft.AspNetCore.StaticWebAssets.props",

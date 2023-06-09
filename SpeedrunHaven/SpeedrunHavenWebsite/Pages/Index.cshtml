@@ -1,4 +1,5 @@
 ﻿@page
+@using ClassLibrary.BLL;
 @model IndexModel
 @{
     if(ViewData["Message"] != null)
@@ -21,5 +22,23 @@
     {
         <h1 class="display-4">Welcome to Speedrun Haven! </h1>
     }
-    <p>We haven't found the most optimal route yet, please come back later! :)</p>
+    <h2 class="text-center display-4">Recent runs</h2>
+
+</div>
+
+<div class="row">
+    @{
+        foreach (Submission submission in Model.submissions)
+        {
+            <div class="col mt-3">
+                <div class="card centertext" style="width:300px; height:500px">
+                    <div class="card-body">
+                        <img src="@submission.Game.PictureLink" style="width:250px; height:350px">
+                        <h4 class="card-title"><a class="profile" href="/UserProfile?id=@submission.User.Id"><span style="color:@submission.User.UsernameColour">@submission.User.Username</span></a> - @submission.Game.Name</h4>
+                        <p class="card-text"><span style="color:@submission.User.UsernameColour">@submission.User.Username</span> completed @submission.Game.Name in @submission.TotalTime.ToString()!</p>
+                    </div>
+                </div>
+            </div>
+        }
+    }
 </div>

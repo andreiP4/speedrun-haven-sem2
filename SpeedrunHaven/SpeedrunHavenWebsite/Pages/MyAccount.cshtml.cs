@@ -55,7 +55,7 @@ namespace SpeedrunHavenWebsite.Pages
 
             LoggedUser = userController.GetUserFromUsername(username);
 
-        }
+		}
 
         public IActionResult OnPost()
         {

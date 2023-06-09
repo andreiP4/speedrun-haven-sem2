@@ -144,7 +144,6 @@
 			this.buttonBack.TabIndex = 31;
 			this.buttonBack.Text = "Go back";
 			this.buttonBack.UseVisualStyleBackColor = false;
-			this.buttonBack.Visible = false;
 			this.buttonBack.Click += new System.EventHandler(this.buttonBack_Click);
 			// 
 			// label8
@@ -249,7 +248,6 @@
 			this.buttonApprove.TabIndex = 41;
 			this.buttonApprove.Text = "Approve this submission";
 			this.buttonApprove.UseVisualStyleBackColor = false;
-			this.buttonApprove.Visible = false;
 			this.buttonApprove.Click += new System.EventHandler(this.buttonApprove_Click);
 			// 
 			// buttonReject
@@ -264,7 +262,6 @@
 			this.buttonReject.TabIndex = 42;
 			this.buttonReject.Text = "Reject this submission";
 			this.buttonReject.UseVisualStyleBackColor = false;
-			this.buttonReject.Visible = false;
 			this.buttonReject.Click += new System.EventHandler(this.buttonReject_Click);
 			// 
 			// ReviewSubmissionForm

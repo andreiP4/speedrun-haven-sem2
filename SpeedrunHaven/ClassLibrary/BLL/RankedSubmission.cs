@@ -18,7 +18,7 @@ namespace ClassLibrary.BLL
 
         }
 
-        public RankedSubmission(User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform, string link) : base(user, game, date, time, platform)
+        public RankedSubmission(User user, Game game, DateOnly date, TimeSpan time, EnumPlatform platform, string link) : base(user, game, date, time, platform)
         {
             Approved = false;
             Pending = true;
@@ -26,7 +26,7 @@ namespace ClassLibrary.BLL
             Rank = 0;
         }
 
-        public RankedSubmission(int id, User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform, bool approved, bool pending, string link, int rank) : base(id, user, game, date, time, platform)
+        public RankedSubmission(int id, User user, Game game, DateOnly date, TimeSpan time, EnumPlatform platform, bool approved, bool pending, string link, int rank) : base(id, user, game, date, time, platform)
         {
             Approved = approved;
             Pending = pending;

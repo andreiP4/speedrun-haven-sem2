@@ -68,5 +68,17 @@ namespace ClassLibrary.Controllers
                 return banManager.DeleteAll(id);
             return false;
         }
+
+        public bool UnbanUser(User user)
+        {
+            foreach(Ban ban in ReadAllSearch(user.Username)) 
+            { 
+                if (ban.Member == user && ban.EndDate < DateOnly.FromDateTime(DateTime.Now))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }

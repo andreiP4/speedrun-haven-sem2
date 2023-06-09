@@ -24,7 +24,7 @@ namespace ClassLibrary.Controllers
             {
                 foreach (Game game1 in ReadAll())
                 {
-                    if (game.ReleaseDate == game1.ReleaseDate && game.BestTime == game1.BestTime && game.TotalTime == game1.TotalTime && game.Name == game1.Name && game.Company == game1.Company && game.Genres == game1.Genres && game.Platforms == game1.Platforms && game.NumberOfPlayers == game1.NumberOfPlayers && game.NumberOfRuns == game1.NumberOfRuns && game.TrailerLink == game1.TrailerLink && game.PictureLink == game1.PictureLink)
+                    if (game.ReleaseDate == game1.ReleaseDate && game.BestTime == game1.BestTime && game.TotalTime == game1.TotalTime && game.Name == game1.Name && game.Company == game1.Company && game.Genres == game1.Genres && game.Platforms == game1.Platforms && game.NumberOfPlayers == game1.NumberOfPlayers && game.NumberOfRuns == game1.NumberOfRuns && game.TrailerLink == game1.TrailerLink && game.PictureLink == game1.PictureLink && game.BackgroundPictureLink == game1.BackgroundPictureLink)
                     return false;    
                 }
                 return gameManager.Create(game);
@@ -83,5 +83,19 @@ namespace ClassLibrary.Controllers
             }
             return false;
         }
-    }
+        public int GetTotalPages(int pagesize)
+        {
+            return gameManager.GetTotalPages(pagesize);
+        }
+		public int GetTotalPagesByName(int pagesize, string search)
+        {
+            return gameManager.GetTotalPagesByName(pagesize, search);
+        }
+
+		public bool UserPlayedBefore(User user, Game game)
+        {
+            return gameManager.UserPlayedBefore(user, game);
+        }
+
+	}
 }

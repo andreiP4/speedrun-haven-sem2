@@ -12,7 +12,7 @@ namespace ClassLibrary.BLL
 		public User User { get; private set; }
 		public Game Game { get; private set; }
 		public DateOnly Date { get; private set; }
-		public TimeOnly TotalTime { get; private set; }
+		public TimeSpan TotalTime { get; private set; }
 		public EnumPlatform Platform { get; private set; }
 		
 
@@ -21,7 +21,7 @@ namespace ClassLibrary.BLL
 
 		}
 
-		public Submission(User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform)
+		public Submission(User user, Game game, DateOnly date, TimeSpan time, EnumPlatform platform)
 		{
 			User = user;
 			Game = game;
@@ -30,7 +30,7 @@ namespace ClassLibrary.BLL
 			Platform = platform;
 		}
 
-        public Submission(int id, User user, Game game, DateOnly date, TimeOnly time, EnumPlatform platform)
+        public Submission(int id, User user, Game game, DateOnly date, TimeSpan time, EnumPlatform platform)
         {
 			Id = id;
             User = user;

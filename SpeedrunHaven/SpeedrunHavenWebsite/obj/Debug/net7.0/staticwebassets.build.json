@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "bY/bOtxsXhT2eOFznMjs5o9Ra40m/X+XvyiIZ8bDHPc=",
+  "Hash": "Bty/+Yefuwx1ZFep0qh8HtfcaQ9O3z/y/K7y3tMjf84=",
   "Source": "SpeedrunHavenWebsite",
   "BasePath": "_content/SpeedrunHavenWebsite",
   "Mode": "Default",
@@ -1819,6 +1819,23 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\amogus_cbc3.gif",
+      "SourceId": "SpeedrunHavenWebsite",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
+      "BasePath": "_content/SpeedrunHavenWebsite",
+      "RelativePath": "uploads/amogus_cbc3.gif",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\amogus_cbc3.gif"
+    },
+    {
       "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\background_98a7.jpg",
       "SourceId": "SpeedrunHavenWebsite",
       "SourceType": "Discovered",
@@ -1834,6 +1851,23 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\background_98a7.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\cat_eaf0.gif",
+      "SourceId": "SpeedrunHavenWebsite",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
+      "BasePath": "_content/SpeedrunHavenWebsite",
+      "RelativePath": "uploads/cat_eaf0.gif",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\cat_eaf0.gif"
     },
     {
       "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\Default_pfp.png",
@@ -1970,6 +2004,23 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\speedrunhaven_169f.png"
+    },
+    {
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_1c01.png",
+      "SourceId": "SpeedrunHavenWebsite",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
+      "BasePath": "_content/SpeedrunHavenWebsite",
+      "RelativePath": "uploads/speedrunhaven_1c01.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\speedrunhaven_1c01.png"
     },
     {
       "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\speedrunhaven_313e.png",
@@ -2123,6 +2174,40 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\uploads\\speedrunhaven_fda8.png"
+    },
+    {
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\sunglasses.png",
+      "SourceId": "SpeedrunHavenWebsite",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
+      "BasePath": "_content/SpeedrunHavenWebsite",
+      "RelativePath": "uploads/sunglasses.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\sunglasses.png"
+    },
+    {
+      "Identity": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\uploads\\trophy.png",
+      "SourceId": "SpeedrunHavenWebsite",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\andre\\source\\repos\\speedrun-haven\\SpeedrunHaven\\SpeedrunHavenWebsite\\wwwroot\\",
+      "BasePath": "_content/SpeedrunHavenWebsite",
+      "RelativePath": "uploads/trophy.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\trophy.png"
     }
   ]
 }
