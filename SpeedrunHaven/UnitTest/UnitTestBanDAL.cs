@@ -81,7 +81,7 @@ namespace UnitTest
             }
         }
 
-        public Ban[] ReadAll(int id)
+        public Ban[] ReadAllSearch(string search)
         {
             try
             {
@@ -89,12 +89,11 @@ namespace UnitTest
                 List<Ban> bans = new();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "SELECT * FROM Ban WHERE MemberID = @memberId";
+                    string sql = "SELECT * FROM Ban AS b INNER JOIN [User] AS u ON b.BannedMemberId = u.Id WHERE u.Username LIKE @search";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@memberId", id);
-
+                        cmd.Parameters.AddWithValue("@search", "%" + search + "%");
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
@@ -116,87 +115,6 @@ namespace UnitTest
             catch (Exception ex)
             {
                 return null;
-            }
-        }
-
-        public bool Update(Ban ban)
-        {
-            try
-            {
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "UPDATE Ban SET EndDate = @endDate, Reason = @reason WHERE Id = @id";
-
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@id", ban.Id);
-                        cmd.Parameters.AddWithValue("@endDate", ban.EndDate.ToDateTime(TimeOnly.MinValue));
-                        cmd.Parameters.AddWithValue("@reason", ban.Reason);
-
-                        conn.Open();
-                        int result = cmd.ExecuteNonQuery();
-
-                        if (result < 0) return false;
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
-        public bool Delete(Ban ban)
-        {
-            try
-            {
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "DELETE FROM Ban WHERE Id = @id";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@id", ban.Id);
-
-                        conn.Open();
-                        int result = cmd.ExecuteNonQuery();
-
-                        if (result < 0) return false;
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
-        public bool DeleteAll(int id)
-        {
-            try
-            {
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "DELETE FROM Ban WHERE BannedMemberID = @id";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@id", id);
-
-                        conn.Open();
-                        int result = cmd.ExecuteNonQuery();
-
-                        if (result < 0) return false;
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                return false;
             }
         }
     }

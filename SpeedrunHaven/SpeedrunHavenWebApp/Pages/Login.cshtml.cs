@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 
-namespace SpeedrunHavenWebsite.Pages
+namespace SpeedrunHavenWebApp.Pages
 {
 	[AllowAnonymous]
 	public class LoginModel : PageModel

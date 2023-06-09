@@ -9,5 +9,9 @@ namespace UnitTest
     public class UnitTestBaseDAL
     {
         protected const string CONNECTION_STRING = "Server = mssqlstud.fhict.local; Database = dbi501708_unittestsp; User Id = dbi501708_unittestsp; Password = speedrunhaven;";
+        public UnitTestBaseDAL()
+        {
+
+        }
     }
 }

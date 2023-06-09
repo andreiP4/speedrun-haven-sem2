@@ -4,7 +4,7 @@ using ClassLibrary.DAL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SpeedrunHavenWebsite.Pages
+namespace SpeedrunHavenWebApp.Pages
 {
     public class UserProfileModel : PageModel
     {

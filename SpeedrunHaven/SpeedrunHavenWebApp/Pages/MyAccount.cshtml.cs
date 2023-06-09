@@ -7,11 +7,10 @@ using ClassLibrary.Interfaces;
 using System.Net.NetworkInformation;
 using System.ComponentModel.DataAnnotations;
 using System.IO;
-using System.Web.Helpers;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 
-namespace SpeedrunHavenWebsite.Pages
+namespace SpeedrunHavenWebApp.Pages
 {
     [Authorize]
     public class MyAccountModel : PageModel

@@ -5,7 +5,7 @@ using ClassLibrary.BLL;
 using ClassLibrary.DAL;
 using ClassLibrary.Controllers;
 
-namespace SpeedrunHavenWebsite.Pages
+namespace SpeedrunHavenWebApp.Pages
 {
 	public class GameDetailsModel : PageModel
 	{

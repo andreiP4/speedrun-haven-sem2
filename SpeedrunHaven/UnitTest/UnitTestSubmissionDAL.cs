@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
+using System.Data;
 
 namespace UnitTest
 {
@@ -20,16 +21,16 @@ namespace UnitTest
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "INSERT INTO Submission (MemberID, GameID, Date, Hours, Minutes, Seconds, Platform, ApprovalState, PendingState, Link, Rank, TAS, Glitchless, AnyPercent) VALUES (@memberID, @gameID, @date, @hours, @minutes, @seconds, @platform, @approvalState, @pendingState, @link, @rank, @tas, @glitchless, @anypercent)";
+                    string sql = "INSERT INTO Submission (MemberID, GameID, Date, Hours, Minutes, Seconds, Platform, ApprovedState, PendingState, Link, Rank, TAS, Glitchless, AnyPercent) VALUES (@memberID, @gameID, @date, @hours, @minutes, @seconds, @platform, @approvalState, @pendingState, @link, @rank, @tas, @glitchless, @anypercent)";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@memberID", submission.User.Id);
                         cmd.Parameters.AddWithValue("@gameID", submission.Game.ID);
                         cmd.Parameters.AddWithValue("@date", submission.Date.ToDateTime(TimeOnly.MinValue));
-                        cmd.Parameters.AddWithValue("@hours", submission.TotalTime.Hour);
-                        cmd.Parameters.AddWithValue("@minutes", submission.TotalTime.Minute);
-                        cmd.Parameters.AddWithValue("@seconds", submission.TotalTime.Second);
+                        cmd.Parameters.AddWithValue("@hours", submission.TotalTime.Hours);
+                        cmd.Parameters.AddWithValue("@minutes", submission.TotalTime.Minutes);
+                        cmd.Parameters.AddWithValue("@seconds", submission.TotalTime.Seconds);
                         cmd.Parameters.AddWithValue("@platform", submission.Platform.ToString());
                         cmd.Parameters.AddWithValue("@approvalState", submission.Approved);
                         cmd.Parameters.AddWithValue("@pendingState", submission.Pending);
@@ -60,16 +61,16 @@ namespace UnitTest
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "INSERT INTO Submission (MemberID, GameID, Date, Hours, Minutes, Seconds, Platform, ApprovalState, PendingState, Link, Rank, TAS, Glitchless, AnyPercent) VALUES (@memberID, @gameID, @date, @hours, @minutes, @seconds, @platform, @approvalState, @pendingState, @link, @rank, @tas, @glitchless, @anypercent)";
+                    string sql = "INSERT INTO Submission (MemberID, GameID, Date, Hours, Minutes, Seconds, Platform, ApprovedState, PendingState, Link, Rank, TAS, Glitchless, AnyPercent) VALUES (@memberID, @gameID, @date, @hours, @minutes, @seconds, @platform, @approvalState, @pendingState, @link, @rank, @tas, @glitchless, @anypercent)";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
                         cmd.Parameters.AddWithValue("@memberID", submission.User.Id);
                         cmd.Parameters.AddWithValue("@gameID", submission.Game.ID);
                         cmd.Parameters.AddWithValue("@date", submission.Date.ToDateTime(TimeOnly.MinValue));
-                        cmd.Parameters.AddWithValue("@hours", submission.TotalTime.Hour);
-                        cmd.Parameters.AddWithValue("@minutes", submission.TotalTime.Minute);
-                        cmd.Parameters.AddWithValue("@seconds", submission.TotalTime.Second);
+                        cmd.Parameters.AddWithValue("@hours", submission.TotalTime.Hours);
+                        cmd.Parameters.AddWithValue("@minutes", submission.TotalTime.Minutes);
+                        cmd.Parameters.AddWithValue("@seconds", submission.TotalTime.Seconds);
                         cmd.Parameters.AddWithValue("@platform", submission.Platform.ToString());
                         cmd.Parameters.AddWithValue("@approvalState", DBNull.Value);
                         cmd.Parameters.AddWithValue("@pendingState", DBNull.Value);
@@ -98,92 +99,239 @@ namespace UnitTest
 
         #region Read
 
-        public Submission[] ReadAllMember(int id)
+        public Submission[] ReadRecent(string username)
         {
             try
             {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<Submission> submissions = new();
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<Submission> submissions = new List<Submission>();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "SELECT * FROM Submission WHERE MemberID = @memberId";
-
+                    string sql = "SELECT * FROM Submission AS s INNER JOIN [User] AS u ON s.MemberID = u.Id WHERE u.Username LIKE @username ORDER BY s.Date DESC";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@memberId", id);
+                        cmd.Parameters.AddWithValue("@username", $"%{username}%");
 
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
                         while (dr.Read())
                         {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            int id = dr.GetInt32("Id");
+                            int memberId = dr.GetInt32("MemberID");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
                             EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
 
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
 
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
 
-                            submissions.Add(new Submission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform));
+                            submissions.Add(new Submission(id, user, game, date, time, platform));
                         }
                     }
-
                 }
                 return submissions.ToArray();
             }
             catch (Exception ex)
             {
-                return null;
+                return new Submission[0];
             }
         }
 
-        #endregion
+        public Submission[] ReadRecent(int memberId)
+        {
+            try
+            {
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<Submission> submissions = new List<Submission>();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM Submission WHERE MemberID = @memberId ORDER BY Date DESC";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@memberId", memberId);
 
-        #region ReadRanked
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            int id = dr.GetInt32("Id");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
+                            EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
+
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
+
+                            submissions.Add(new Submission(id, user, game, date, time, platform));
+                        }
+                    }
+                }
+                return submissions.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return new Submission[0];
+            }
+        }
+
+        public UnrankedSubmission[] ReadByGame(int gameId, string username)
+        {
+            try
+            {
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<UnrankedSubmission> submissions = new List<UnrankedSubmission>();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM Submission AS s INNER JOIN [User] AS u ON s.MemberID = u.Id WHERE s.GameID = @gameId AND u.Username LIKE @username AND TAS IS NOT NULL ORDER BY s.Date DESC";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@gameId", gameId);
+                        cmd.Parameters.AddWithValue("@username", $"%{username}%");
+
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            int id = dr.GetInt32("Id");
+                            int memberId = dr.GetInt32("MemberID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
+                            EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool tas = dr.GetBoolean("TAS");
+                            bool glitchless = dr.GetBoolean("Glitchless");
+                            bool anypercent = dr.GetBoolean("AnyPercent");
+
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
+
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
+
+                            submissions.Add(new UnrankedSubmission(id, user, game, date, time, platform, tas, glitchless, anypercent));
+                        }
+                    }
+                }
+                return submissions.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return new UnrankedSubmission[0];
+            }
+        }
+
+        public UnrankedSubmission[] ReadByMember(int memberId)
+        {
+            try
+            {
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<UnrankedSubmission> submissions = new List<UnrankedSubmission>();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM Submission WHERE MemberId = @memberId AND TAS IS NOT NULL ORDER BY Date DESC";
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@memberId", memberId);
+
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
+
+                        while (dr.Read())
+                        {
+                            int id = dr.GetInt32("Id");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
+                            EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool tas = dr.GetBoolean("TAS");
+                            bool glitchless = dr.GetBoolean("Glitchless");
+                            bool anypercent = dr.GetBoolean("AnyPercent");
+
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
+
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
+
+                            submissions.Add(new UnrankedSubmission(id, user, game, date, time, platform, tas, glitchless, anypercent));
+                        }
+                    }
+                }
+                return submissions.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return new UnrankedSubmission[0];
+            }
+        }
 
         public RankedSubmission ReadRanked(int id)
         {
             try
             {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
                 RankedSubmission submission = null;
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "SELECT * FROM Submission WHERE Id = @id";
-
+                    string sql = "SELECT * FROM Submission WHERE Id = @id AND LINK IS NOT NULL";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@id", id);
+                        cmd.Parameters.AddWithValue("@Id", id);
+
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
                         if (dr.Read())
                         {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            int memberId = dr.GetInt32("MemberID");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
                             EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool approved = dr.GetBoolean("ApprovedState");
+                            bool pending = dr.GetBoolean("PendingState");
+                            string link = dr.GetString("Link");
+                            int rank = dr.GetInt32("Rank");
 
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
 
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
 
-                            submission = new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11]));
+                            submission = new RankedSubmission(id, user, game, date, time, platform, approved, pending, link, rank);
                         }
                     }
-
                 }
                 return submission;
             }
@@ -193,280 +341,213 @@ namespace UnitTest
             }
         }
 
-        public RankedSubmission[] ReadAllRanked(string query)
+        public RankedSubmission[] ReadPendingAdmin(int pendingSearch, string usernameSearch, string gameSearch, string platformSearch)
         {
             try
             {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<RankedSubmission> submissions = new();
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<RankedSubmission> submissions = new List<RankedSubmission>();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = query;
-
+                    string sql = "SELECT s.* FROM Game AS g INNER JOIN Submission AS s ON g.Id = s.GameID INNER JOIN [User] AS u ON s.MemberID = u.Id WHERE s.PendingState = @pending AND u.Username LIKE @username AND g.Name LIKE @game AND s.Platform LIKE @platform ORDER BY s.Date DESC";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
+                        cmd.Parameters.AddWithValue("@pending", pendingSearch);
+                        cmd.Parameters.AddWithValue("@username", $"%{usernameSearch}%");
+                        cmd.Parameters.AddWithValue("@game", $"%{gameSearch}%");
+                        cmd.Parameters.AddWithValue("@platform", $"%{platformSearch}%");
+
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
                         while (dr.Read())
                         {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            int id = dr.GetInt32("Id");
+                            int memberId = dr.GetInt32("MemberID");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
                             EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool approved = dr.GetBoolean("ApprovedState");
+                            bool pending = dr.GetBoolean("PendingState");
+                            string link = dr.GetString("Link");
+                            int rank = dr.GetInt32("Rank");
 
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
 
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
 
-                            submissions.Add(new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11])));
+                            submissions.Add(new RankedSubmission(id, user, game, date, time, platform, approved, pending, link, rank));
                         }
                     }
-
                 }
                 return submissions.ToArray();
             }
             catch (Exception ex)
             {
-                return null;
+                return new RankedSubmission[0];
             }
         }
 
-        public RankedSubmission[] ReadAllMemberRanked(int id, string query)
+        public RankedSubmission[] ReadApprovedAdmin(int approvedSearch, string usernameSearch, string gameSearch, string platformSearch)
         {
             try
             {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<RankedSubmission> submissions = new();
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<RankedSubmission> submissions = new List<RankedSubmission>();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = query;
-
+                    string sql = "SELECT s.* FROM Game AS g INNER JOIN Submission AS s ON g.Id = s.GameID INNER JOIN [User] AS u ON s.MemberID = u.Id WHERE s.ApprovedState = @approved AND u.Username LIKE @username AND g.Name LIKE @game AND s.Platform LIKE @platform ORDER BY s.Date DESC";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@memberId", id);
+                        cmd.Parameters.AddWithValue("@approved", approvedSearch);
+                        cmd.Parameters.AddWithValue("@username", $"%{usernameSearch}%");
+                        cmd.Parameters.AddWithValue("@game", $"%{gameSearch}%");
+                        cmd.Parameters.AddWithValue("@platform", $"%{platformSearch}%");
 
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
                         while (dr.Read())
                         {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            int id = dr.GetInt32("Id");
+                            int memberId = dr.GetInt32("MemberID");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
                             EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool approved = dr.GetBoolean("ApprovedState");
+                            bool pending = dr.GetBoolean("PendingState");
+                            string link = dr.GetString("Link");
+                            int rank = dr.GetInt32("Rank");
 
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
 
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
 
-                            submissions.Add(new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11])));
+                            submissions.Add(new RankedSubmission(id, user, game, date, time, platform, approved, pending, link, rank));
                         }
                     }
-
                 }
                 return submissions.ToArray();
             }
             catch (Exception ex)
             {
-                return null;
+                return new RankedSubmission[0];
             }
         }
 
-        public RankedSubmission[] ReadAllApprovedGameRanked(int id, string query)
+        public RankedSubmission[] ReadRankedByGame(int gameId, string username)
         {
             try
             {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<RankedSubmission> submissions = new();
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<RankedSubmission> submissions = new List<RankedSubmission>();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = query;
-
+                    string sql = "SELECT * FROM Submission AS s INNER JOIN [User] AS u ON s.MemberID = u.Id WHERE s.GameID = @gameId AND u.Username LIKE @username AND ApprovedState = 1 ORDER BY s.Rank";
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@gameId", id);
+                        cmd.Parameters.AddWithValue("@gameId", gameId);
+                        cmd.Parameters.AddWithValue("@username", $"%{username}%");
 
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
                         while (dr.Read())
                         {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            int id = dr.GetInt32("Id");
+                            int memberId = dr.GetInt32("MemberID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
                             EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool approved = dr.GetBoolean("ApprovedState");
+                            bool pending = dr.GetBoolean("PendingState");
+                            string link = dr.GetString("Link");
+                            int rank = dr.GetInt32("Rank");
 
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
 
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
 
-                            submissions.Add(new RankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[8]), Convert.ToBoolean(dr[9]), dr[10].ToString(), Convert.ToInt32(dr[11])));
+                            submissions.Add(new RankedSubmission(id, user, game, date, time, platform, approved, pending, link, rank));
                         }
                     }
-
                 }
                 return submissions.ToArray();
             }
             catch (Exception ex)
             {
-                return null;
+                return new RankedSubmission[0];
             }
         }
 
-        #endregion
-
-        #region ReadUnranked
-
-        public UnrankedSubmission[] ReadAllUnranked()
+        public RankedSubmission[] ReadRankedByMember(int memberId)
         {
             try
             {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<UnrankedSubmission> submissions = new();
+                UserController userController = new(new UserDAL());
+                GameController gameController = new(new GameDAL());
+                List<RankedSubmission> submissions = new List<RankedSubmission>();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "SELECT * FROM Submission WHERE TAS IS NOT NULL";
+                    string sql = "SELECT * FROM Submission WHERE MemberID = @memberId AND Rank IS NOT NULL ORDER BY Date DESC";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
+                        cmd.Parameters.AddWithValue("@memberId", memberId);
 
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
                         while (dr.Read())
                         {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
+                            int id = dr.GetInt32("Id");
+                            int gameId = dr.GetInt32("GameID");
+                            DateOnly date = DateOnly.FromDateTime(dr.GetDateTime("Date"));
+                            int hours = dr.GetInt32("Hours");
+                            int minutes = dr.GetInt32("Minutes");
+                            int seconds = dr.GetInt32("Seconds");
+                            string p = dr.GetString("Platform");
                             EnumPlatform platform;
+                            Enum.TryParse(p, out platform);
+                            bool approved = dr.GetBoolean("ApprovedState");
+                            bool pending = dr.GetBoolean("PendingState");
+                            string link = dr.GetString("Link");
+                            int rank = dr.GetInt32("Rank");
 
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
+                            User user = userController.GetUserFromId(memberId);
+                            Game game = gameController.ReadByID(gameId);
 
+                            TimeSpan time = new TimeSpan(hours, minutes, seconds);
 
-                            submissions.Add(new UnrankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[12]), Convert.ToBoolean(dr[13]), Convert.ToBoolean(dr[14])));
+                            submissions.Add(new RankedSubmission(id, user, game, date, time, platform, approved, pending, link, rank));
                         }
                     }
-
                 }
                 return submissions.ToArray();
             }
             catch (Exception ex)
             {
-                return null;
-            }
-        }
-
-        public UnrankedSubmission[] ReadAllMemberUnranked(int id)
-        {
-            try
-            {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<UnrankedSubmission> submissions = new();
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "SELECT * FROM Submission WHERE TAS IS NOT NULL AND MemberID = @memberId";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@memberId", id);
-
-                        conn.Open();
-                        SqlDataReader dr = cmd.ExecuteReader();
-
-                        while (dr.Read())
-                        {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
-                            EnumPlatform platform;
-
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
-
-
-                            submissions.Add(new UnrankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[12]), Convert.ToBoolean(dr[13]), Convert.ToBoolean(dr[14])));
-                        }
-                    }
-
-                }
-                return submissions.ToArray();
-            }
-            catch (Exception ex)
-            {
-                return null;
-            }
-        }
-
-        public UnrankedSubmission[] ReadAllGameUnranked(int id)
-        {
-            try
-            {
-                UserController userController = new UserController(new UserDAL());
-                GameController gameController = new GameController(new GameDAL());
-                List<UnrankedSubmission> submissions = new();
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "SELECT * FROM Submission WHERE TAS IS NOT NULL AND GameID = @gameId";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@gameId", id);
-
-                        conn.Open();
-                        SqlDataReader dr = cmd.ExecuteReader();
-
-                        while (dr.Read())
-                        {
-                            User user = userController.GetUserFromId(Convert.ToInt32(dr[1]));
-                            Game game = gameController.ReadByID(Convert.ToInt32(dr[2]));
-
-                            int hours = Convert.ToInt32(dr[4]);
-                            int minutes = Convert.ToInt32(dr[5]);
-                            int seconds = Convert.ToInt32(dr[6]);
-
-                            TimeOnly time = new TimeOnly(hours, minutes, seconds);
-                            EnumPlatform platform;
-
-                            Enum.TryParse<EnumPlatform>(dr[7].ToString(), true, out platform);
-
-
-                            submissions.Add(new UnrankedSubmission(Convert.ToInt32(dr[0]), user, game, DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), time, platform, Convert.ToBoolean(dr[12]), Convert.ToBoolean(dr[13]), Convert.ToBoolean(dr[14])));
-                        }
-                    }
-
-                }
-                return submissions.ToArray();
-            }
-            catch (Exception ex)
-            {
-                return null;
+                return new RankedSubmission[0];
             }
         }
 
@@ -480,7 +561,7 @@ namespace UnitTest
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "UPDATE Submission SET ApprovedState = @approvedState, PendingState = @pendingState, Link = @link, Rank = @rank WHERE Id = @id";
+                    string sql = "UPDATE Submission SET ApprovedState = @approvedState, PendingState = @pendingState, Rank = @rank WHERE Id = @id";
 
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
@@ -488,7 +569,6 @@ namespace UnitTest
                         cmd.Parameters.AddWithValue("@id", submission.Id);
                         cmd.Parameters.AddWithValue("@approvedState", submission.Approved);
                         cmd.Parameters.AddWithValue("@pendingState", submission.Pending);
-                        cmd.Parameters.AddWithValue("@link", submission.Link);
                         cmd.Parameters.AddWithValue("@rank", submission.Rank);
 
                         conn.Open();
@@ -509,13 +589,13 @@ namespace UnitTest
 
         #region Delete
 
-        public bool Delete(Submission submission)
+        public bool Delete(RankedSubmission submission)
         {
             try
             {
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "DELETE FROM Submission WHERE Id = @id";
+                    string sql = "DELETE FROM Submission WHERE Id = @id ";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -534,59 +614,6 @@ namespace UnitTest
                 return false;
             }
         }
-
-        public bool DeleteAll(User user)
-        {
-            try
-            {
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "DELETE FROM Submission WHERE MemberID = @id";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@id", user.Id);
-
-                        conn.Open();
-                        int result = cmd.ExecuteNonQuery();
-
-                        if (result < 0) return false;
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
-        public bool DeleteAll(Game game)
-        {
-            try
-            {
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "DELETE FROM Submission WHERE GameID = @id";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@id", game.ID);
-
-                        conn.Open();
-                        int result = cmd.ExecuteNonQuery();
-
-                        if (result < 0) return false;
-                    }
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
         #endregion
     }
 }

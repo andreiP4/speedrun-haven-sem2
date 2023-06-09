@@ -136,48 +136,6 @@ namespace ClassLibrary.DAL
 			}
 		}
 
-		public Game[] ReadOnePage(int page)
-		{
-			try
-			{
-				List<Game> games = new();
-				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-				{
-					string sql = "SELECT * FROM Game ORDER BY Name OFFSET @page ROWS FETCH FIRST 4 ROWS ONLY";
-
-					using (SqlCommand cmd = new SqlCommand(sql, conn))
-					{
-                        cmd.Parameters.AddWithValue("@page", page * 4);
-						conn.Open();
-						SqlDataReader dr = cmd.ExecuteReader();
-
-						while (dr.Read())
-						{
-							int bestHours = Convert.ToInt32(dr[7]);
-							int bestMinutes = Convert.ToInt32(dr[8]);
-							int bestSeconds = Convert.ToInt32(dr[9]);
-							int totalHours = Convert.ToInt32(dr[10]);
-							int totalMinutes = Convert.ToInt32(dr[11]);
-							int totalSeconds = Convert.ToInt32(dr[12]);
-
-							TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
-							TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
-
-							Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
-							games.Add(game);
-						}
-
-					}
-
-				}
-				return games.ToArray();
-			}
-			catch (Exception ex)
-			{
-				return null;
-			}
-		}
-
         public Game[] ReadOnePageByName(int page, string name)
         {
             try
@@ -233,49 +191,6 @@ namespace ClassLibrary.DAL
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
 						cmd.Parameters.AddWithValue("@name", "%" + name + "%");
-
-                        conn.Open();
-                        SqlDataReader dr = cmd.ExecuteReader();
-
-                        while (dr.Read())
-                        {
-                            int bestHours = Convert.ToInt32(dr[7]);
-                            int bestMinutes = Convert.ToInt32(dr[8]);
-                            int bestSeconds = Convert.ToInt32(dr[9]);
-                            int totalHours = Convert.ToInt32(dr[10]);
-                            int totalMinutes = Convert.ToInt32(dr[11]);
-                            int totalSeconds = Convert.ToInt32(dr[12]);
-
-                            TimeSpan bestTime = new TimeSpan(bestHours, bestMinutes, bestSeconds);
-                            TimeSpan totalTime = new TimeSpan(totalHours, totalMinutes, totalSeconds);
-
-                            Game game = new Game(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[3])), dr[4].ToString(), Convert.ToInt32(dr[5]), Convert.ToInt32(dr[6]), bestTime, totalTime, dr[13].ToString(), dr[14].ToString(), dr[15].ToString(), dr[16].ToString());
-                            games.Add(game);
-                        }
-
-                    }
-
-                }
-                return games.ToArray();
-            }
-            catch (Exception ex)
-            {
-                return null;
-            }
-        }
-
-        public Game[] ReadAllByCompany(string company)
-        {
-            try
-            {
-                List<Game> games = new();
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "SELECT * FROM Game WHERE Company LIKE @company";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@company", "%" + company + "%");
 
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
@@ -430,32 +345,6 @@ namespace ClassLibrary.DAL
 					using (SqlCommand cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@count", count);
-
-						conn.Open();
-						int result = Convert.ToInt32(cmd.ExecuteScalar());
-
-						return result;
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				return 0;
-			}
-		}
-
-		public int GetTotalPagesByName(int pagesize, string search)
-		{
-			try
-			{
-				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-				{
-					string sql = "Select CEILING(COUNT(Id)/ ((@pageSize) * 1.0)) FROM Game WHERE Name LIKE @search";
-
-					using (SqlCommand cmd = new SqlCommand(sql, conn))
-					{
-						cmd.Parameters.AddWithValue("@search", "%" + search + "%");
-						cmd.Parameters.AddWithValue("@pageSize", pagesize);
 
 						conn.Open();
 						int result = Convert.ToInt32(cmd.ExecuteScalar());

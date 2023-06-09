@@ -11,7 +11,6 @@ namespace ClassLibrary.Interfaces
     {
         public bool Create(User user);
         public User[] ReadAll();
-        public User[] ReadAllBanned();
         public User[] ReadAllMembers();
         public User[] ReadAllAdmins();
         public User[] ReadAllMembersSearch(string search);

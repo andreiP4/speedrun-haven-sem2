@@ -37,36 +37,9 @@ namespace ClassLibrary.Controllers
             return banManager.ReadAll();
         }
 
-        public Ban[] ReadAll(int id)
-        {
-            return banManager.ReadAll(id);
-        }
-
         public Ban[] ReadAllSearch(string search)
         {
             return banManager.ReadAllSearch(search);
-        }
-
-        public bool Update(Ban ban)
-        {
-            if (ban != null)
-                return banManager.Update(ban);
-            return false;
-        }
-        public bool Delete(Ban ban)
-        {
-            if (ban != null)
-            {
-                return banManager.Delete(ban);
-            }
-            return false;
-        }
-
-        public bool DeleteAll(int id)
-        {
-            if (id > 0)
-                return banManager.DeleteAll(id);
-            return false;
         }
 
         public bool UnbanUser(User user)

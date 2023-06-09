@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using ClassLibrary.Controllers;
 using ClassLibrary.DAL;
 
-namespace SpeedrunHavenWebsite.Pages
+namespace SpeedrunHavenWebApp.Pages
 {
     [AllowAnonymous]
     public class IndexModel : PageModel

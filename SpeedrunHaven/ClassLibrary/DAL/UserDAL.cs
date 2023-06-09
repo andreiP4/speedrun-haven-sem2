@@ -81,36 +81,6 @@ namespace ClassLibrary.DAL
         }
 
 
-        public User[] ReadAllBanned()
-        {
-            try
-            {
-                List<User> users = new();
-                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-                {
-                    string sql = "SELECT * FROM [User] WHERE Banned = @banned";
-
-                    using (SqlCommand cmd = new SqlCommand(sql, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@banned", true);
-                        conn.Open();
-                        SqlDataReader dr = cmd.ExecuteReader();
-
-                        while (dr.Read())
-                        {
-                            users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10])));
-                        }
-                    }
-
-                }
-                return users.ToArray();
-            }
-            catch (Exception ex)
-            {
-                return null;
-            }
-        }
-
         public User[] ReadAllMembers()
         {
             try

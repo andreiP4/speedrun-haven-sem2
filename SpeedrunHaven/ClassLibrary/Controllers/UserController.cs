@@ -44,10 +44,6 @@ namespace ClassLibrary.Controllers
 		{
 			return userManager.ReadAll();
         }
-        public User[] ReadAllBanned()
-		{
-			return userManager.ReadAllBanned();
-		}
         public User[] ReadAllMembers()
 		{
 			return userManager.ReadAllMembers();

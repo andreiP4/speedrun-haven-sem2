@@ -37,11 +37,6 @@ namespace ClassLibrary.Controllers
             return gameManager.ReadAll();
         }
 
-        public Game[] ReadOnePage(int page)
-        {
-            return gameManager.ReadOnePage(page);
-        }
-
         public Game[] ReadOnePageByName(int page, string name)
         {
             return gameManager.ReadOnePageByName(page, name);
@@ -55,11 +50,6 @@ namespace ClassLibrary.Controllers
         public Game[] ReadAllByName(string name)
         {
             return gameManager.ReadAllByName(name);
-        }
-
-        public Game[] ReadAllByCompany(string company)
-        {
-            return gameManager.ReadAllByCompany(company);
         }
 
 		public Game[] ReadAllSearch(string game, string company)
@@ -87,11 +77,6 @@ namespace ClassLibrary.Controllers
         {
             return gameManager.GetTotalPages(pagesize);
         }
-		public int GetTotalPagesByName(int pagesize, string search)
-        {
-            return gameManager.GetTotalPagesByName(pagesize, search);
-        }
-
 		public bool UserPlayedBefore(User user, Game game)
         {
             return gameManager.UserPlayedBefore(user, game);

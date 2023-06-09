@@ -19,9 +19,8 @@ namespace UnitTest
                 {
                     string sql = "INSERT INTO [User] (Username, Password, Salt, Email, RegistrationDate, UsernameColour, ProfilePicture, Bio, Banned, IsAdmin) VALUES (@username, @password, @salt, @email, @registrationDate, @usernameColour, @profilePicture, @bio, @banned, @isAdmin)";
 
-                    string salt = BCrypt.Net.BCrypt.GenerateSalt();
-                    string hashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password, salt);
-                    user.Password = hashPassword;
+                    string salt = HashPassword.GenerateSalt();
+                    user.Password = HashPassword.GenerateHashedPassword(user.Password, salt);
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -81,18 +80,19 @@ namespace UnitTest
             }
         }
 
-        public User[] ReadAllBanned()
+
+        public User[] ReadAllMembers()
         {
             try
             {
                 List<User> users = new();
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
-                    string sql = "SELECT * FROM [User] WHERE Banned = @banned";
+                    string sql = "SELECT * FROM [User] WHERE IsAdmin = @isAdmin";
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
-                        cmd.Parameters.AddWithValue("@banned", true);
+                        cmd.Parameters.AddWithValue("@isAdmin", false);
                         conn.Open();
                         SqlDataReader dr = cmd.ExecuteReader();
 
@@ -111,37 +111,39 @@ namespace UnitTest
             }
         }
 
-		public User[] ReadAllMembers()
-		{
-			try
-			{
-				List<User> users = new();
-				using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
-				{
-					string sql = "SELECT * FROM [User] WHERE IsAdmin = @isAdmin";
+        public User[] ReadAllMembersSearch(string search)
+        {
+            try
+            {
+                List<User> users = new();
+                using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
+                {
+                    string sql = "SELECT * FROM [User] WHERE IsAdmin = @isAdmin AND (Username LIKE @search OR Email LIKE @search)";
 
-					using (SqlCommand cmd = new SqlCommand(sql, conn))
-					{
-						cmd.Parameters.AddWithValue("@isAdmin", false);
-						conn.Open();
-						SqlDataReader dr = cmd.ExecuteReader();
+                    using (SqlCommand cmd = new SqlCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@search", "%" + search + "%");
+                        cmd.Parameters.AddWithValue("@isAdmin", false);
+                        conn.Open();
+                        SqlDataReader dr = cmd.ExecuteReader();
 
-						while (dr.Read())
-						{
-							users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10])));
-						}
-					}
+                        while (dr.Read())
+                        {
+                            users.Add(new User(Convert.ToInt32(dr[0]), dr[1].ToString(), dr[2].ToString(), dr[4].ToString(), DateOnly.FromDateTime(Convert.ToDateTime(dr[5])), dr[6].ToString(), dr[7].ToString(), dr[8].ToString(), Convert.ToBoolean(dr[9]), Convert.ToBoolean(dr[10])));
+                        }
+                    }
 
-				}
-				return users.ToArray();
-			}
-			catch (Exception ex)
-			{
-				return null;
-			}
-		}
+                }
+                return users.ToArray();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
 
-		public User[] ReadAllAdmins()
+
+        public User[] ReadAllAdmins()
         {
             try
             {
@@ -178,9 +180,6 @@ namespace UnitTest
                 using SqlConnection conn = new SqlConnection(CONNECTION_STRING);
                 {
                     string sql = "UPDATE [User] SET Username = @username, Password = @password, Email = @email, UsernameColour = @usernameColour, ProfilePicture = @profilePicture, Bio = @bio, Banned = @banned WHERE Id = @id";
-
-                    string salt = GetSalt(user);
-                    string hashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password, salt);
 
                     using (SqlCommand cmd = new SqlCommand(sql, conn))
                     {
@@ -265,32 +264,6 @@ namespace UnitTest
             }
         }
 
-        public User? LoginUsername(string username, string password)
-        {
-            foreach (User user in ReadAll())
-            {
-                string salt = GetSalt(user);
-                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
-
-                if (user.Username == username && user.Password == hashPassword)
-                    return user;
-            }
-            return null;
-        }
-
-        public User? LoginEmail(string email, string password)
-        {
-            foreach (User user in ReadAll())
-            {
-                string salt = GetSalt(user);
-                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
-
-                if (user.Email == email && user.Password == hashPassword)
-                    return user;
-            }
-            return null;
-        }
-
         public User? GetUserFromUsername(string username)
         {
             try
@@ -351,19 +324,6 @@ namespace UnitTest
             {
                 return null;
             }
-        }
-
-        public User? LoginUsernameAdmin(string username, string password)
-        {
-            foreach (User user in ReadAllAdmins())
-            {
-                string salt = GetSalt(user);
-                string hashPassword = BCrypt.Net.BCrypt.HashPassword(password, salt);
-
-                if (user.Username == username && user.Password == hashPassword)
-                    return user;
-            }
-            return null;
         }
     }
 }
